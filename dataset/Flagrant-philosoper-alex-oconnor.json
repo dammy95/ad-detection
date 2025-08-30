@@ -1,0 +1,158 @@
+{
+    "notes": "Philosopher on Why Being Nice is Selfish, Is Incest Bad? &, Testing our Ethics! | Alex O'Connor\n\n- video contains back-to-back sponsored ads of different brands with clear and obvious transition\n- video contains self-promoted ads\n- ads are placed at the end of a chapter section",
+    "language": "en",
+    "segments": [
+      {
+        "brand": "Host's comedy tour",
+        "end_s": 988,
+        "notes": "Self promotion – host advertises personal comedy tour (hard transition)",
+        "end_url": "https://youtu.be/xwx0mf8aGC4?t=988",
+        "start_s": 928,
+        "evidence": {
+          "visual": true,
+          "chapter": false,
+          "captions": true,
+          "description": false
+        },
+        "start_url": "https://youtu.be/xwx0mf8aGC4?t=928",
+        "confidence": "HIGH",
+        "duration_s": 60,
+        "end_anchor": [
+          "chapter_change",
+          "visual_clear",
+          "cta_brand"
+        ],
+        "end_caption": "your [ __ ] together. This guy got free open months. What is that? September, October, November. Book the man. markgnonlive.com.",
+        "start_anchor": [
+          "visual_slate"
+        ],
+        "start_caption": "Guys, tour dates. This weekend I'm going to be in Cincinnati, Ohio, Liberty Township. Specifically, I'm going to be",
+        "trigger_phrase": "Guys, tour dates. This weekend I'm going to be in Cincinnati, Ohio, Liberty Township",
+        "caption_snippet": "'What a performance.' And then just pants to this kid and he's just sitting there going and he's absolutely Well, we've all been there, haven't we? and he's absolutely Well, we've all been there, haven't we? Guys, tour dates. This weekend I'm going to be in Cincinnati, Ohio, Liberty Township. Specifically, I'm going to be there Thursday through Friday at the Funny Bone. Then September 11th through",
+        "boundry_type_start": "hard_cut"
+      },
+      {
+        "brand": "Black Rifle coffee",
+        "end_s": 2092,
+        "notes": "sponsor had extended preamble before trigger phrase was used",
+        "end_url": "https://youtu.be/xwx0mf8aGC4?t=2092",
+        "start_s": 1976,
+        "evidence": {
+          "visual": true,
+          "chapter": false,
+          "captions": true,
+          "description": false
+        },
+        "start_url": "https://youtu.be/xwx0mf8aGC4?t=1976",
+        "confidence": "HIGH",
+        "duration_s": 116,
+        "end_anchor": [
+          "visual_clear",
+          "cta_brand"
+        ],
+        "end_caption": "out.' And then shot three bullets. Tell me that's not black rifle energy right there. And if you go to black rifle.com and use the code flagrant, you can get 30% off today. And they want me to say this, America your energy. I frankly think that [ __ ] sounds goofy, but it tells you where their heart is.",
+        "start_anchor": [
+          "caption_phrase",
+          "visual_slate"
+        ],
+        "start_caption": "All right, guys. We got to take a break real quick because we got to talk about this fantastic caffeine sponsor that we have.",
+        "trigger_phrase": "You know how we stayed caffeinated? Black Rifle coffee.",
+        "caption_snippet": "quick because we got to talk about this fantastic caffeine sponsor that we have. Hey, look. You guys know this. Andrew is filming a movie. We've had to do a lot of work on flagrant to make sure that we don't fall behind while he's filming. You know how we stayed caffeinated? Black Rifle coffee. That's right. America first coffee. Much like the Democratic Socialists of America. Hey, did you guys notice that once Zoron won I suddenly started being allowed to do",
+        "boundry_type_start": "hard_cut"
+      },
+      {
+        "brand": "Blue chew",
+        "end_s": 2175,
+        "end_url": "https://youtu.be/xwx0mf8aGC4?t=2175",
+        "start_s": 2093,
+        "evidence": {
+          "visual": true,
+          "chapter": false,
+          "captions": true,
+          "description": false
+        },
+        "start_url": "https://youtu.be/xwx0mf8aGC4?t=2093",
+        "confidence": "HIGH",
+        "duration_s": 82,
+        "end_anchor": [
+          "phrase_back_to_content",
+          "visual_clear",
+          "chapter_change",
+          "cta_brand"
+        ],
+        "end_caption": "to step your dick game up, which should be every guy out there, blue.com promo code flagrant get your first order for free. Just pay $5 for shipping. Let's get back to the show. Okay, so the the classic trolley problem",
+        "start_anchor": [
+          "visual_slate"
+        ],
+        "start_caption": "It's in America. Hey there, noodle dick. I'm talking to you and I'm looking at me cuz I know both of us or dick game sub part. Honestly, you think I'd work this hard if I was good at [ __ ] No, I",
+        "trigger_phrase": "Blue chew. That's all you got to do. Blue chew.",
+        "caption_snippet": "on a product that I will name later. But the point is, you need Bluetooth for this specific problem. It can address your weak dick needs. Blue chew. That's all you got to do. Blue chew. Same active ingredients as in those other drugs, but this is the one we rock with because it works. And they have been",
+        "boundry_type_start": "hard_cut"
+      },
+      {
+        "brand": "Gruns",
+        "end_s": 5158,
+        "end_url": "https://youtu.be/xwx0mf8aGC4?t=5158",
+        "start_s": 5092,
+        "evidence": {
+          "visual": true,
+          "chapter": false,
+          "captions": true,
+          "description": false
+        },
+        "start_url": "https://youtu.be/xwx0mf8aGC4?t=5092",
+        "confidence": "HIGH",
+        "duration_s": 66,
+        "end_anchor": [
+          "phrase_back_to_content",
+          "visual_clear",
+          "cta_brand"
+        ],
+        "end_caption": "and get up to 52% off if you use the code flagrant. All right, www.gunes.co Co up to 52% off if you use the code flagrant. Now, let's get back to the show. All right, guys. Let's take a",
+        "start_anchor": [
+          "visual_slate"
+        ],
+        "start_caption": "weird one. Okay, guys. I'm going to take a break real quick because we got to talk about these. These are [ __ ] fantastic. I probably eat too many. I'm",
+        "trigger_phrase": "But Grunes actually took the time to understand proper dosing and ensure that their products are optimized and safe.",
+        "caption_snippet": "not going to lie to you because they taste delicious. And look, when it comes to supplements, there's a lot of misinformation. There's a lot of fake claims. There's a lot of [ __ ] stuff going around. But Grunes actually took the time to understand proper dosing and ensure that their products are optimized and safe. If you're taking a daily supplement, a multivitamin, a green",
+        "boundry_type_start": "hard_cut"
+      },
+      {
+        "brand": "Transparent Labs",
+        "end_s": 5239,
+        "end_url": "https://youtu.be/xwx0mf8aGC4?t=5239",
+        "start_s": 5159,
+        "evidence": {
+          "visual": true,
+          "chapter": false,
+          "captions": true,
+          "description": false
+        },
+        "start_url": "https://youtu.be/xwx0mf8aGC4?t=5159",
+        "confidence": "HIGH",
+        "duration_s": 80,
+        "end_anchor": [
+          "phrase_back_to_content",
+          "chapter_change",
+          "visual_clear",
+          "cta_brand"
+        ],
+        "end_caption": "any purchase. That's transparentlabs.com. Use the code flagrant supplementer and make the switch to transparent labs. Now let's get back to the show. What makes you happy?",
+        "start_anchor": [
+          "visual_slate"
+        ],
+        "start_caption": "break for a second. You need protein, okay? And it's hard to eat chicken breast every single meal. Trust me, it",
+        "trigger_phrase": "And the most trustworthy pre-ource protein in the game is made by Transparent Labs.",
+        "caption_snippet": "is boring. So, you probably also need a little protein powder. And the most trustworthy pre-ource protein in the game is made by Transparent Labs. It's this thing right here. Their whey protein isolate is sourced from grass-fed cattle raised humanely and without the use of growth hormones or hormonal agents and contains absolutely",
+        "boundry_type_start": "hard_cut"
+      }
+    ],
+    "video_id": "xwx0mf8aGC4",
+    "video_url": "https://www.youtube.com/watch?v=xwx0mf8aGC4",
+    "video_title": "Philosopher on Why Being Nice is Selfish, Is Incest Bad? &, Testing our Ethics! | Alex O'Connor",
+    "channel_name": "FLAGRANT",
+    "duration_sec": 7222,
+    "has_captions": true,
+    "has_chapters": true,
+    "has_affiliate_links": false
+  }

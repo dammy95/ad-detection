@@ -1,0 +1,70 @@
+{
+    "notes": "Joe Rogan Experience #2365 - Rep. Anna Paulina Luna\n\n\n- strong visual cue – full-screen \"The Farmer's Dog\"\n- sponsor read is formal and scripted\n- hard cut into sponsor read",
+    "language": "en",
+    "segments": [
+      {
+        "brand": "The Farmer's Dog",
+        "end_s": 1148,
+        "end_url": "https://youtu.be/v-yPOBaYDOo?t=1148",
+        "start_s": 1082,
+        "evidence": {
+          "visual": true,
+          "chapter": false,
+          "captions": true,
+          "description": true
+        },
+        "start_url": "https://youtu.be/v-yPOBaYDOo?t=1082",
+        "confidence": "HIGH",
+        "duration_s": 66,
+        "end_anchor": [
+          "cta_brand",
+          "visual_clear"
+        ],
+        "end_caption": "the farmersdog.com/rogan to get 50% off your first box, plus free shipping. This offer is for new customers only. Well, I think that this gets into the",
+        "start_anchor": [
+          "visual_slate",
+          "caption_phrase"
+        ],
+        "start_caption": "the time and someone might get really good at that and they might be able to see things remotely. This episode is brought to you by the farmer's dog. I think we can all agree that eating highly processed food for every meal isn't optimal. So why is processed food",
+        "trigger_phrase": "This episode is brought to you by the farmer's dog",
+        "caption_snippet": "dismiss that there there might be frequencies that you don't tune into all the time and someone might get really good at that and they might be able to see things remotely. This episode is brought to you by the farmer's dog. I think we can all agree that eating highly processed food for every meal isn't optimal. So why is processed food the status quo for dog food? Because that's what kibble is, an ultrarocessed food. But a healthy alternative exists,",
+        "boundry_type_start": "hard_cut"
+      },
+      {
+        "brand": "Better Help",
+        "end_s": 2147,
+        "end_url": "https://youtu.be/v-yPOBaYDOo?t=2147",
+        "start_s": 2064,
+        "evidence": {
+          "visual": true,
+          "chapter": false,
+          "captions": true,
+          "description": true
+        },
+        "start_url": "https://youtu.be/v-yPOBaYDOo?t=2064",
+        "confidence": "HIGH",
+        "duration_s": 83,
+        "end_anchor": [
+          "visual_clear",
+          "cta_brand"
+        ],
+        "end_caption": "out with BetterHelp. Our listeners get 10% off their first month at betterhelp.com/jre. That's betterhp.com/jre.",
+        "start_anchor": [
+          "visual_slate",
+          "caption_phrase"
+        ],
+        "start_caption": "This is an ad for better help.",
+        "trigger_phrase": "This is an ad for better help.",
+        "caption_snippet": "And so I feel like to fully understand A through Z, you kind of have to be able to read it. This is an ad for better help. The internet is a breeding ground for misinformation. And even a simple search",
+        "boundry_type_start": "hard_cut"
+      }
+    ],
+    "video_id": "v-yPOBaYDOo",
+    "video_url": "https://www.youtube.com/watch?v=v-yPOBaYDOo",
+    "video_title": "Joe Rogan Experience #2365 - Rep. Anna Paulina Luna",
+    "channel_name": "PowerfulJRE",
+    "duration_sec": 8922,
+    "has_captions": true,
+    "has_chapters": false,
+    "has_affiliate_links": true
+  }

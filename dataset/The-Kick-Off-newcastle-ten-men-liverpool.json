@@ -1,0 +1,40 @@
+{
+    "notes": "Newcastle’s 10-Man Fightback CRUSHED by Liverpool\n\n- hard transition into sponsored ad\n- qr code indluded in video",
+    "language": "en",
+    "segments": [
+      {
+        "brand": "Surf Shark",
+        "end_s": 1115,
+        "end_url": "https://youtu.be/K_vcNWw_sTk?t=1115",
+        "start_s": 1039,
+        "evidence": {
+          "visual": true,
+          "chapter": false,
+          "captions": true,
+          "description": true
+        },
+        "start_url": "https://youtu.be/K_vcNWw_sTk?t=1039",
+        "confidence": "HIGH",
+        "duration_s": 76,
+        "end_anchor": [
+          "visual_clear"
+        ],
+        "start_anchor": [
+          "caption_phrase",
+          "visual_slate"
+        ],
+        "start_caption": "Amaran? And now, a word from our sponsors. Some of you might have noticed that certain videos that you've",
+        "trigger_phrase": "And the one I use, the best one is Surf Shark.",
+        "caption_snippet": "thoroughly enjoyed watching for many years in the UK are no longer accessible. Yes, all those years of getting your favorites bookmarked have just gone to waste. All that research for nothing. The good news is there's a solution for that, which is a VPN. And the one I use, the best one is Surf Shark. All you got to do is click the link in the description below and you'll get 4 months for free off of your year-long subscription. And the reason we need to do this, lads, is the online",
+        "boundary_type_start": "hard_cut"
+      }
+    ],
+    "video_id": "K_vcNWw_sTk",
+    "video_url": "https://www.youtube.com/watch?v=K_vcNWw_sTk",
+    "video_title": "Newcastle’s 10-Man Fightback CRUSHED by Liverpool",
+    "channel_name": "The Kick Off",
+    "duration_sec": 2016,
+    "has_captions": true,
+    "has_chapters": false,
+    "has_affiliate_links": true
+  }

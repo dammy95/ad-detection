@@ -1,0 +1,43 @@
+{
+    "notes": "Game Theory: Can ANYONE Save Amanda the Adventurer?\n\n\nsmooth segue from main content; full screen sponsor slate with logo; tone is conversational and blended into content",
+    "language": "en",
+    "segments": [
+      {
+        "brand": "NordVPN",
+        "end_s": 417,
+        "end_url": "https://youtu.be/FyqU-nBJCVw?t=417",
+        "start_s": 334,
+        "evidence": {
+          "visual": true,
+          "chapter": false,
+          "captions": true,
+          "description": true
+        },
+        "start_url": "https://youtu.be/FyqU-nBJCVw?t=334",
+        "confidence": "HIGH",
+        "duration_s": 83,
+        "end_anchor": [
+          "phrase_back_to_content",
+          "visual_clear",
+          "cta_brand"
+        ],
+        "end_caption": "exclusive discount on a 2 -year plan plus 4 bonus months for free. That's NordVPN .com /gaintheory or you can check the link in the description. Thanks again to NordVPN for sponsoring this video, but I kinda do need to figure out this character's identity now, so I'm just gonna go back to the video now. Up until now we've been",
+        "start_anchor": [
+          "caption_phrase",
+          "visual_slate"
+        ],
+        "start_caption": "everywhere online and couldn't find anything. Clearly, they're well aware of the benefits of using our sponsor NordVPN. NordVPN is great for keeping your information",
+        "trigger_phrase": "benefits of using our sponsor NordVPN. NordVPN is great for keeping your information",
+        "caption_snippet": "everywhere online and couldn't find anything. Clearly, they're well aware of the benefits of using our sponsor NordVPN. NordVPN is great for keeping your information private. They don't track, collect or share your data with anyone. They'll mask your",
+        "start_uncertain": false
+      }
+    ],
+    "video_id": "FyqU-nBJCVw",
+    "video_url": "https://www.youtube.com/watch?v=FyqU-nBJCVw",
+    "video_title": "Game Theory: Can ANYONE Save Amanda the Adventurer?",
+    "channel_name": "The Game Theorists",
+    "duration_sec": 1041,
+    "has_captions": true,
+    "has_chapters": false,
+    "has_affiliate_links": true
+  }

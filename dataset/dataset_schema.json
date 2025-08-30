@@ -1,0 +1,199 @@
+{
+    "type": "object",
+    "title": "dataset_input_schema",
+    "required": [
+      "language",
+      "segments",
+      "video_id",
+      "video_url",
+      "video_title",
+      "channel_name",
+      "duration_sec",
+      "has_captions",
+      "has_chapters",
+      "has_affiliate_links",
+      "notes"
+    ],
+    "properties": {
+      "notes": {
+        "type": "string",
+        "description": "captures qualitative context that doesn’t neatly fit into the structured columns"
+      },
+      "language": {
+        "type": "string",
+        "description": "language being used in the video"
+      },
+      "segments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "brand",
+            "end_s",
+            "end_url",
+            "start_s",
+            "evidence",
+            "start_url",
+            "confidence",
+            "duration_s",
+            "trigger_phrase",
+            "caption_snippet"
+          ],
+          "properties": {
+            "brand": {
+              "type": "string",
+              "description": "brand being advertised eg Express VPN, Squarespace, etc..."
+            },
+            "end_s": {
+              "type": "integer",
+              "description": "extracted seconds from end_url"
+            },
+            "notes": {
+              "type": "string",
+              "description": "any edge cases/transitions, etc..."
+            },
+            "end_url": {
+              "type": "string",
+              "description": "pasted \"Copy URL at current time\" for end of ad segment"
+            },
+            "start_s": {
+              "type": "integer",
+              "description": "extracted seconds from start_url"
+            },
+            "evidence": {
+              "type": "object",
+              "required": [
+                "captions",
+                "chapter",
+                "description",
+                "visual"
+              ],
+              "properties": {
+                "visual": {
+                  "type": "boolean",
+                  "description": "does the segment have the on-screen sponsored brand slate?"
+                },
+                "chapter": {
+                  "type": "boolean",
+                  "description": "is the chapter named after the sponsor/ad?"
+                },
+                "captions": {
+                  "type": "boolean",
+                  "description": "is the trigger_phrase found in captions?"
+                },
+                "description": {
+                  "type": "boolean",
+                  "description": "is the coupon/affiliate link present in the youtube description?"
+                }
+              },
+              "description": "evidence of sponsor/ad/brand found in the below video attributes",
+              "additionalProperties": false
+            },
+            "start_url": {
+              "type": "string",
+              "description": "pasted \"Copy URL at current time\" for start of ad segment"
+            },
+            "confidence": {
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW"
+              ],
+              "type": "string",
+              "description": "HIGH: Explicit sponsor phrase + brand + CTA\nMEDIUM: Brand + CTA, but no “sponsor” phrase\nLOW: Only brand mention or ambiguous mention"
+            },
+            "duration_s": {
+              "type": "integer",
+              "description": "how long is the ad segment for? (end_s - start_s)"
+            },
+            "end_anchor": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "phrase_back_to_content",
+                  "visual_clear",
+                  "chapter_change",
+                  "fade_out",
+                  "cta_brand"
+                ],
+                "type": "string"
+              },
+              "description": "phrase_back_to_content → The host explicitly pivots back to main content.\nExample: “Thanks again to NordVPN for sponsoring — now, back to the review.”\n\nvisual_clear → The sponsor graphic/banner disappears (hard cut).\n\nfade_out → The sponsor’s visual or audio (jingle/background music) gradually fades away.\n\ncta_brand → The sponsor segment ends with a final call-to-action including brand name.\nExample: “…visit squarespace.com/ali to start your free trial.”\n\nchapter → The sponsor-specific chapter ends and normal content resumes."
+            },
+            "end_caption": {
+              "type": "string",
+              "description": "caption at the end of the ad segment"
+            },
+            "start_anchor": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "caption_phrase",
+                  "visual_slate",
+                  "cta_brand",
+                  "chapter_change"
+                ],
+                "type": "string"
+              },
+              "description": "caption_phrase → A decisive sponsorship phrase appears in the captions/transcript.\nExample: “This video is sponsored by NordVPN.”\n\nvisual_slate → A sponsor graphic/overlay (logo, banner, full-screen card) appears on screen.\nExample: A lower-third shows “Squarespace.com/techguru — Use code TECH20.”\n\nchapter_change → The video’s chapter marker changes to a sponsor label (e.g., “Ad • 2:30”).\n\ncta_brand → The very first decisive sponsor cue is a call-to-action with the brand (rare as a start, but possible)."
+            },
+            "start_caption": {
+              "type": "string",
+              "description": "caption at the start of the ad segment"
+            },
+            "trigger_phrase": {
+              "type": "string",
+              "description": "this is the exact text from the captions (if available) at the start of the segment"
+            },
+            "caption_snippet": {
+              "type": "string",
+              "description": "1-2 lines around start of segment"
+            },
+            "boundary_type_start": {
+              "enum": [
+                "hard_cut",
+                "soft_segue"
+              ],
+              "type": "string",
+              "description": "transition type from video to sponsored ad"
+            }
+          },
+          "additionalProperties": true
+        },
+        "description": "advertisement segments"
+      },
+      "video_id": {
+        "type": "string",
+        "description": "id of video gotten from youtube (can be found in youtube URL)"
+      },
+      "video_url": {
+        "type": "string",
+        "description": "full URL of youtube video"
+      },
+      "video_title": {
+        "type": "string",
+        "description": "title of youtube video"
+      },
+      "channel_name": {
+        "type": "string",
+        "description": "name of youtube channel"
+      },
+      "duration_sec": {
+        "type": "integer",
+        "description": "duration of youtube video (in seconds)"
+      },
+      "has_captions": {
+        "type": "boolean",
+        "description": "does the video have captions?"
+      },
+      "has_chapters": {
+        "type": "boolean",
+        "description": "is the video broken down into various sections (i.e chapters)?"
+      },
+      "has_affiliate_links": {
+        "type": "boolean",
+        "description": "from the description scan"
+      }
+    },
+    "additionalProperties": false
+  }

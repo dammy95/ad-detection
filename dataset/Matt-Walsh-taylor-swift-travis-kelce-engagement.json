@@ -1,0 +1,40 @@
+{
+    "notes": "We Have To Talk About Taylor Swift And Travis Kelce’s Engagment\n\n- hard transition into ad segment\n- change in tone and outfit which suggests ad is pre-recorded on a different day\n- visual slate to indicate beginning and end of ad segment",
+    "language": "en",
+    "segments": [
+      {
+        "brand": "Good Ranchers",
+        "end_s": 472,
+        "end_url": "https://youtu.be/zNgXparJqKQ?t=472",
+        "start_s": 370,
+        "evidence": {
+          "visual": true,
+          "chapter": false,
+          "captions": true,
+          "description": true
+        },
+        "start_url": "https://youtu.be/zNgXparJqKQ?t=370",
+        "confidence": "HIGH",
+        "duration_s": 102,
+        "end_anchor": [
+          "visual_clear"
+        ],
+        "end_caption": "that's Wlash for $40 off and free meat for life. Good ranchers.com. Welcome to the table.",
+        "start_anchor": [
+          "visual_slate"
+        ],
+        "start_caption": "You know, there's nothing like firing up the grill for the family on a weekend, but I got tired of",
+        "trigger_phrase": "I've been a Good Ranchers subscriber for uh a long time now.",
+        "caption_snippet": "When I'm grilling ribe eyes for my wife and kids or making burgers for a camping trip, I know exactly where that meat came from. Plain and simple. I've been a Good Rancher subscriber for uh a long time now. I don't know, three two three years. And we eat Good Ranchers every week. And look, we found the",
+        "boundry_type_start": "hard_cut"
+      }
+    ],
+    "video_id": "zNgXparJqKQ",
+    "video_url": "https://www.youtube.com/watch?v=zNgXparJqKQ",
+    "video_title": "We Have To Talk About Taylor Swift And Travis Kelce’s Engagment",
+    "channel_name": "Matt Walsh",
+    "duration_sec": 774,
+    "has_captions": true,
+    "has_chapters": false,
+    "has_affiliate_links": true
+  }
