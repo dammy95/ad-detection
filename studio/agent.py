@@ -4,21 +4,34 @@ from langgraph.graph import StateGraph, START, END
 from studio.types import InputState, OverallState, SponsoredAds
 from studio.prompts import SYSTEM_PROMPT
 from studio.ai_model import model
+from scripts.chunking import create_time_chunks, merge_segments
+
 
 def thinking_node(state: InputState):
     transcript = state['transcript']
     description = state['description']
 
-    system_message = SYSTEM_PROMPT.format(transcript=transcript, description=description)
+    chunks = create_time_chunks(transcript)
 
-    model_with_struct = model.with_structured_output(SponsoredAds)
+    chunk_results = []
 
-    structured_output = model_with_struct.invoke(system_message)
+    for chunk in chunks:
+        duration = chunk['end_time'] - chunk['start_time']
+        system_message = SYSTEM_PROMPT.format(chunk_start=chunk['start_time'], chunk_end=chunk['end_time'], chunk_duration=duration, transcript=chunk['segments'], description=description)
+        model_with_struct = model.with_structured_output(SponsoredAds)
+        structured_output = model_with_struct.invoke(system_message)
 
-    return {"segments": structured_output['segments']}
+        if len(structured_output['segments']) > 0 and structured_output['has_ads']:
+            chunk_results.extend(structured_output['segments'])
+    
+    merged_segments = merge_segments(chunk_results)
+
+    return {"segments": merged_segments}
+
 
 def answer_node(state: OverallState) -> SponsoredAds:
     return {"segments": state.get('segments', [])}
+
 
 graph = StateGraph(OverallState, input_schema=InputState, output_schema=SponsoredAds)
 graph.add_node("answer_node", answer_node)

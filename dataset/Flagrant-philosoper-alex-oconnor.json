@@ -21886,8 +21886,14 @@
   },
   "output": [
     {
-      "brand": "Self promotion",
+      "brand": "akaashsingh.com",
       "start_s": 928,
+      "end_s": 968,
+      "duration_s": 40
+    },
+    {
+      "brand": "markgagnonlive.com",
+      "start_s": 968,
       "end_s": 988,
       "duration_s": 60
     },
@@ -21902,6 +21908,12 @@
       "start_s": 2093,
       "end_s": 2175,
       "duration_s": 82
+    },
+    {
+      "brand": "Cornbread Hemp",
+      "start_s": 3581,
+      "end_s": 3635,
+      "duration_s": 54
     },
     {
       "brand": "Gruns",

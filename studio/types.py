@@ -18,6 +18,7 @@ class SegmentItem(TypedDict):
 
 class SponsoredAds(TypedDict):
     segments: list[SegmentItem]
+    has_ads: bool  # Optional field to indicate if any ads were found
 
 
 class InputState(TypedDict):
