@@ -84,7 +84,7 @@ def evaluate_ad_detection(inputs: dict, outputs: dict, reference_outputs: dict) 
     avg_temporal_error = sum(temporal_errors) / len(temporal_errors) if temporal_errors else 0
     
     return {
-        'key': 'evaluate_ad_detection',
+        'key': 'f1_score',
         'score': f1,  # Use F1 as the primary score
         # Additional metrics
         'segment_precision': precision,
