@@ -1,40 +1,4943 @@
 {
-    "notes": "Newcastle’s 10-Man Fightback CRUSHED by Liverpool\n\n- hard transition into sponsored ad\n- qr code indluded in video",
-    "language": "en",
-    "segments": [
-      {
-        "brand": "Surf Shark",
-        "end_s": 1115,
-        "end_url": "https://youtu.be/K_vcNWw_sTk?t=1115",
-        "start_s": 1039,
-        "evidence": {
-          "visual": true,
-          "chapter": false,
-          "captions": true,
-          "description": true
-        },
-        "start_url": "https://youtu.be/K_vcNWw_sTk?t=1039",
-        "confidence": "HIGH",
-        "duration_s": 76,
-        "end_anchor": [
-          "visual_clear"
-        ],
-        "start_anchor": [
-          "caption_phrase",
-          "visual_slate"
-        ],
-        "start_caption": "Amaran? And now, a word from our sponsors. Some of you might have noticed that certain videos that you've",
-        "trigger_phrase": "And the one I use, the best one is Surf Shark.",
-        "caption_snippet": "thoroughly enjoyed watching for many years in the UK are no longer accessible. Yes, all those years of getting your favorites bookmarked have just gone to waste. All that research for nothing. The good news is there's a solution for that, which is a VPN. And the one I use, the best one is Surf Shark. All you got to do is click the link in the description below and you'll get 4 months for free off of your year-long subscription. And the reason we need to do this, lads, is the online",
-        "boundary_type_start": "hard_cut"
-      }
-    ],
+  "input": {
     "video_id": "K_vcNWw_sTk",
-    "video_url": "https://www.youtube.com/watch?v=K_vcNWw_sTk",
-    "video_title": "Newcastle’s 10-Man Fightback CRUSHED by Liverpool",
-    "channel_name": "The Kick Off",
-    "duration_sec": 2016,
-    "has_captions": true,
-    "has_chapters": false,
-    "has_affiliate_links": true
-  }
+    "title": "Newcastle’s 10-Man Fightback CRUSHED by Liverpool",
+    "description": "Go to https://surfshark.com/kickoff for 4 extra months of Surfshark\n\n📧 Business Email : info@truegeordie.com\n\n🎙️ TG Channel : https://youtube.com/@TrueGeordie\n\n🥊 The Pain Game : https://youtube.com/@paingamepodcast\n\n⚽️ The Kick Off : https://youtube.com/@TheKickOff \n\n🐦 Twitter : https://twitter.com/TrueGeordieTG\n\n📸 Instagram : https://instagram.com/TrueGeordieOfficial",
+    "upload_date": "20250826",
+    "uploader": "The Kick Off",
+    "channel": "The Kick Off",
+    "duration": 2016,
+    "view_count": 90476,
+    "like_count": 2292,
+    "tags": [
+      "chelsea",
+      "liverpool",
+      "premier league live",
+      "Football",
+      "Liverpool",
+      "Man Utd",
+      "United",
+      "Chelsea",
+      "Sky Sports Football",
+      "Mark Goldbridge",
+      "Jamie Carragher",
+      "Gary Neville",
+      "The Overlap",
+      "AFTV",
+      "FAN TV",
+      "Goals",
+      "Highlights",
+      "Premier League",
+      "Arsenal",
+      "Arteta",
+      "Arsenal Goals",
+      "Amorim",
+      "Champions League",
+      "Manchester United",
+      "Mbeumo",
+      "Cunha",
+      "Gyokeres",
+      "Sesko",
+      "Osimhen",
+      "Rodrygo",
+      "Football Transfers",
+      "Isak",
+      "Ekitike",
+      "Alexander Isak",
+      "NUFC",
+      "Newcastle United",
+      "LFC",
+      "Isak statement",
+      "NUFC statement"
+    ],
+    "categories": [
+      "Sports"
+    ],
+    "webpage_url": "https://www.youtube.com/watch?v=K_vcNWw_sTk",
+    "thumbnail": "https://i.ytimg.com/vi_webp/K_vcNWw_sTk/maxresdefault.webp",
+    "channel_id": "UCkD-ZOixI0a9FjIExDsHsbg",
+    "channel_url": "https://www.youtube.com/channel/UCkD-ZOixI0a9FjIExDsHsbg",
+    "uploader_id": "@TheKickOff",
+    "uploader_url": "https://www.youtube.com/@TheKickOff",
+    "availability": "public",
+    "age_limit": 0,
+    "live_status": "not_live",
+    "is_live": false,
+    "was_live": false,
+    "transcript": {
+      "language": "English (auto-generated)",
+      "language_code": "en",
+      "is_generated": true,
+      "transcript": [
+        {
+          "text": "[Music]",
+          "start": 0.06,
+          "duration": 5.779
+        },
+        {
+          "text": "Welcome back to the kickoff on location",
+          "start": 2.8,
+          "duration": 5.039
+        },
+        {
+          "text": "today, boys. I'm just just thought I'd",
+          "start": 5.839,
+          "duration": 3.521
+        },
+        {
+          "text": "get away from it all. You know, a lot of",
+          "start": 7.839,
+          "duration": 2.961
+        },
+        {
+          "text": "I've been getting a bit of flack online",
+          "start": 9.36,
+          "duration": 3.279
+        },
+        {
+          "text": "lately. I thought you know what just I",
+          "start": 10.8,
+          "duration": 3.12
+        },
+        {
+          "text": "just need to relax. Do you know what I",
+          "start": 12.639,
+          "duration": 2.96
+        },
+        {
+          "text": "mean? Just take myself out of it.",
+          "start": 13.92,
+          "duration": 4.64
+        },
+        {
+          "text": "Uh but last night, Newcastle United took",
+          "start": 15.599,
+          "duration": 5.68
+        },
+        {
+          "text": "on Liverpool at home uh without a",
+          "start": 18.56,
+          "duration": 4.719
+        },
+        {
+          "text": "recognized striker in the squad and",
+          "start": 21.279,
+          "duration": 4.641
+        },
+        {
+          "text": "pretty soon after without uh 11 men on",
+          "start": 23.279,
+          "duration": 6.721
+        },
+        {
+          "text": "the pitch. Um, a really weird feeling",
+          "start": 25.92,
+          "duration": 7.44
+        },
+        {
+          "text": "after that game to go and do what we did",
+          "start": 30.0,
+          "duration": 6.079
+        },
+        {
+          "text": "with 10 men to the champions, one of the",
+          "start": 33.36,
+          "duration": 4.24
+        },
+        {
+          "text": "best sides in the world to be fair to",
+          "start": 36.079,
+          "duration": 5.361
+        },
+        {
+          "text": "them. And uh, as much as every Liverpool",
+          "start": 37.6,
+          "duration": 5.44
+        },
+        {
+          "text": "Liverpool fan seems to want me to be",
+          "start": 41.44,
+          "duration": 4.639
+        },
+        {
+          "text": "gutted and be bitter about it. Uh, I've",
+          "start": 43.04,
+          "duration": 5.44
+        },
+        {
+          "text": "never been more proud of a Newcastle",
+          "start": 46.079,
+          "duration": 6.881
+        },
+        {
+          "text": "team in defeat. I've never been more",
+          "start": 48.48,
+          "duration": 7.2
+        },
+        {
+          "text": "I feel like um coming into the season we",
+          "start": 52.96,
+          "duration": 5.36
+        },
+        {
+          "text": "were so like low in the fan base and",
+          "start": 55.68,
+          "duration": 5.28
+        },
+        {
+          "text": "that we were bantered so much and yet if",
+          "start": 58.32,
+          "duration": 3.919
+        },
+        {
+          "text": "you look at the way we performed in",
+          "start": 60.96,
+          "duration": 3.68
+        },
+        {
+          "text": "backto back games the level of fight was",
+          "start": 62.239,
+          "duration": 4.801
+        },
+        {
+          "text": "we've shown you know the characters that",
+          "start": 64.64,
+          "duration": 4.159
+        },
+        {
+          "text": "we've got in the team and Dan Burn and",
+          "start": 67.04,
+          "duration": 5.439
+        },
+        {
+          "text": "Bruno Gimmeish and it there's some games",
+          "start": 68.799,
+          "duration": 5.441
+        },
+        {
+          "text": "you lose and you feel like [ __ ] sake",
+          "start": 72.479,
+          "duration": 3.201
+        },
+        {
+          "text": "that's unacceptable and then there's",
+          "start": 74.24,
+          "duration": 3.519
+        },
+        {
+          "text": "some games you go well what else could",
+          "start": 75.68,
+          "duration": 4.0
+        },
+        {
+          "text": "we have done like really. I mean, it was",
+          "start": 77.759,
+          "duration": 4.4
+        },
+        {
+          "text": "a joke how how how amazing the lads",
+          "start": 79.68,
+          "duration": 4.079
+        },
+        {
+          "text": "performed aside from, you know, you can",
+          "start": 82.159,
+          "duration": 3.121
+        },
+        {
+          "text": "make the we'll get into the Gordon",
+          "start": 83.759,
+          "duration": 3.68
+        },
+        {
+          "text": "sending off, but",
+          "start": 85.28,
+          "duration": 4.0
+        },
+        {
+          "text": "what else do I what what can I expect",
+          "start": 87.439,
+          "duration": 3.36
+        },
+        {
+          "text": "from them? Do you know what I mean?",
+          "start": 89.28,
+          "duration": 2.96
+        },
+        {
+          "text": "But do you know what, Brian? I know I",
+          "start": 90.799,
+          "duration": 2.801
+        },
+        {
+          "text": "know you want to wait till we get into",
+          "start": 92.24,
+          "duration": 3.839
+        },
+        {
+          "text": "the Gordon incident, but it there's a",
+          "start": 93.6,
+          "duration": 4.8
+        },
+        {
+          "text": "part of me watching Newcastle where when",
+          "start": 96.079,
+          "duration": 4.481
+        },
+        {
+          "text": "you guys just play football, you're",
+          "start": 98.4,
+          "duration": 3.52
+        },
+        {
+          "text": "really good. Do you know what I mean?",
+          "start": 100.56,
+          "duration": 2.96
+        },
+        {
+          "text": "You're you're literally a striker short",
+          "start": 101.92,
+          "duration": 3.199
+        },
+        {
+          "text": "of being one of the better teams in the",
+          "start": 103.52,
+          "duration": 3.44
+        },
+        {
+          "text": "league. And there is a part of me when I",
+          "start": 105.119,
+          "duration": 3.201
+        },
+        {
+          "text": "watch Newcastle, especially at St.",
+          "start": 106.96,
+          "duration": 2.96
+        },
+        {
+          "text": "James's Park, where there's so much",
+          "start": 108.32,
+          "duration": 4.0
+        },
+        {
+          "text": "fight, so much aggression and then",
+          "start": 109.92,
+          "duration": 4.239
+        },
+        {
+          "text": "things like the Anthony Gordon incident",
+          "start": 112.32,
+          "duration": 3.92
+        },
+        {
+          "text": "happen, I almost feel like, do they need",
+          "start": 114.159,
+          "duration": 4.32
+        },
+        {
+          "text": "to like cool it down a level? And I",
+          "start": 116.24,
+          "duration": 4.32
+        },
+        {
+          "text": "think the response No, but you know, I'm",
+          "start": 118.479,
+          "duration": 3.761
+        },
+        {
+          "text": "I'm serious about I think the response",
+          "start": 120.56,
+          "duration": 3.519
+        },
+        {
+          "text": "from the squad to what's happened this",
+          "start": 122.24,
+          "duration": 2.559
+        },
+        {
+          "text": "summer,",
+          "start": 124.079,
+          "duration": 2.241
+        },
+        {
+          "text": "it's clearly wound them up and they've",
+          "start": 124.799,
+          "duration": 2.96
+        },
+        {
+          "text": "clearly gone, you know what, the world's",
+          "start": 126.32,
+          "duration": 3.04
+        },
+        {
+          "text": "against us. We're not allowed to spend",
+          "start": 127.759,
+          "duration": 3.2
+        },
+        {
+          "text": "any money. The big clubs are trying to",
+          "start": 129.36,
+          "duration": 3.28
+        },
+        {
+          "text": "pick off our best players. So, what",
+          "start": 130.959,
+          "duration": 2.881
+        },
+        {
+          "text": "we're going to do is stick together and",
+          "start": 132.64,
+          "duration": 2.72
+        },
+        {
+          "text": "do what we do best, which is fight our",
+          "start": 133.84,
+          "duration": 3.68
+        },
+        {
+          "text": "way out of a corner. I almost feel like",
+          "start": 135.36,
+          "duration": 4.239
+        },
+        {
+          "text": "what someone needs to do there is just",
+          "start": 137.52,
+          "duration": 4.0
+        },
+        {
+          "text": "tell them to like take a minute before",
+          "start": 139.599,
+          "duration": 4.161
+        },
+        {
+          "text": "kickoff and just calm down a bit. It",
+          "start": 141.52,
+          "duration": 4.4
+        },
+        {
+          "text": "It's not just the aggression going in a",
+          "start": 143.76,
+          "duration": 4.8
+        },
+        {
+          "text": "tackles in the box. They're snapping at",
+          "start": 145.92,
+          "duration": 4.319
+        },
+        {
+          "text": "things. Do you know what I mean? They're",
+          "start": 148.56,
+          "duration": 4.48
+        },
+        {
+          "text": "ramped up to to a million and it's like",
+          "start": 150.239,
+          "duration": 5.36
+        },
+        {
+          "text": "if you just come down one degree, you're",
+          "start": 153.04,
+          "duration": 4.0
+        },
+        {
+          "text": "one of the best teams in the league.",
+          "start": 155.599,
+          "duration": 3.92
+        },
+        {
+          "text": "I disagree. I disagree. I think the",
+          "start": 157.04,
+          "duration": 4.8
+        },
+        {
+          "text": "fight is is everything that's wrong.",
+          "start": 159.519,
+          "duration": 3.841
+        },
+        {
+          "text": "When I look at them and I look at my",
+          "start": 161.84,
+          "duration": 2.96
+        },
+        {
+          "text": "club, I just get pissed off. I was",
+          "start": 163.36,
+          "duration": 4.08
+        },
+        {
+          "text": "watching the game fuming because I was",
+          "start": 164.8,
+          "duration": 4.799
+        },
+        {
+          "text": "looking at the attitude of look at Bruno",
+          "start": 167.44,
+          "duration": 5.36
+        },
+        {
+          "text": "Garish versus my goal, my my captain",
+          "start": 169.599,
+          "duration": 5.601
+        },
+        {
+          "text": "that got attacked by a referee and he",
+          "start": 172.8,
+          "duration": 3.92
+        },
+        {
+          "text": "can't concentrate on taking his [ __ ]",
+          "start": 175.2,
+          "duration": 3.52
+        },
+        {
+          "text": "penalty. Excuse my language, but I'm",
+          "start": 176.72,
+          "duration": 3.68
+        },
+        {
+          "text": "looking at that game saying, \"Look at",
+          "start": 178.72,
+          "duration": 4.159
+        },
+        {
+          "text": "the fight. Look at the look at them.",
+          "start": 180.4,
+          "duration": 4.4
+        },
+        {
+          "text": "these lot of they're g they're against",
+          "start": 182.879,
+          "duration": 4.161
+        },
+        {
+          "text": "Liverpool the champions and they're not",
+          "start": 184.8,
+          "duration": 3.84
+        },
+        {
+          "text": "saying they're not licking their wounds",
+          "start": 187.04,
+          "duration": 3.919
+        },
+        {
+          "text": "saying oh man I can't believe we're",
+          "start": 188.64,
+          "duration": 4.4
+        },
+        {
+          "text": "going up against this great side how we",
+          "start": 190.959,
+          "duration": 4.481
+        },
+        {
+          "text": "should play in a in this derby for us",
+          "start": 193.04,
+          "duration": 4.88
+        },
+        {
+          "text": "this is a derby for us we play Liverpool",
+          "start": 195.44,
+          "duration": 4.24
+        },
+        {
+          "text": "we're we're almost trying to get out",
+          "start": 197.92,
+          "duration": 5.599
+        },
+        {
+          "text": "there with like okay like unscathed",
+          "start": 199.68,
+          "duration": 6.559
+        },
+        {
+          "text": "where this lot 10 men you have to",
+          "start": 203.519,
+          "duration": 6.241
+        },
+        {
+          "text": "understand 10 men said okay they've been",
+          "start": 206.239,
+          "duration": 5.121
+        },
+        {
+          "text": "they've written this fixture down and",
+          "start": 209.76,
+          "duration": 3.44
+        },
+        {
+          "text": "they circled it You know, they're like,",
+          "start": 211.36,
+          "duration": 3.599
+        },
+        {
+          "text": "I can't wait for this game. Bruno",
+          "start": 213.2,
+          "duration": 3.599
+        },
+        {
+          "text": "Gimmeish proing the picture of him in",
+          "start": 214.959,
+          "duration": 4.241
+        },
+        {
+          "text": "the shirt. You want that from if I'm a",
+          "start": 216.799,
+          "duration": 4.321
+        },
+        {
+          "text": "if I was a Newcastle fan, I'm looking at",
+          "start": 219.2,
+          "duration": 4.56
+        },
+        {
+          "text": "that saying, [ __ ] hell. These guys",
+          "start": 221.12,
+          "duration": 5.52
+        },
+        {
+          "text": "are with us, the fans. They feel exactly",
+          "start": 223.76,
+          "duration": 5.039
+        },
+        {
+          "text": "the same as us. Let's go. So, if my guy",
+          "start": 226.64,
+          "duration": 4.08
+        },
+        {
+          "text": "gets sent off, I'm walking to the stands",
+          "start": 228.799,
+          "duration": 4.0
+        },
+        {
+          "text": "with him, bro. I'm getting I'm cuz",
+          "start": 230.72,
+          "duration": 3.92
+        },
+        {
+          "text": "that's what I want to see. I want to see",
+          "start": 232.799,
+          "duration": 4.321
+        },
+        {
+          "text": "fight. And yesterday they thought and",
+          "start": 234.64,
+          "duration": 4.56
+        },
+        {
+          "text": "there is the argument in that mafia",
+          "start": 237.12,
+          "duration": 4.64
+        },
+        {
+          "text": "thing because there is some challenges",
+          "start": 239.2,
+          "duration": 4.56
+        },
+        {
+          "text": "that need to be discussed that were let",
+          "start": 241.76,
+          "duration": 4.32
+        },
+        {
+          "text": "off when a man's running in and he's",
+          "start": 243.76,
+          "duration": 4.88
+        },
+        {
+          "text": "clean on goal. Why is it not there's a",
+          "start": 246.08,
+          "duration": 3.92
+        },
+        {
+          "text": "you know that pull down when we got in",
+          "start": 248.64,
+          "duration": 3.76
+        },
+        {
+          "text": "our game where in the Fulham game where",
+          "start": 250.0,
+          "duration": 5.439
+        },
+        {
+          "text": "um who got dragged down um Mason Mount",
+          "start": 252.4,
+          "duration": 5.119
+        },
+        {
+          "text": "gets dragged down and it they gave us a",
+          "start": 255.439,
+          "duration": 4.241
+        },
+        {
+          "text": "red card on V. What are you telling me",
+          "start": 257.519,
+          "duration": 3.84
+        },
+        {
+          "text": "about the other one in the Newcastle",
+          "start": 259.68,
+          "duration": 4.72
+        },
+        {
+          "text": "game? He was in and he gets it gets",
+          "start": 261.359,
+          "duration": 5.441
+        },
+        {
+          "text": "taken down. No, it doesn't get it",
+          "start": 264.4,
+          "duration": 4.239
+        },
+        {
+          "text": "doesn't go to VA properly. It doesn't",
+          "start": 266.8,
+          "duration": 3.92
+        },
+        {
+          "text": "get looked at. How is that different?",
+          "start": 268.639,
+          "duration": 4.801
+        },
+        {
+          "text": "What's the difference? So, there is so",
+          "start": 270.72,
+          "duration": 5.199
+        },
+        {
+          "text": "much where I feel that they they do",
+          "start": 273.44,
+          "duration": 4.72
+        },
+        {
+          "text": "protect sides like we've been at the",
+          "start": 275.919,
+          "duration": 4.641
+        },
+        {
+          "text": "behest of it, but Liverpool are",
+          "start": 278.16,
+          "duration": 4.4
+        },
+        {
+          "text": "protected by VAR as well. We have to be",
+          "start": 280.56,
+          "duration": 4.24
+        },
+        {
+          "text": "honest and say that like that that's",
+          "start": 282.56,
+          "duration": 3.68
+        },
+        {
+          "text": "something that needs to be looked at.",
+          "start": 284.8,
+          "duration": 3.28
+        },
+        {
+          "text": "And I don't know cuz I didn't get to",
+          "start": 286.24,
+          "duration": 4.16
+        },
+        {
+          "text": "watch the game live. I've watched the um",
+          "start": 288.08,
+          "duration": 4.88
+        },
+        {
+          "text": "I had to watch it back. Where did 11",
+          "start": 290.4,
+          "duration": 4.4
+        },
+        {
+          "text": "minutes extra time come from by the way?",
+          "start": 292.96,
+          "duration": 4.4
+        },
+        {
+          "text": "What happened in the second? Where did",
+          "start": 294.8,
+          "duration": 3.04
+        },
+        {
+          "text": "that come from?",
+          "start": 297.36,
+          "duration": 1.92
+        },
+        {
+          "text": "There was a big head injury. there was",
+          "start": 297.84,
+          "duration": 3.44
+        },
+        {
+          "text": "some injuries to players, but look, uh,",
+          "start": 299.28,
+          "duration": 2.4
+        },
+        {
+          "text": "yeah,",
+          "start": 301.28,
+          "duration": 2.16
+        },
+        {
+          "text": "at the end of the day, it wasn't a",
+          "start": 301.68,
+          "duration": 3.12
+        },
+        {
+          "text": "surprise when the goal went in. But just",
+          "start": 303.44,
+          "duration": 2.72
+        },
+        {
+          "text": "to pick up on a couple of things you've",
+          "start": 304.8,
+          "duration": 5.04
+        },
+        {
+          "text": "said earlier in regards to how we feel,",
+          "start": 306.16,
+          "duration": 6.96
+        },
+        {
+          "text": "you know, the ESAC thing, it it puts",
+          "start": 309.84,
+          "duration": 4.96
+        },
+        {
+          "text": "such a cloud over the club and it made",
+          "start": 313.12,
+          "duration": 4.0
+        },
+        {
+          "text": "us feel like all the hype around",
+          "start": 314.8,
+          "duration": 4.08
+        },
+        {
+          "text": "Newcastle was really squashed when a",
+          "start": 317.12,
+          "duration": 3.04
+        },
+        {
+          "text": "player who you think is your best",
+          "start": 318.88,
+          "duration": 3.599
+        },
+        {
+          "text": "player, you know, talks about the club,",
+          "start": 320.16,
+          "duration": 3.759
+        },
+        {
+          "text": "like treats the club in the way he has",
+          "start": 322.479,
+          "duration": 4.401
+        },
+        {
+          "text": "done. And like Bruno Gimme, especially",
+          "start": 323.919,
+          "duration": 5.601
+        },
+        {
+          "text": "in players like him, they've just fired",
+          "start": 326.88,
+          "duration": 4.64
+        },
+        {
+          "text": "up the whole fan base now. And it it m",
+          "start": 329.52,
+          "duration": 3.76
+        },
+        {
+          "text": "it's actually made you appreciate them",
+          "start": 331.52,
+          "duration": 3.92
+        },
+        {
+          "text": "even more if that was even possible.",
+          "start": 333.28,
+          "duration": 3.44
+        },
+        {
+          "text": "Going back to the sending off with",
+          "start": 335.44,
+          "duration": 4.56
+        },
+        {
+          "text": "Anthony Gordon, I understand the point",
+          "start": 336.72,
+          "duration": 6.4
+        },
+        {
+          "text": "Jacobs make and I I get it. But I think",
+          "start": 340.0,
+          "duration": 4.88
+        },
+        {
+          "text": "that's more of an Anthony Gordon issue",
+          "start": 343.12,
+          "duration": 4.0
+        },
+        {
+          "text": "than a player than a whole team issue",
+          "start": 344.88,
+          "duration": 5.28
+        },
+        {
+          "text": "because uh Anthony Gordon I have",
+          "start": 347.12,
+          "duration": 5.359
+        },
+        {
+          "text": "questions over his mentality. I think",
+          "start": 350.16,
+          "duration": 6.0
+        },
+        {
+          "text": "that he has the talent to be one of the",
+          "start": 352.479,
+          "duration": 6.241
+        },
+        {
+          "text": "best players in the league. his f like",
+          "start": 356.16,
+          "duration": 4.08
+        },
+        {
+          "text": "when he had that breakout season for",
+          "start": 358.72,
+          "duration": 3.919
+        },
+        {
+          "text": "Newcastle, he was unplayable at times,",
+          "start": 360.24,
+          "duration": 5.6
+        },
+        {
+          "text": "but if you look at like the cup final",
+          "start": 362.639,
+          "duration": 4.4
+        },
+        {
+          "text": "last season, he missed that through",
+          "start": 365.84,
+          "duration": 4.079
+        },
+        {
+          "text": "suspension. Like he has this thing where",
+          "start": 367.039,
+          "duration": 4.88
+        },
+        {
+          "text": "he just loses his mind a little bit and",
+          "start": 369.919,
+          "duration": 4.081
+        },
+        {
+          "text": "there's a lack of composure. And I think",
+          "start": 371.919,
+          "duration": 4.801
+        },
+        {
+          "text": "a great example of that would be every",
+          "start": 374.0,
+          "duration": 5.12
+        },
+        {
+          "text": "single time he plays Everton, he really",
+          "start": 376.72,
+          "duration": 4.0
+        },
+        {
+          "text": "struggles in those games because they're",
+          "start": 379.12,
+          "duration": 3.919
+        },
+        {
+          "text": "in his head. and like the and I think",
+          "start": 380.72,
+          "duration": 4.64
+        },
+        {
+          "text": "that he has a lot to work on both",
+          "start": 383.039,
+          "duration": 4.081
+        },
+        {
+          "text": "psychology wise if he wants to get the",
+          "start": 385.36,
+          "duration": 4.16
+        },
+        {
+          "text": "most out of his ability. I I credit it",
+          "start": 387.12,
+          "duration": 3.44
+        },
+        {
+          "text": "to him because he played [ __ ]",
+          "start": 389.52,
+          "duration": 3.2
+        },
+        {
+          "text": "brilliantly before the the sending off.",
+          "start": 390.56,
+          "duration": 3.68
+        },
+        {
+          "text": "But I think um",
+          "start": 392.72,
+          "duration": 3.199
+        },
+        {
+          "text": "that is a worry and look",
+          "start": 394.24,
+          "duration": 3.28
+        },
+        {
+          "text": "he shouldn't be playing center forward",
+          "start": 395.919,
+          "duration": 4.481
+        },
+        {
+          "text": "anyway. you you you know you you you",
+          "start": 397.52,
+          "duration": 5.28
+        },
+        {
+          "text": "wonder what Alexander Asak is thinking",
+          "start": 400.4,
+          "duration": 5.519
+        },
+        {
+          "text": "watching you know 10 of his mates you",
+          "start": 402.8,
+          "duration": 5.28
+        },
+        {
+          "text": "know you'd think they're mates uh",
+          "start": 405.919,
+          "duration": 3.601
+        },
+        {
+          "text": "struggling like [ __ ] against one of the",
+          "start": 408.08,
+          "duration": 3.119
+        },
+        {
+          "text": "best sides in world football knowing",
+          "start": 409.52,
+          "duration": 4.959
+        },
+        {
+          "text": "fine well in the last two games if he'd",
+          "start": 411.199,
+          "duration": 5.601
+        },
+        {
+          "text": "have played or even a good striker not",
+          "start": 414.479,
+          "duration": 4.0
+        },
+        {
+          "text": "even on the level of his we'd have",
+          "start": 416.8,
+          "duration": 3.36
+        },
+        {
+          "text": "[ __ ] probably won both of the games",
+          "start": 418.479,
+          "duration": 3.361
+        },
+        {
+          "text": "actually if we hadn't have been playing",
+          "start": 420.16,
+          "duration": 4.96
+        },
+        {
+          "text": "Gordon up front so it's frustrating but",
+          "start": 421.84,
+          "duration": 6.639
+        },
+        {
+          "text": "also I'm not that demoralized because I",
+          "start": 425.12,
+          "duration": 4.639
+        },
+        {
+          "text": "think I was more worried that we'd come",
+          "start": 428.479,
+          "duration": 2.961
+        },
+        {
+          "text": "out playing [ __ ] this season and that",
+          "start": 429.759,
+          "duration": 3.521
+        },
+        {
+          "text": "the the mentality wouldn't be right. And",
+          "start": 431.44,
+          "duration": 3.759
+        },
+        {
+          "text": "I'm I'm more just kind of a bit like",
+          "start": 433.28,
+          "duration": 3.759
+        },
+        {
+          "text": "[ __ ] me if if Eddie how could spend",
+          "start": 435.199,
+          "duration": 4.72
+        },
+        {
+          "text": "money. The let the the tactical the way",
+          "start": 437.039,
+          "duration": 5.761
+        },
+        {
+          "text": "that you see Eddie take on Arie Slot or",
+          "start": 439.919,
+          "duration": 6.0
+        },
+        {
+          "text": "Teta with you know significantly lesser",
+          "start": 442.8,
+          "duration": 5.36
+        },
+        {
+          "text": "value squads and really give them",
+          "start": 445.919,
+          "duration": 4.961
+        },
+        {
+          "text": "massive problems every [ __ ] time. I",
+          "start": 448.16,
+          "duration": 4.08
+        },
+        {
+          "text": "think that speaks volumes about what",
+          "start": 450.88,
+          "duration": 4.48
+        },
+        {
+          "text": "Eddie How is as a manager. Um Josh, do",
+          "start": 452.24,
+          "duration": 6.56
+        },
+        {
+          "text": "you have any thoughts on the game mate?",
+          "start": 455.36,
+          "duration": 6.72
+        },
+        {
+          "text": "I think what is um every Newcastle fan",
+          "start": 458.8,
+          "duration": 4.799
+        },
+        {
+          "text": "needs now is the end of the transfer",
+          "start": 462.08,
+          "duration": 3.519
+        },
+        {
+          "text": "window and a resolution either way. And",
+          "start": 463.599,
+          "duration": 3.921
+        },
+        {
+          "text": "I think what they need to then do is",
+          "start": 465.599,
+          "duration": 3.681
+        },
+        {
+          "text": "take all of that anger and all of that",
+          "start": 467.52,
+          "duration": 3.84
+        },
+        {
+          "text": "fight and use it in a tactical way. I",
+          "start": 469.28,
+          "duration": 3.68
+        },
+        {
+          "text": "don't think we can be going into games",
+          "start": 471.36,
+          "duration": 4.16
+        },
+        {
+          "text": "now with the same sort of like anger and",
+          "start": 472.96,
+          "duration": 5.519
+        },
+        {
+          "text": "disgust. I think it like both the fan",
+          "start": 475.52,
+          "duration": 5.76
+        },
+        {
+          "text": "base and also the team need to start",
+          "start": 478.479,
+          "duration": 5.28
+        },
+        {
+          "text": "relaxing, you know, having a level of",
+          "start": 481.28,
+          "duration": 4.72
+        },
+        {
+          "text": "aggression down and start thinking",
+          "start": 483.759,
+          "duration": 3.761
+        },
+        {
+          "text": "tactically. And I think when you when",
+          "start": 486.0,
+          "duration": 2.879
+        },
+        {
+          "text": "you do do that and this isn't to",
+          "start": 487.52,
+          "duration": 2.72
+        },
+        {
+          "text": "demonstrate the performance. I think the",
+          "start": 488.879,
+          "duration": 3.201
+        },
+        {
+          "text": "performance was exceptional against",
+          "start": 490.24,
+          "duration": 3.679
+        },
+        {
+          "text": "Liverpool. And it really it shows how",
+          "start": 492.08,
+          "duration": 4.32
+        },
+        {
+          "text": "good Eddie How's management is. I think",
+          "start": 493.919,
+          "duration": 4.56
+        },
+        {
+          "text": "now they've got to put this all of this",
+          "start": 496.4,
+          "duration": 4.239
+        },
+        {
+          "text": "um this stuff behind the transfer window",
+          "start": 498.479,
+          "duration": 4.72
+        },
+        {
+          "text": "etc. and start playing you know the",
+          "start": 500.639,
+          "duration": 5.361
+        },
+        {
+          "text": "season proper because even though",
+          "start": 503.199,
+          "duration": 4.481
+        },
+        {
+          "text": "everything has happened, even though",
+          "start": 506.0,
+          "duration": 3.599
+        },
+        {
+          "text": "there's been all of this turmoil behind",
+          "start": 507.68,
+          "duration": 3.919
+        },
+        {
+          "text": "the scenes, there is still a really good",
+          "start": 509.599,
+          "duration": 4.56
+        },
+        {
+          "text": "team there. And I think you will end up",
+          "start": 511.599,
+          "duration": 4.32
+        },
+        {
+          "text": "getting another striker irregardless if",
+          "start": 514.159,
+          "duration": 4.24
+        },
+        {
+          "text": "you keep Isak or not. And when you do",
+          "start": 515.919,
+          "duration": 3.841
+        },
+        {
+          "text": "that, you're going to have a lot more",
+          "start": 518.399,
+          "duration": 3.2
+        },
+        {
+          "text": "keys as a team. I know what your point",
+          "start": 519.76,
+          "duration": 3.519
+        },
+        {
+          "text": "is in terms of the Gordon thing about he",
+          "start": 521.599,
+          "duration": 2.881
+        },
+        {
+          "text": "shouldn't necessarily be playing up",
+          "start": 523.279,
+          "duration": 2.481
+        },
+        {
+          "text": "front, but as you say, I thought he",
+          "start": 524.48,
+          "duration": 3.039
+        },
+        {
+          "text": "played really well. I think it's the",
+          "start": 525.76,
+          "duration": 3.28
+        },
+        {
+          "text": "fact that the other wingers aren't",
+          "start": 527.519,
+          "duration": 2.88
+        },
+        {
+          "text": "necessarily pulling their weight when",
+          "start": 529.04,
+          "duration": 3.28
+        },
+        {
+          "text": "Gordon is not there. Like Barnes, I",
+          "start": 530.399,
+          "duration": 3.921
+        },
+        {
+          "text": "thought was just absolutely terrible.",
+          "start": 532.32,
+          "duration": 3.28
+        },
+        {
+          "text": "And this is the thing.",
+          "start": 534.32,
+          "duration": 3.36
+        },
+        {
+          "text": "You will get you will strengthen by the",
+          "start": 535.6,
+          "duration": 3.84
+        },
+        {
+          "text": "end of the window. And when you go",
+          "start": 537.68,
+          "duration": 4.4
+        },
+        {
+          "text": "electric though, Alang was good. I think",
+          "start": 539.44,
+          "duration": 4.24
+        },
+        {
+          "text": "my the main thing that I'm talking about",
+          "start": 542.08,
+          "duration": 4.319
+        },
+        {
+          "text": "there is Barnes. I just think like I I",
+          "start": 543.68,
+          "duration": 4.56
+        },
+        {
+          "text": "always used to banter Brian and I used",
+          "start": 546.399,
+          "duration": 3.12
+        },
+        {
+          "text": "to say Barnes is actually all right.",
+          "start": 548.24,
+          "duration": 2.4
+        },
+        {
+          "text": "Like he's actually a decent player. When",
+          "start": 549.519,
+          "duration": 2.241
+        },
+        {
+          "text": "I whenever I've watched him in",
+          "start": 550.64,
+          "duration": 3.36
+        },
+        {
+          "text": "highlights mainly I've always been like",
+          "start": 551.76,
+          "duration": 4.32
+        },
+        {
+          "text": "he's had good moments in games but [ __ ]",
+          "start": 554.0,
+          "duration": 3.76
+        },
+        {
+          "text": "me that performance with him that look",
+          "start": 556.08,
+          "duration": 3.04
+        },
+        {
+          "text": "like a championship player. I was",
+          "start": 557.76,
+          "duration": 4.4
+        },
+        {
+          "text": "watching Barnes on on that side. But I I",
+          "start": 559.12,
+          "duration": 5.279
+        },
+        {
+          "text": "look I I think there's the Newcast",
+          "start": 562.16,
+          "duration": 4.08
+        },
+        {
+          "text": "generally seem to be very pessimistic at",
+          "start": 564.399,
+          "duration": 3.041
+        },
+        {
+          "text": "the moment and they don't believe that",
+          "start": 566.24,
+          "duration": 3.2
+        },
+        {
+          "text": "their season could be a good season. I",
+          "start": 567.44,
+          "duration": 3.92
+        },
+        {
+          "text": "think the performances alone show that",
+          "start": 569.44,
+          "duration": 3.36
+        },
+        {
+          "text": "you can have a very good season this",
+          "start": 571.36,
+          "duration": 2.64
+        },
+        {
+          "text": "year regard irregardless",
+          "start": 572.8,
+          "duration": 4.159
+        },
+        {
+          "text": "they need to they need to let Isack go",
+          "start": 574.0,
+          "duration": 4.72
+        },
+        {
+          "text": "just to let because you know what what",
+          "start": 576.959,
+          "duration": 3.761
+        },
+        {
+          "text": "you've seen in the team is any team",
+          "start": 578.72,
+          "duration": 3.6
+        },
+        {
+          "text": "that's that riled up and fighting like",
+          "start": 580.72,
+          "duration": 5.119
+        },
+        {
+          "text": "that they're fuming with Alexander don't",
+          "start": 582.32,
+          "duration": 4.959
+        },
+        {
+          "text": "even bring him back into that dressing",
+          "start": 585.839,
+          "duration": 3.201
+        },
+        {
+          "text": "room because they'll lose something you",
+          "start": 587.279,
+          "duration": 3.521
+        },
+        {
+          "text": "bring him back you're placating to this",
+          "start": 589.04,
+          "duration": 4.64
+        },
+        {
+          "text": "guy who still wants to leave in Jan or",
+          "start": 590.8,
+          "duration": 5.28
+        },
+        {
+          "text": "whenever any window opens he's going to",
+          "start": 593.68,
+          "duration": 4.32
+        },
+        {
+          "text": "want to be out of there you can't afford",
+          "start": 596.08,
+          "duration": 4.96
+        },
+        {
+          "text": "to do Now you have a team that is buying",
+          "start": 598.0,
+          "duration": 5.76
+        },
+        {
+          "text": "into it's us against the world. Let him",
+          "start": 601.04,
+          "duration": 5.12
+        },
+        {
+          "text": "leave and any I believe now with the",
+          "start": 603.76,
+          "duration": 4.24
+        },
+        {
+          "text": "style with the style of football and the",
+          "start": 606.16,
+          "duration": 3.76
+        },
+        {
+          "text": "attacks that they do have anyone will",
+          "start": 608.0,
+          "duration": 3.92
+        },
+        {
+          "text": "score. Jackson will score in that team.",
+          "start": 609.92,
+          "duration": 4.56
+        },
+        {
+          "text": "You go out and find even that is that a",
+          "start": 611.92,
+          "duration": 4.32
+        },
+        {
+          "text": "backup striker that Culo that scored",
+          "start": 614.48,
+          "duration": 3.2
+        },
+        {
+          "text": "that last minute young kids.",
+          "start": 616.24,
+          "duration": 3.92
+        },
+        {
+          "text": "Yeah. Like the way they create chances.",
+          "start": 617.68,
+          "duration": 4.399
+        },
+        {
+          "text": "I call this similar to Arsenal where",
+          "start": 620.16,
+          "duration": 4.0
+        },
+        {
+          "text": "they create enough chances that even if",
+          "start": 622.079,
+          "duration": 4.401
+        },
+        {
+          "text": "you put a a makeshift striker in a",
+          "start": 624.16,
+          "duration": 4.4
+        },
+        {
+          "text": "midfielder in there, he's going to score",
+          "start": 626.48,
+          "duration": 4.08
+        },
+        {
+          "text": "because there's chances being created.",
+          "start": 628.56,
+          "duration": 3.6
+        },
+        {
+          "text": "They they they tried to service the",
+          "start": 630.56,
+          "duration": 3.76
+        },
+        {
+          "text": "striker. I wouldn't worry. The isach",
+          "start": 632.16,
+          "duration": 5.04
+        },
+        {
+          "text": "thing, he's he's he's acted a bit like",
+          "start": 634.32,
+          "duration": 4.4
+        },
+        {
+          "text": "he's been petulant. Yes, he's been",
+          "start": 637.2,
+          "duration": 4.48
+        },
+        {
+          "text": "promised whatever, but your team looked",
+          "start": 638.72,
+          "duration": 5.679
+        },
+        {
+          "text": "together. Let them stay together and",
+          "start": 641.68,
+          "duration": 3.92
+        },
+        {
+          "text": "move him on. Can",
+          "start": 644.399,
+          "duration": 3.361
+        },
+        {
+          "text": "I just say there's one caveat? There's",
+          "start": 645.6,
+          "duration": 3.679
+        },
+        {
+          "text": "one reason why you wouldn't necessarily",
+          "start": 647.76,
+          "duration": 3.6
+        },
+        {
+          "text": "do that though, KG, is you could keep",
+          "start": 649.279,
+          "duration": 4.0
+        },
+        {
+          "text": "him for another year. You haven't got",
+          "start": 651.36,
+          "duration": 4.08
+        },
+        {
+          "text": "this thing of we've brought in £130",
+          "start": 653.279,
+          "duration": 4.0
+        },
+        {
+          "text": "million and therefore every club that",
+          "start": 655.44,
+          "duration": 3.04
+        },
+        {
+          "text": "we're going to have is going to know",
+          "start": 657.279,
+          "duration": 2.321
+        },
+        {
+          "text": "that we've brought in that kind of",
+          "start": 658.48,
+          "duration": 3.28
+        },
+        {
+          "text": "money. Keep him for another year. Do all",
+          "start": 659.6,
+          "duration": 4.239
+        },
+        {
+          "text": "of your business early and make sure",
+          "start": 661.76,
+          "duration": 4.16
+        },
+        {
+          "text": "that it's ready to go for next summer",
+          "start": 663.839,
+          "duration": 3.761
+        },
+        {
+          "text": "and then let him go next summer. Maybe",
+          "start": 665.92,
+          "duration": 3.44
+        },
+        {
+          "text": "even get a little bit less money, but",
+          "start": 667.6,
+          "duration": 3.359
+        },
+        {
+          "text": "know that people aren't going to take",
+          "start": 669.36,
+          "duration": 2.719
+        },
+        {
+          "text": "the piss.",
+          "start": 670.959,
+          "duration": 4.081
+        },
+        {
+          "text": "Is not going anywhere. Um because the",
+          "start": 672.079,
+          "duration": 4.801
+        },
+        {
+          "text": "market has such little value in it right",
+          "start": 675.04,
+          "duration": 3.52
+        },
+        {
+          "text": "now like you know the like the price",
+          "start": 676.88,
+          "duration": 3.84
+        },
+        {
+          "text": "that Chelsea want for Jackson no one's",
+          "start": 678.56,
+          "duration": 3.44
+        },
+        {
+          "text": "there's no way we're going to pay that",
+          "start": 680.72,
+          "duration": 3.44
+        },
+        {
+          "text": "for as much as I wouldn't mind Jackson I",
+          "start": 682.0,
+          "duration": 4.16
+        },
+        {
+          "text": "think he's quite harshly talked about",
+          "start": 684.16,
+          "duration": 3.2
+        },
+        {
+          "text": "something because I do think he's a",
+          "start": 686.16,
+          "duration": 2.239
+        },
+        {
+          "text": "solid footballer even though his",
+          "start": 687.36,
+          "duration": 3.68
+        },
+        {
+          "text": "finishing is a bit [ __ ] but uh I think",
+          "start": 688.399,
+          "duration": 4.321
+        },
+        {
+          "text": "we're going to get Lawson in I think",
+          "start": 691.04,
+          "duration": 3.6
+        },
+        {
+          "text": "we'll make that we'll finish that cuz",
+          "start": 692.72,
+          "duration": 3.119
+        },
+        {
+          "text": "there's no way we're going to pay the",
+          "start": 694.64,
+          "duration": 3.199
+        },
+        {
+          "text": "money for whistion",
+          "start": 695.839,
+          "duration": 3.921
+        },
+        {
+          "text": "for a kid who's nearly 30 and you know",
+          "start": 697.839,
+          "duration": 3.041
+        },
+        {
+          "text": "it's just no way",
+          "start": 699.76,
+          "duration": 3.04
+        },
+        {
+          "text": "it's not happening so we'll do Lawson I",
+          "start": 700.88,
+          "duration": 3.519
+        },
+        {
+          "text": "think We'll close that deal, then we'll",
+          "start": 702.8,
+          "duration": 3.68
+        },
+        {
+          "text": "bring with Isak back in. That's my",
+          "start": 704.399,
+          "duration": 3.841
+        },
+        {
+          "text": "opinion because the bosses of the club",
+          "start": 706.48,
+          "duration": 3.12
+        },
+        {
+          "text": "have just been to his house in the last",
+          "start": 708.24,
+          "duration": 3.52
+        },
+        {
+          "text": "24 hours and they try to have it out",
+          "start": 709.6,
+          "duration": 4.16
+        },
+        {
+          "text": "with him and try to get him back on side",
+          "start": 711.76,
+          "duration": 3.68
+        },
+        {
+          "text": "and I think they'll give him his move",
+          "start": 713.76,
+          "duration": 3.92
+        },
+        {
+          "text": "probably in uh at the end of the season",
+          "start": 715.44,
+          "duration": 3.519
+        },
+        {
+          "text": "probably that that's what will happen.",
+          "start": 717.68,
+          "duration": 3.599
+        },
+        {
+          "text": "And at the end of the day, Liverpool's",
+          "start": 718.959,
+          "duration": 4.401
+        },
+        {
+          "text": "offer was so much lower than what",
+          "start": 721.279,
+          "duration": 3.68
+        },
+        {
+          "text": "Newcastle won. And we could talk about",
+          "start": 723.36,
+          "duration": 2.96
+        },
+        {
+          "text": "whether or not it was a fair offer",
+          "start": 724.959,
+          "duration": 2.641
+        },
+        {
+          "text": "Liverpool think it was, but I don't",
+          "start": 726.32,
+          "duration": 3.04
+        },
+        {
+          "text": "really care. The point is that Newcastle",
+          "start": 727.6,
+          "duration": 3.84
+        },
+        {
+          "text": "don't think it's good enough. So they're",
+          "start": 729.36,
+          "duration": 3.68
+        },
+        {
+          "text": "going to keep a hold of him because what",
+          "start": 731.44,
+          "duration": 3.04
+        },
+        {
+          "text": "we don't want to do is sell him for less",
+          "start": 733.04,
+          "duration": 3.12
+        },
+        {
+          "text": "than we think he's worth. Go and be",
+          "start": 734.48,
+          "duration": 3.44
+        },
+        {
+          "text": "forced to overpay for another striker",
+          "start": 736.16,
+          "duration": 3.76
+        },
+        {
+          "text": "who isn't even anywhere near the level.",
+          "start": 737.92,
+          "duration": 3.919
+        },
+        {
+          "text": "Take time and make a measured decision",
+          "start": 739.92,
+          "duration": 3.84
+        },
+        {
+          "text": "which is actually as much as we [ __ ]",
+          "start": 741.839,
+          "duration": 3.281
+        },
+        {
+          "text": "up the Callum Wilson replacement",
+          "start": 743.76,
+          "duration": 2.879
+        },
+        {
+          "text": "situation. I don't have a problem with",
+          "start": 745.12,
+          "duration": 2.959
+        },
+        {
+          "text": "the way they've really played the ESAC",
+          "start": 746.639,
+          "duration": 4.721
+        },
+        {
+          "text": "situation overall. Um",
+          "start": 748.079,
+          "duration": 5.2
+        },
+        {
+          "text": "and uh the couple of things that",
+          "start": 751.36,
+          "duration": 4.08
+        },
+        {
+          "text": "disappointed me last night on each slot",
+          "start": 753.279,
+          "duration": 3.841
+        },
+        {
+          "text": "after the game digging out Newcastle",
+          "start": 755.44,
+          "duration": 4.32
+        },
+        {
+          "text": "saying that the way we played uh you",
+          "start": 757.12,
+          "duration": 3.92
+        },
+        {
+          "text": "know that we weren't playing football",
+          "start": 759.76,
+          "duration": 3.519
+        },
+        {
+          "text": "and stuff like that. I thought you know",
+          "start": 761.04,
+          "duration": 4.239
+        },
+        {
+          "text": "what mate you're the champions of",
+          "start": 763.279,
+          "duration": 3.921
+        },
+        {
+          "text": "England. You just went life and death",
+          "start": 765.279,
+          "duration": 4.24
+        },
+        {
+          "text": "with a team with 10 men for 55 minutes",
+          "start": 767.2,
+          "duration": 4.16
+        },
+        {
+          "text": "of a game. You needed to get into the",
+          "start": 769.519,
+          "duration": 4.961
+        },
+        {
+          "text": "101st minute from the 40 from the 46th",
+          "start": 771.36,
+          "duration": 5.919
+        },
+        {
+          "text": "minute just after the goal to the 100th",
+          "start": 774.48,
+          "duration": 5.039
+        },
+        {
+          "text": "minute. the Champions of England with an",
+          "start": 777.279,
+          "duration": 6.481
+        },
+        {
+          "text": "extra man created 0.00xg.",
+          "start": 779.519,
+          "duration": 6.0
+        },
+        {
+          "text": "Don't [ __ ] talk to me about how we",
+          "start": 783.76,
+          "duration": 3.6
+        },
+        {
+          "text": "played, mate. And I think that's he's a",
+          "start": 785.519,
+          "duration": 4.56
+        },
+        {
+          "text": "it's a total deflection from the fact",
+          "start": 787.36,
+          "duration": 4.8
+        },
+        {
+          "text": "that if we're being honest, 10 men",
+          "start": 790.079,
+          "duration": 3.841
+        },
+        {
+          "text": "embarrassed you. We we we had you within",
+          "start": 792.16,
+          "duration": 3.679
+        },
+        {
+          "text": "an inch of your life. We didn't have a",
+          "start": 793.92,
+          "duration": 4.96
+        },
+        {
+          "text": "striker. Like we were thrown on, you",
+          "start": 795.839,
+          "duration": 5.12
+        },
+        {
+          "text": "know, and guess what? 300 million spent",
+          "start": 798.88,
+          "duration": 4.0
+        },
+        {
+          "text": "and you needed some 16y old kid to bail",
+          "start": 800.959,
+          "duration": 3.601
+        },
+        {
+          "text": "you out in the 101st minute. Don't",
+          "start": 802.88,
+          "duration": 3.759
+        },
+        {
+          "text": "[ __ ] talk about Newcastle cuz you",
+          "start": 804.56,
+          "duration": 4.719
+        },
+        {
+          "text": "actually right now you're not looking",
+          "start": 806.639,
+          "duration": 4.561
+        },
+        {
+          "text": "like champions. You might be winning",
+          "start": 809.279,
+          "duration": 4.081
+        },
+        {
+          "text": "games, but you're conceding two in the",
+          "start": 811.2,
+          "duration": 3.84
+        },
+        {
+          "text": "Community Shield, two in the last game,",
+          "start": 813.36,
+          "duration": 2.96
+        },
+        {
+          "text": "two in this game, and we don't even have",
+          "start": 815.04,
+          "duration": 3.28
+        },
+        {
+          "text": "a striker. Like, you've got bigger",
+          "start": 816.32,
+          "duration": 3.44
+        },
+        {
+          "text": "problems than Newcastle, so don't worry",
+          "start": 818.32,
+          "duration": 2.88
+        },
+        {
+          "text": "about my team, son.",
+          "start": 819.76,
+          "duration": 3.519
+        },
+        {
+          "text": "I mean, I I would dis I would disagree",
+          "start": 821.2,
+          "duration": 4.8
+        },
+        {
+          "text": "on the like cuz champions win games in",
+          "start": 823.279,
+          "duration": 4.0
+        },
+        {
+          "text": "it. That's the main thing.",
+          "start": 826.0,
+          "duration": 2.8
+        },
+        {
+          "text": "Criticizing Newcastle. That's my main",
+          "start": 827.279,
+          "duration": 3.521
+        },
+        {
+          "text": "point. And there's a lot more that he",
+          "start": 828.8,
+          "duration": 3.76
+        },
+        {
+          "text": "needs to worry about than my club. he'll",
+          "start": 830.8,
+          "duration": 3.12
+        },
+        {
+          "text": "be looking at the style of play, bro.",
+          "start": 832.56,
+          "duration": 2.719
+        },
+        {
+          "text": "And and this is the thing. We've had our",
+          "start": 833.92,
+          "duration": 3.359
+        },
+        {
+          "text": "moments for Newcastle over the years and",
+          "start": 835.279,
+          "duration": 3.92
+        },
+        {
+          "text": "you go there, you expect a fight, you",
+          "start": 837.279,
+          "duration": 4.321
+        },
+        {
+          "text": "expect a physical game. Also, you have",
+          "start": 839.199,
+          "duration": 4.801
+        },
+        {
+          "text": "to accept that like if Anthony Gordon",
+          "start": 841.6,
+          "duration": 4.4
+        },
+        {
+          "text": "times that ever so slightly differently,",
+          "start": 844.0,
+          "duration": 4.0
+        },
+        {
+          "text": "it breaks Van Dijk's leg.",
+          "start": 846.0,
+          "duration": 3.519
+        },
+        {
+          "text": "You know what I mean? And and I'm I'm",
+          "start": 848.0,
+          "duration": 3.04
+        },
+        {
+          "text": "watching it at first. I'm like, is is",
+          "start": 849.519,
+          "duration": 3.68
+        },
+        {
+          "text": "that orange? Is that right? You know,",
+          "start": 851.04,
+          "duration": 4.64
+        },
+        {
+          "text": "they show it to you a million times. I'm",
+          "start": 853.199,
+          "duration": 5.481
+        },
+        {
+          "text": "not,",
+          "start": 855.68,
+          "duration": 3.0
+        },
+        {
+          "text": "but I think I think from Slots's",
+          "start": 858.88,
+          "duration": 2.72
+        },
+        {
+          "text": "perspective, he'll be thinking about his",
+          "start": 860.24,
+          "duration": 3.52
+        },
+        {
+          "text": "players, protecting his players, and",
+          "start": 861.6,
+          "duration": 3.76
+        },
+        {
+          "text": "it's it's one thing going down to 10",
+          "start": 863.76,
+          "duration": 4.079
+        },
+        {
+          "text": "men, but if if if Gordon breaks Van",
+          "start": 865.36,
+          "duration": 4.88
+        },
+        {
+          "text": "Dijk's leg in the first half,",
+          "start": 867.839,
+          "duration": 4.161
+        },
+        {
+          "text": "just to be clear, he's talking about the",
+          "start": 870.24,
+          "duration": 3.68
+        },
+        {
+          "text": "fact that we're long balling it and that",
+          "start": 872.0,
+          "duration": 3.279
+        },
+        {
+          "text": "we're not playing ticket type of",
+          "start": 873.92,
+          "duration": 3.12
+        },
+        {
+          "text": "football when we've got one less man.",
+          "start": 875.279,
+          "duration": 3.841
+        },
+        {
+          "text": "It's like, what are you expecting, mate?",
+          "start": 877.04,
+          "duration": 3.2
+        },
+        {
+          "text": "Do you know what I mean?",
+          "start": 879.12,
+          "duration": 2.64
+        },
+        {
+          "text": "And also, you got to prep for that,",
+          "start": 880.24,
+          "duration": 2.88
+        },
+        {
+          "text": "haven't you? If you're if you're the",
+          "start": 881.76,
+          "duration": 2.96
+        },
+        {
+          "text": "best manager in the country, you got to",
+          "start": 883.12,
+          "duration": 2.079
+        },
+        {
+          "text": "know.",
+          "start": 884.72,
+          "duration": 0.72
+        },
+        {
+          "text": "Yeah.",
+          "start": 885.199,
+          "duration": 1.44
+        },
+        {
+          "text": "Because he doesn't have he didn't have",
+          "start": 885.44,
+          "duration": 2.72
+        },
+        {
+          "text": "the answer for it and it was [ __ ]",
+          "start": 886.639,
+          "duration": 3.121
+        },
+        {
+          "text": "working. That's why he's got that's why",
+          "start": 888.16,
+          "duration": 4.239
+        },
+        {
+          "text": "it's got under his skin. And I just like",
+          "start": 889.76,
+          "duration": 5.199
+        },
+        {
+          "text": "I don't like it when managers are just",
+          "start": 892.399,
+          "duration": 4.641
+        },
+        {
+          "text": "give a little bit of credit or you know",
+          "start": 894.959,
+          "duration": 3.361
+        },
+        {
+          "text": "what they were down to 10 men. They",
+          "start": 897.04,
+          "duration": 3.039
+        },
+        {
+          "text": "fought hard. It was a tough game. Just",
+          "start": 898.32,
+          "duration": 3.28
+        },
+        {
+          "text": "leave it at that. Why dig out another",
+          "start": 900.079,
+          "duration": 1.921
+        },
+        {
+          "text": "football?",
+          "start": 901.6,
+          "duration": 3.679
+        },
+        {
+          "text": "Well, it's rivalry cuz now that's a real",
+          "start": 902.0,
+          "duration": 5.12
+        },
+        {
+          "text": "It's a real rivalry. That's a real",
+          "start": 905.279,
+          "duration": 4.321
+        },
+        {
+          "text": "rivalry. They like he they've affected",
+          "start": 907.12,
+          "duration": 4.8
+        },
+        {
+          "text": "his summer in his eyes. He's thinking",
+          "start": 909.6,
+          "duration": 3.679
+        },
+        {
+          "text": "we're going for the Champions League.",
+          "start": 911.92,
+          "duration": 2.56
+        },
+        {
+          "text": "We're going for everything and he can't",
+          "start": 913.279,
+          "duration": 3.761
+        },
+        {
+          "text": "believe Isach is not at his club really.",
+          "start": 914.48,
+          "duration": 4.719
+        },
+        {
+          "text": "The same way that they the same way",
+          "start": 917.04,
+          "duration": 4.4
+        },
+        {
+          "text": "Newcastle fans are pissed off. I believe",
+          "start": 919.199,
+          "duration": 4.481
+        },
+        {
+          "text": "New Liverpool are just as pissed off cuz",
+          "start": 921.44,
+          "duration": 4.56
+        },
+        {
+          "text": "they didn't think it'd take this long to",
+          "start": 923.68,
+          "duration": 4.399
+        },
+        {
+          "text": "achieve such a deal. Really? And",
+          "start": 926.0,
+          "duration": 3.36
+        },
+        {
+          "text": "yeah, but this is the thing I don't",
+          "start": 928.079,
+          "duration": 2.241
+        },
+        {
+          "text": "understand.",
+          "start": 929.36,
+          "duration": 3.12
+        },
+        {
+          "text": "Whissa Bournemouth have decided we're",
+          "start": 930.32,
+          "duration": 3.6
+        },
+        {
+          "text": "going to hold on to whistle unless you",
+          "start": 932.48,
+          "duration": 4.479
+        },
+        {
+          "text": "meet their value. I'm not tweeting",
+          "start": 933.92,
+          "duration": 5.599
+        },
+        {
+          "text": "Bournemouth fans [ __ ] like, \"Oh, you",
+          "start": 936.959,
+          "duration": 4.641
+        },
+        {
+          "text": "need fair play. You got your price.",
+          "start": 939.519,
+          "duration": 3.68
+        },
+        {
+          "text": "You're a proper football club. Stick to",
+          "start": 941.6,
+          "duration": 3.76
+        },
+        {
+          "text": "your price. Full respect.\" And I think",
+          "start": 943.199,
+          "duration": 3.44
+        },
+        {
+          "text": "whistles conduct themselves like a",
+          "start": 945.36,
+          "duration": 3.039
+        },
+        {
+          "text": "wanker. And I don't understand why",
+          "start": 946.639,
+          "duration": 3.2
+        },
+        {
+          "text": "there's this narrative like Newcastle",
+          "start": 948.399,
+          "duration": 3.44
+        },
+        {
+          "text": "fans are out of order having the exact",
+          "start": 949.839,
+          "duration": 4.24
+        },
+        {
+          "text": "same stance as Bournemouth fans. That's",
+          "start": 951.839,
+          "duration": 4.881
+        },
+        {
+          "text": "what's been a confusing uh time over the",
+          "start": 954.079,
+          "duration": 5.76
+        },
+        {
+          "text": "summer. But look um the ESAC thing,",
+          "start": 956.72,
+          "duration": 4.479
+        },
+        {
+          "text": "who the [ __ ] knows? Do you know what I",
+          "start": 959.839,
+          "duration": 3.601
+        },
+        {
+          "text": "mean? It's ideally Liverpool would have",
+          "start": 961.199,
+          "duration": 4.0
+        },
+        {
+          "text": "paid and he would have gone. I would",
+          "start": 963.44,
+          "duration": 3.68
+        },
+        {
+          "text": "have preferred that now, but I think we",
+          "start": 965.199,
+          "duration": 3.041
+        },
+        {
+          "text": "got to just",
+          "start": 967.12,
+          "duration": 1.44
+        },
+        {
+          "text": "Yeah.",
+          "start": 968.24,
+          "duration": 1.279
+        },
+        {
+          "text": "Got to make do with it.",
+          "start": 968.56,
+          "duration": 2.959
+        },
+        {
+          "text": "Can we can we one person in the chat?",
+          "start": 969.519,
+          "duration": 3.361
+        },
+        {
+          "text": "Sorry. Just for the one person in the",
+          "start": 971.519,
+          "duration": 3.041
+        },
+        {
+          "text": "chat, we know it's not Bournemouth, it's",
+          "start": 972.88,
+          "duration": 3.44
+        },
+        {
+          "text": "Brenford. We're on holiday.",
+          "start": 974.56,
+          "duration": 3.279
+        },
+        {
+          "text": "Yeah. Just in case, there'll be one",
+          "start": 976.32,
+          "duration": 2.879
+        },
+        {
+          "text": "person that's like, \"Oh my god, they",
+          "start": 977.839,
+          "duration": 2.481
+        },
+        {
+          "text": "don't even know they're talking about.\"",
+          "start": 979.199,
+          "duration": 3.361
+        },
+        {
+          "text": "We appreciate that. I say some I say",
+          "start": 980.32,
+          "duration": 3.68
+        },
+        {
+          "text": "dumb [ __ ] on this all the time and I",
+          "start": 982.56,
+          "duration": 4.079
+        },
+        {
+          "text": "need you to ask, but especially when I",
+          "start": 984.0,
+          "duration": 5.68
+        },
+        {
+          "text": "was on whiskey a lot last night.",
+          "start": 986.639,
+          "duration": 4.481
+        },
+        {
+          "text": "So, so what's going to happen then,",
+          "start": 989.68,
+          "duration": 4.0
+        },
+        {
+          "text": "Jacob? Is is going to stay?",
+          "start": 991.12,
+          "duration": 4.719
+        },
+        {
+          "text": "I I think at this point it's too late in",
+          "start": 993.68,
+          "duration": 3.839
+        },
+        {
+          "text": "the window. Is ESAC stays? Yeah.",
+          "start": 995.839,
+          "duration": 4.721
+        },
+        {
+          "text": "Yeah. KG, is he staying or not?",
+          "start": 997.519,
+          "duration": 4.56
+        },
+        {
+          "text": "Goals.",
+          "start": 1000.56,
+          "duration": 3.68
+        },
+        {
+          "text": "I think I think I think that he stays. I",
+          "start": 1002.079,
+          "duration": 3.601
+        },
+        {
+          "text": "think it's too far gone. I don't think",
+          "start": 1004.24,
+          "duration": 3.12
+        },
+        {
+          "text": "they're going to pay 150 million. Brian,",
+          "start": 1005.68,
+          "duration": 3.519
+        },
+        {
+          "text": "yes or no?",
+          "start": 1007.36,
+          "duration": 5.68
+        },
+        {
+          "text": "I stay, mate. Without a doubt. Um more",
+          "start": 1009.199,
+          "duration": 5.681
+        },
+        {
+          "text": "something",
+          "start": 1013.04,
+          "duration": 3.599
+        },
+        {
+          "text": "for me and a bit more painful if I can't",
+          "start": 1014.88,
+          "duration": 5.199
+        },
+        {
+          "text": "achieve talk about Manchester United. I",
+          "start": 1016.639,
+          "duration": 5.281
+        },
+        {
+          "text": "I want to start this off.",
+          "start": 1020.079,
+          "duration": 3.2
+        },
+        {
+          "text": "I want to set you up right because I",
+          "start": 1021.92,
+          "duration": 2.8
+        },
+        {
+          "text": "know we bang there a lot.",
+          "start": 1023.279,
+          "duration": 2.481
+        },
+        {
+          "text": "I'm [ __ ]",
+          "start": 1024.72,
+          "duration": 2.959
+        },
+        {
+          "text": "I watched that game the other day and I",
+          "start": 1025.76,
+          "duration": 3.52
+        },
+        {
+          "text": "thought to myself,",
+          "start": 1027.679,
+          "duration": 4.481
+        },
+        {
+          "text": "I can't believe this manager is making",
+          "start": 1029.28,
+          "duration": 5.519
+        },
+        {
+          "text": "things so much harder for himself on so",
+          "start": 1032.16,
+          "duration": 4.72
+        },
+        {
+          "text": "many different levels. It's amazing to",
+          "start": 1034.799,
+          "duration": 3.921
+        },
+        {
+          "text": "me. Are you starting to worry about",
+          "start": 1036.88,
+          "duration": 3.919
+        },
+        {
+          "text": "Amaran? And now, a word from our",
+          "start": 1038.72,
+          "duration": 3.76
+        },
+        {
+          "text": "sponsors. Some of you might have noticed",
+          "start": 1040.799,
+          "duration": 3.52
+        },
+        {
+          "text": "that certain videos that you've",
+          "start": 1042.48,
+          "duration": 3.76
+        },
+        {
+          "text": "thoroughly enjoyed watching for many",
+          "start": 1044.319,
+          "duration": 3.681
+        },
+        {
+          "text": "years in the UK are no longer",
+          "start": 1046.24,
+          "duration": 3.36
+        },
+        {
+          "text": "accessible. Yes, all those years of",
+          "start": 1048.0,
+          "duration": 3.28
+        },
+        {
+          "text": "getting your favorites bookmarked have",
+          "start": 1049.6,
+          "duration": 3.68
+        },
+        {
+          "text": "just gone to waste. All that research",
+          "start": 1051.28,
+          "duration": 3.92
+        },
+        {
+          "text": "for nothing. The good news is there's a",
+          "start": 1053.28,
+          "duration": 3.92
+        },
+        {
+          "text": "solution for that, which is a VPN. And",
+          "start": 1055.2,
+          "duration": 4.32
+        },
+        {
+          "text": "the one I use, the best one is Surf",
+          "start": 1057.2,
+          "duration": 3.839
+        },
+        {
+          "text": "Shark. All you got to do is click the",
+          "start": 1059.52,
+          "duration": 2.96
+        },
+        {
+          "text": "link in the description below and you'll",
+          "start": 1061.039,
+          "duration": 3.361
+        },
+        {
+          "text": "get 4 months for free off of your",
+          "start": 1062.48,
+          "duration": 3.36
+        },
+        {
+          "text": "year-long subscription. And the reason",
+          "start": 1064.4,
+          "duration": 3.519
+        },
+        {
+          "text": "we need to do this, lads, is the online",
+          "start": 1065.84,
+          "duration": 4.16
+        },
+        {
+          "text": "safety act has come in in the UK and the",
+          "start": 1067.919,
+          "duration": 4.241
+        },
+        {
+          "text": "UK government is asking third-party",
+          "start": 1070.0,
+          "duration": 4.0
+        },
+        {
+          "text": "identification companies to ask who you",
+          "start": 1072.16,
+          "duration": 3.6
+        },
+        {
+          "text": "are in order to watch this great",
+          "start": 1074.0,
+          "duration": 3.36
+        },
+        {
+          "text": "content. And all you got to do on your",
+          "start": 1075.76,
+          "duration": 3.919
+        },
+        {
+          "text": "VPN is say you're not in the UK anymore.",
+          "start": 1077.36,
+          "duration": 4.319
+        },
+        {
+          "text": "You're in America or you're in Canada",
+          "start": 1079.679,
+          "duration": 3.921
+        },
+        {
+          "text": "and then you can have all the fun you",
+          "start": 1081.679,
+          "duration": 3.921
+        },
+        {
+          "text": "want. And Surf Shark also do a very good",
+          "start": 1083.6,
+          "duration": 4.319
+        },
+        {
+          "text": "job in keeping your data private. They",
+          "start": 1085.6,
+          "duration": 4.4
+        },
+        {
+          "text": "mask your IP address so your sensitive",
+          "start": 1087.919,
+          "duration": 3.841
+        },
+        {
+          "text": "information will not get leaked and you",
+          "start": 1090.0,
+          "duration": 3.679
+        },
+        {
+          "text": "will maintain your privacy. the exact",
+          "start": 1091.76,
+          "duration": 3.76
+        },
+        {
+          "text": "opposite of what the UK government want.",
+          "start": 1093.679,
+          "duration": 3.12
+        },
+        {
+          "text": "And I know we all like to watch this",
+          "start": 1095.52,
+          "duration": 2.72
+        },
+        {
+          "text": "kind of content on many different",
+          "start": 1096.799,
+          "duration": 2.961
+        },
+        {
+          "text": "devices and you're in luck because with",
+          "start": 1098.24,
+          "duration": 3.12
+        },
+        {
+          "text": "Surf Shark, it works on pretty much",
+          "start": 1099.76,
+          "duration": 3.2
+        },
+        {
+          "text": "everything. And it's so easy to use.",
+          "start": 1101.36,
+          "duration": 3.28
+        },
+        {
+          "text": "Just a click of a button and off you go.",
+          "start": 1102.96,
+          "duration": 3.28
+        },
+        {
+          "text": "So, what you waiting for? Get your 4",
+          "start": 1104.64,
+          "duration": 4.159
+        },
+        {
+          "text": "months extra on me for free. Just scan",
+          "start": 1106.24,
+          "duration": 4.559
+        },
+        {
+          "text": "the QR code on your screen now or click",
+          "start": 1108.799,
+          "duration": 3.521
+        },
+        {
+          "text": "the link in the description below. Go to",
+          "start": 1110.799,
+          "duration": 3.681
+        },
+        {
+          "text": "surfshop.com/kickoff",
+          "start": 1112.32,
+          "duration": 5.52
+        },
+        {
+          "text": "and get Surf Shark now. I'm human like",
+          "start": 1114.48,
+          "duration": 5.199
+        },
+        {
+          "text": "you got, you know, when you say like a",
+          "start": 1117.84,
+          "duration": 4.24
+        },
+        {
+          "text": "snake coiled up. Yeah. and ready to",
+          "start": 1119.679,
+          "duration": 5.521
+        },
+        {
+          "text": "bounce and attack. Yeah, this is this is",
+          "start": 1122.08,
+          "duration": 6.08
+        },
+        {
+          "text": "super red flags. Not normal red flags,",
+          "start": 1125.2,
+          "duration": 6.32
+        },
+        {
+          "text": "beyond red flags. This manager has to be",
+          "start": 1128.16,
+          "duration": 5.2
+        },
+        {
+          "text": "like, I'm losing it. And you know what's",
+          "start": 1131.52,
+          "duration": 3.519
+        },
+        {
+          "text": "pissing me off the most is other Man",
+          "start": 1133.36,
+          "duration": 3.679
+        },
+        {
+          "text": "United fans trying to gaslight me and",
+          "start": 1135.039,
+          "duration": 4.561
+        },
+        {
+          "text": "tell me, \"Hey guys, nothing's wrong. Ah,",
+          "start": 1137.039,
+          "duration": 4.481
+        },
+        {
+          "text": "it's a new season. We're only two games",
+          "start": 1139.6,
+          "duration": 3.68
+        },
+        {
+          "text": "in.\" When you look at the stats here,",
+          "start": 1141.52,
+          "duration": 2.88
+        },
+        {
+          "text": "these are the stats you'll probably",
+          "start": 1143.28,
+          "duration": 3.2
+        },
+        {
+          "text": "bring to me. We've only won seven",
+          "start": 1144.4,
+          "duration": 5.12
+        },
+        {
+          "text": "Premier League games. Seven. That is",
+          "start": 1146.48,
+          "duration": 5.439
+        },
+        {
+          "text": "crazy. We've got we played more um",
+          "start": 1149.52,
+          "duration": 4.96
+        },
+        {
+          "text": "what's it? We got less points than games",
+          "start": 1151.919,
+          "duration": 4.64
+        },
+        {
+          "text": "we played or some stupidness like that.",
+          "start": 1154.48,
+          "duration": 3.84
+        },
+        {
+          "text": "I think we played the",
+          "start": 1156.559,
+          "duration": 4.081
+        },
+        {
+          "text": "I think it's something like 28.",
+          "start": 1158.32,
+          "duration": 3.52
+        },
+        {
+          "text": "Ridiculous.",
+          "start": 1160.64,
+          "duration": 2.8
+        },
+        {
+          "text": "Win percentage is worse than Graham",
+          "start": 1161.84,
+          "duration": 3.12
+        },
+        {
+          "text": "Potter as it was.",
+          "start": 1163.44,
+          "duration": 3.52
+        },
+        {
+          "text": "Oh my. But that's not even that's not",
+          "start": 1164.96,
+          "duration": 4.32
+        },
+        {
+          "text": "even it. That's not even it cuz that's",
+          "start": 1166.96,
+          "duration": 5.12
+        },
+        {
+          "text": "that's not even it. Then you have a KBU",
+          "start": 1169.28,
+          "duration": 5.12
+        },
+        {
+          "text": "situation. Then you have you you went",
+          "start": 1172.08,
+          "duration": 4.4
+        },
+        {
+          "text": "all out. Yeah. This is it's the squad",
+          "start": 1174.4,
+          "duration": 5.36
+        },
+        {
+          "text": "buildup as well. You've now got two 10.",
+          "start": 1176.48,
+          "duration": 6.079
+        },
+        {
+          "text": "You went for um COA and respect. COA",
+          "start": 1179.76,
+          "duration": 4.4
+        },
+        {
+          "text": "came in early. Great planning.",
+          "start": 1182.559,
+          "duration": 3.521
+        },
+        {
+          "text": "Brilliant. We see COA. Now you brought",
+          "start": 1184.16,
+          "duration": 3.84
+        },
+        {
+          "text": "in Brian and Bumo. Yeah. But then you",
+          "start": 1186.08,
+          "duration": 4.4
+        },
+        {
+          "text": "got a Bruno Fernandez who plays 10 and",
+          "start": 1188.0,
+          "duration": 4.88
+        },
+        {
+          "text": "you're saying Bruno Fernandez, you're",
+          "start": 1190.48,
+          "duration": 4.88
+        },
+        {
+          "text": "we're going to move you back. Yeah. And",
+          "start": 1192.88,
+          "duration": 4.48
+        },
+        {
+          "text": "make you playing this double pivot thing",
+          "start": 1195.36,
+          "duration": 3.679
+        },
+        {
+          "text": "and we don't know who your partner is.",
+          "start": 1197.36,
+          "duration": 4.0
+        },
+        {
+          "text": "Well, common sense says, well, why don't",
+          "start": 1199.039,
+          "duration": 4.721
+        },
+        {
+          "text": "go and find some midfielders, someone to",
+          "start": 1201.36,
+          "duration": 5.199
+        },
+        {
+          "text": "actually um that looks good next to KBBY",
+          "start": 1203.76,
+          "duration": 5.44
+        },
+        {
+          "text": "and keep Bruno in the 10. Or guess what?",
+          "start": 1206.559,
+          "duration": 4.24
+        },
+        {
+          "text": "Now you've gone out and tried to find a",
+          "start": 1209.2,
+          "duration": 4.32
+        },
+        {
+          "text": "striker in Cesco. Cesco, where does he",
+          "start": 1210.799,
+          "duration": 4.161
+        },
+        {
+          "text": "start? When when is he going to play",
+          "start": 1213.52,
+          "duration": 4.159
+        },
+        {
+          "text": "games? Or no, guess what? My whole thing",
+          "start": 1214.96,
+          "duration": 5.68
+        },
+        {
+          "text": "relies around um excuse my language. My",
+          "start": 1217.679,
+          "duration": 5.36
+        },
+        {
+          "text": "whole thing relies around Mason Mount.",
+          "start": 1220.64,
+          "duration": 4.8
+        },
+        {
+          "text": "Or guess what? I took out Casemiro and",
+          "start": 1223.039,
+          "duration": 4.081
+        },
+        {
+          "text": "now Casemiro has to start every [ __ ]",
+          "start": 1225.44,
+          "duration": 3.92
+        },
+        {
+          "text": "game. No, you're taking the piss. This",
+          "start": 1227.12,
+          "duration": 3.919
+        },
+        {
+          "text": "is your team that you built up. You",
+          "start": 1229.36,
+          "duration": 3.6
+        },
+        {
+          "text": "spent all the money and our top goal",
+          "start": 1231.039,
+          "duration": 4.801
+        },
+        {
+          "text": "scorer is own goals, bro. We still can't",
+          "start": 1232.96,
+          "duration": 5.44
+        },
+        {
+          "text": "score. Do you know how f Do you? I'm",
+          "start": 1235.84,
+          "duration": 6.4
+        },
+        {
+          "text": "fuming. I am. No, I'm I'm I'm on Mars,",
+          "start": 1238.4,
+          "duration": 6.56
+        },
+        {
+          "text": "bro. I've lost. I I'm telling you. Yeah.",
+          "start": 1242.24,
+          "duration": 5.439
+        },
+        {
+          "text": "This is some [ __ ] bro. Then my",
+          "start": 1244.96,
+          "duration": 5.599
+        },
+        {
+          "text": "[ __ ] captain. Yeah. Is is get it gets",
+          "start": 1247.679,
+          "duration": 4.88
+        },
+        {
+          "text": "barged by the referee. Yeah. And he",
+          "start": 1250.559,
+          "duration": 4.161
+        },
+        {
+          "text": "says, \"Ah, he didn't apologize and",
+          "start": 1252.559,
+          "duration": 4.721
+        },
+        {
+          "text": "that's why I sked it.\" [ __ ] off. you're",
+          "start": 1254.72,
+          "duration": 4.64
+        },
+        {
+          "text": "like everyone is taking a piss. This",
+          "start": 1257.28,
+          "duration": 5.279
+        },
+        {
+          "text": "whole thing Yeah. is [ __ ] and it's and",
+          "start": 1259.36,
+          "duration": 5.439
+        },
+        {
+          "text": "all I can see is when I'm watching games",
+          "start": 1262.559,
+          "duration": 4.0
+        },
+        {
+          "text": "like yesterday, I'm watching all the",
+          "start": 1264.799,
+          "duration": 3.441
+        },
+        {
+          "text": "games and I'm saying we're not getting",
+          "start": 1266.559,
+          "duration": 3.6
+        },
+        {
+          "text": "better. We're getting worse. And we got",
+          "start": 1268.24,
+          "duration": 3.84
+        },
+        {
+          "text": "Burnley, then we got Man, we got",
+          "start": 1270.159,
+          "duration": 4.481
+        },
+        {
+          "text": "Burnley, we got um I don't know if we",
+          "start": 1272.08,
+          "duration": 4.88
+        },
+        {
+          "text": "got City, we got Chelsea. We're [ __ ]",
+          "start": 1274.64,
+          "duration": 3.6
+        },
+        {
+          "text": "I don't know where the win's coming",
+          "start": 1276.96,
+          "duration": 3.28
+        },
+        {
+          "text": "from. And we dare not lose to Grimby.",
+          "start": 1278.24,
+          "duration": 3.36
+        },
+        {
+          "text": "But I don't even care about the Grimsby",
+          "start": 1280.24,
+          "duration": 3.12
+        },
+        {
+          "text": "result as well. That's how mad it is.",
+          "start": 1281.6,
+          "duration": 3.6
+        },
+        {
+          "text": "You can't lose the game, but the game",
+          "start": 1283.36,
+          "duration": 3.76
+        },
+        {
+          "text": "means nothing. What the [ __ ] going on?",
+          "start": 1285.2,
+          "duration": 2.88
+        },
+        {
+          "text": "Sorry.",
+          "start": 1287.12,
+          "duration": 5.32
+        },
+        {
+          "text": "On the thing. I think that's",
+          "start": 1288.08,
+          "duration": 4.36
+        },
+        {
+          "text": "he hasn't got his own play in sort of",
+          "start": 1294.159,
+          "duration": 4.081
+        },
+        {
+          "text": "thing and he's brought in readym made",
+          "start": 1296.08,
+          "duration": 3.68
+        },
+        {
+          "text": "Premier League players. He also brought",
+          "start": 1298.24,
+          "duration": 3.28
+        },
+        {
+          "text": "in one of the most promising strikers in",
+          "start": 1299.76,
+          "duration": 4.08
+        },
+        {
+          "text": "world football that you Jacob were",
+          "start": 1301.52,
+          "duration": 3.68
+        },
+        {
+          "text": "really wanting Arsenal to sign. He",
+          "start": 1303.84,
+          "duration": 4.16
+        },
+        {
+          "text": "hasn't played him properly yet. And uh",
+          "start": 1305.2,
+          "duration": 4.88
+        },
+        {
+          "text": "and and the center midfield situation",
+          "start": 1308.0,
+          "duration": 4.64
+        },
+        {
+          "text": "and playing players out of position has",
+          "start": 1310.08,
+          "duration": 4.719
+        },
+        {
+          "text": "really confused me. So, for example,",
+          "start": 1312.64,
+          "duration": 4.48
+        },
+        {
+          "text": "last season, one of the most promising",
+          "start": 1314.799,
+          "duration": 4.401
+        },
+        {
+          "text": "attacking players, young players in the",
+          "start": 1317.12,
+          "duration": 4.64
+        },
+        {
+          "text": "league was Ahmad. He's now playing right",
+          "start": 1319.2,
+          "duration": 6.56
+        },
+        {
+          "text": "wing, which I I find a real shame. Hobby",
+          "start": 1321.76,
+          "duration": 6.72
+        },
+        {
+          "text": "Mayu started playing for England, you",
+          "start": 1325.76,
+          "duration": 4.24
+        },
+        {
+          "text": "know, well, when we were covering the",
+          "start": 1328.48,
+          "duration": 3.52
+        },
+        {
+          "text": "breakout season he had and we were all",
+          "start": 1330.0,
+          "duration": 4.4
+        },
+        {
+          "text": "like, I mean, especially UKG, this guy",
+          "start": 1332.0,
+          "duration": 4.08
+        },
+        {
+          "text": "is going to be an England player. He's",
+          "start": 1334.4,
+          "duration": 4.08
+        },
+        {
+          "text": "the Man United future. And as as a fan",
+          "start": 1336.08,
+          "duration": 4.719
+        },
+        {
+          "text": "of an opponent, I'm really jealous of",
+          "start": 1338.48,
+          "duration": 4.24
+        },
+        {
+          "text": "Kobe Mania. I'm thinking what a player",
+          "start": 1340.799,
+          "duration": 4.081
+        },
+        {
+          "text": "this lad looks and then to see a",
+          "start": 1342.72,
+          "duration": 4.0
+        },
+        {
+          "text": "situation where Kobe Mayu sat on the",
+          "start": 1344.88,
+          "duration": 3.6
+        },
+        {
+          "text": "bench and he's looking at Bruno",
+          "start": 1346.72,
+          "duration": 3.76
+        },
+        {
+          "text": "Fernandez a number 10 playing ahead of",
+          "start": 1348.48,
+          "duration": 5.12
+        },
+        {
+          "text": "him. Casemiro who's old as [ __ ] and who",
+          "start": 1350.48,
+          "duration": 4.48
+        },
+        {
+          "text": "can't keep a hold of the ball to save",
+          "start": 1353.6,
+          "duration": 3.68
+        },
+        {
+          "text": "his life. Like if Newcastle right now",
+          "start": 1354.96,
+          "duration": 3.76
+        },
+        {
+          "text": "had the money I'd want us to go and put",
+          "start": 1357.28,
+          "duration": 3.36
+        },
+        {
+          "text": "a bid in for Kobe Mayo and it will break",
+          "start": 1358.72,
+          "duration": 4.4
+        },
+        {
+          "text": "me and it'll break me. It will break me.",
+          "start": 1360.64,
+          "duration": 4.56
+        },
+        {
+          "text": "He'll he could play for any team. My",
+          "start": 1363.12,
+          "duration": 3.76
+        },
+        {
+          "text": "manager's convinced us to say he can't",
+          "start": 1365.2,
+          "duration": 4.56
+        },
+        {
+          "text": "play. We're playing mason [ __ ] mount",
+          "start": 1366.88,
+          "duration": 5.44
+        },
+        {
+          "text": "in front of that is insane what we're",
+          "start": 1369.76,
+          "duration": 3.6
+        },
+        {
+          "text": "doing. Everything",
+          "start": 1372.32,
+          "duration": 3.12
+        },
+        {
+          "text": "was it just me or well sorry. Was Mason",
+          "start": 1373.36,
+          "duration": 4.08
+        },
+        {
+          "text": "Mount and Bruno Fernandez at one point",
+          "start": 1375.44,
+          "duration": 3.599
+        },
+        {
+          "text": "in that game? The double pivot.",
+          "start": 1377.44,
+          "duration": 2.8
+        },
+        {
+          "text": "Yeah. Yeah. Yeah.",
+          "start": 1379.039,
+          "duration": 3.601
+        },
+        {
+          "text": "Mate, that that says it all, mate.",
+          "start": 1380.24,
+          "duration": 4.559
+        },
+        {
+          "text": "I'm watching them. I still think they",
+          "start": 1382.64,
+          "duration": 4.72
+        },
+        {
+          "text": "would suit a four at the back better.",
+          "start": 1384.799,
+          "duration": 4.801
+        },
+        {
+          "text": "After all the money they've spent, I'm",
+          "start": 1387.36,
+          "duration": 3.52
+        },
+        {
+          "text": "watching it. I'm going, \"Hang on a",
+          "start": 1389.6,
+          "duration": 3.36
+        },
+        {
+          "text": "minute. You could play a nine. You you",
+          "start": 1390.88,
+          "duration": 3.44
+        },
+        {
+          "text": "could play if you wanted to. You could",
+          "start": 1392.96,
+          "duration": 3.36
+        },
+        {
+          "text": "you could play at nine. You could play",
+          "start": 1394.32,
+          "duration": 4.96
+        },
+        {
+          "text": "Bruno at 10, Kuna on the left as he did",
+          "start": 1396.32,
+          "duration": 5.2
+        },
+        {
+          "text": "so many times for Wolves and Bumo would",
+          "start": 1399.28,
+          "duration": 4.16
+        },
+        {
+          "text": "prefer to be wider. You could play him",
+          "start": 1401.52,
+          "duration": 3.68
+        },
+        {
+          "text": "on the right in midfield. Then you could",
+          "start": 1403.44,
+          "duration": 4.8
+        },
+        {
+          "text": "play Casemiro and KBY together like you",
+          "start": 1405.2,
+          "duration": 4.88
+        },
+        {
+          "text": "could put Mason Mount on the left if you",
+          "start": 1408.24,
+          "duration": 3.76
+        },
+        {
+          "text": "wanted to. Put Kuna up top. There are so",
+          "start": 1410.08,
+          "duration": 3.68
+        },
+        {
+          "text": "many Even the fullbacks. I'm looking at",
+          "start": 1412.0,
+          "duration": 4.32
+        },
+        {
+          "text": "Dalow. I'm like, yeah, he kind of see.",
+          "start": 1413.76,
+          "duration": 4.56
+        },
+        {
+          "text": "No, but no, but he but he's not a wing",
+          "start": 1416.32,
+          "duration": 4.64
+        },
+        {
+          "text": "back. KG, this is it. Even Doru, he",
+          "start": 1418.32,
+          "duration": 3.68
+        },
+        {
+          "text": "could play at left back.",
+          "start": 1420.96,
+          "duration": 3.04
+        },
+        {
+          "text": "Yes, he can. You spent all that money,",
+          "start": 1422.0,
+          "duration": 3.44
+        },
+        {
+          "text": "you still look like a four at the back",
+          "start": 1424.0,
+          "duration": 2.48
+        },
+        {
+          "text": "team.",
+          "start": 1425.44,
+          "duration": 1.92
+        },
+        {
+          "text": "Is a [ __ ] idea.",
+          "start": 1426.48,
+          "duration": 3.199
+        },
+        {
+          "text": "It's a 42-31. It's crying out for it,",
+          "start": 1427.36,
+          "duration": 4.16
+        },
+        {
+          "text": "isn't it? And I think because the",
+          "start": 1429.679,
+          "duration": 3.921
+        },
+        {
+          "text": "managers just wedded to this this",
+          "start": 1431.52,
+          "duration": 5.2
+        },
+        {
+          "text": "formation and strategy and also like I'm",
+          "start": 1433.6,
+          "duration": 4.8
+        },
+        {
+          "text": "looking on the sidelines and there's",
+          "start": 1436.72,
+          "duration": 4.24
+        },
+        {
+          "text": "like when corners are coming in the body",
+          "start": 1438.4,
+          "duration": 4.96
+        },
+        {
+          "text": "language and look, I understand like",
+          "start": 1440.96,
+          "duration": 4.24
+        },
+        {
+          "text": "every Man United fan's panicking about",
+          "start": 1443.36,
+          "duration": 4.24
+        },
+        {
+          "text": "corners, but equally you were the one",
+          "start": 1445.2,
+          "duration": 3.839
+        },
+        {
+          "text": "who chose to spend the money where you",
+          "start": 1447.6,
+          "duration": 3.04
+        },
+        {
+          "text": "chose to spend it. You can't complain",
+          "start": 1449.039,
+          "duration": 4.561
+        },
+        {
+          "text": "now, right? And he's shrieking as the",
+          "start": 1450.64,
+          "duration": 4.399
+        },
+        {
+          "text": "corners are coming in. And I'm like, you",
+          "start": 1453.6,
+          "duration": 3.12
+        },
+        {
+          "text": "do know you're the leader of this slot.",
+          "start": 1455.039,
+          "duration": 3.12
+        },
+        {
+          "text": "Like you're the one who's supposed to be",
+          "start": 1456.72,
+          "duration": 4.24
+        },
+        {
+          "text": "like convincing them and and and",
+          "start": 1458.159,
+          "duration": 5.12
+        },
+        {
+          "text": "composing yourself. And he's just",
+          "start": 1460.96,
+          "duration": 4.079
+        },
+        {
+          "text": "there's so many worrying signs and the",
+          "start": 1463.279,
+          "duration": 4.4
+        },
+        {
+          "text": "players out of for position here. I I I",
+          "start": 1465.039,
+          "duration": 4.961
+        },
+        {
+          "text": "think uh Man United looking at the Kobe",
+          "start": 1467.679,
+          "duration": 4.401
+        },
+        {
+          "text": "Mayu situation, the Man United fans,",
+          "start": 1470.0,
+          "duration": 3.6
+        },
+        {
+          "text": "that's the one that would worry me the",
+          "start": 1472.08,
+          "duration": 4.079
+        },
+        {
+          "text": "most when he should have progressed",
+          "start": 1473.6,
+          "duration": 4.72
+        },
+        {
+          "text": "under a new manager. He should have come",
+          "start": 1476.159,
+          "duration": 4.161
+        },
+        {
+          "text": "on leaps and bounds. There is no two",
+          "start": 1478.32,
+          "duration": 4.239
+        },
+        {
+          "text": "ways about it and he has regressed. He's",
+          "start": 1480.32,
+          "duration": 3.44
+        },
+        {
+          "text": "not even [ __ ]",
+          "start": 1482.559,
+          "duration": 3.6
+        },
+        {
+          "text": "simple simple question to you guys as",
+          "start": 1483.76,
+          "duration": 3.84
+        },
+        {
+          "text": "people that just are watching as",
+          "start": 1486.159,
+          "duration": 4.561
+        },
+        {
+          "text": "neutrals. Who has progressed under this",
+          "start": 1487.6,
+          "duration": 6.319
+        },
+        {
+          "text": "manager whose game has improved? Bruno's",
+          "start": 1490.72,
+          "duration": 5.12
+        },
+        {
+          "text": "got worse. Everyone's getting worse. The",
+          "start": 1493.919,
+          "duration": 3.601
+        },
+        {
+          "text": "only player I can say that is looking a",
+          "start": 1495.84,
+          "duration": 5.52
+        },
+        {
+          "text": "bit better is Euro, but he Euro's Euro",
+          "start": 1497.52,
+          "duration": 6.159
+        },
+        {
+          "text": "is a good player and always decent",
+          "start": 1501.36,
+          "duration": 5.199
+        },
+        {
+          "text": "though. Euro it wasn't like Euro was bad",
+          "start": 1503.679,
+          "duration": 4.561
+        },
+        {
+          "text": "then got good. I think he's just been",
+          "start": 1506.559,
+          "duration": 3.36
+        },
+        {
+          "text": "consistent. just a good player. Then the",
+          "start": 1508.24,
+          "duration": 3.52
+        },
+        {
+          "text": "lit is improving cuz I think he's been a",
+          "start": 1509.919,
+          "duration": 4.401
+        },
+        {
+          "text": "bit solid. But apart from that, that's I",
+          "start": 1511.76,
+          "duration": 4.88
+        },
+        {
+          "text": "don't even think I can't even attribute",
+          "start": 1514.32,
+          "duration": 4.16
+        },
+        {
+          "text": "the manager for that. Ahad's gone",
+          "start": 1516.64,
+          "duration": 4.32
+        },
+        {
+          "text": "backwards. Any attacking player has gone",
+          "start": 1518.48,
+          "duration": 4.72
+        },
+        {
+          "text": "backwards under and there's no excuses.",
+          "start": 1520.96,
+          "duration": 3.839
+        },
+        {
+          "text": "He said the rain the hard days are",
+          "start": 1523.2,
+          "duration": 3.44
+        },
+        {
+          "text": "finished and the good days are coming.",
+          "start": 1524.799,
+          "duration": 3.921
+        },
+        {
+          "text": "You can f off mate. There's we're still",
+          "start": 1526.64,
+          "duration": 3.919
+        },
+        {
+          "text": "in the hard days. And you see that game",
+          "start": 1528.72,
+          "duration": 3.52
+        },
+        {
+          "text": "I I remember speaking to the fans",
+          "start": 1530.559,
+          "duration": 3.12
+        },
+        {
+          "text": "saying, \"Look, yes, the game against",
+          "start": 1532.24,
+          "duration": 3.28
+        },
+        {
+          "text": "Arsenal, we thought we did well and it",
+          "start": 1533.679,
+          "duration": 3.6
+        },
+        {
+          "text": "was brilliant, but it means nothing if",
+          "start": 1535.52,
+          "duration": 3.68
+        },
+        {
+          "text": "we go into our next game and do not get",
+          "start": 1537.279,
+          "duration": 3.841
+        },
+        {
+          "text": "a result.\" And guess what? We got",
+          "start": 1539.2,
+          "duration": 3.599
+        },
+        {
+          "text": "nothing from the game. So, we're still",
+          "start": 1541.12,
+          "duration": 3.52
+        },
+        {
+          "text": "nothing's changed. We're up for the top",
+          "start": 1542.799,
+          "duration": 3.36
+        },
+        {
+          "text": "games cuz we did well against the big",
+          "start": 1544.64,
+          "duration": 5.039
+        },
+        {
+          "text": "sides. But when we play anyone, this",
+          "start": 1546.159,
+          "duration": 5.201
+        },
+        {
+          "text": "happens. It doesn't look like we spent",
+          "start": 1549.679,
+          "duration": 5.48
+        },
+        {
+          "text": "200 million plus.",
+          "start": 1551.36,
+          "duration": 3.799
+        },
+        {
+          "text": "But this was the real test, right? And",
+          "start": 1562.88,
+          "duration": 3.039
+        },
+        {
+          "text": "that's why we weren't getting carried",
+          "start": 1564.799,
+          "duration": 2.641
+        },
+        {
+          "text": "away with that too much because you",
+          "start": 1565.919,
+          "duration": 2.801
+        },
+        {
+          "text": "think you're going going to kick on, but",
+          "start": 1567.44,
+          "duration": 3.52
+        },
+        {
+          "text": "you just don't know. And I thought",
+          "start": 1568.72,
+          "duration": 5.28
+        },
+        {
+          "text": "Fulham looked so average for large parts",
+          "start": 1570.96,
+          "duration": 5.68
+        },
+        {
+          "text": "of that game. It wasn't like you were",
+          "start": 1574.0,
+          "duration": 4.559
+        },
+        {
+          "text": "struggling against a Fulham side that",
+          "start": 1576.64,
+          "duration": 3.279
+        },
+        {
+          "text": "were flying. Towards the end of the",
+          "start": 1578.559,
+          "duration": 2.641
+        },
+        {
+          "text": "game, they kicked on and they really put",
+          "start": 1579.919,
+          "duration": 3.041
+        },
+        {
+          "text": "you under pressure, but it wasn't like",
+          "start": 1581.2,
+          "duration": 4.56
+        },
+        {
+          "text": "you didn't have ample time to really and",
+          "start": 1582.96,
+          "duration": 4.8
+        },
+        {
+          "text": "it was like good five f first five",
+          "start": 1585.76,
+          "duration": 4.56
+        },
+        {
+          "text": "minutes and then stick it in second gear",
+          "start": 1587.76,
+          "duration": 5.039
+        },
+        {
+          "text": "and see what happens really where a good",
+          "start": 1590.32,
+          "duration": 4.719
+        },
+        {
+          "text": "manager. All right. Yes, the tactics are",
+          "start": 1592.799,
+          "duration": 3.921
+        },
+        {
+          "text": "not necessarily right. But then the",
+          "start": 1595.039,
+          "duration": 3.76
+        },
+        {
+          "text": "motivation doesn't look great either in",
+          "start": 1596.72,
+          "duration": 3.92
+        },
+        {
+          "text": "that game to me. I I'm not really sure",
+          "start": 1598.799,
+          "duration": 4.401
+        },
+        {
+          "text": "what he's bringing to the table so far.",
+          "start": 1600.64,
+          "duration": 4.399
+        },
+        {
+          "text": "I just think he's a I just think he's",
+          "start": 1603.2,
+          "duration": 4.719
+        },
+        {
+          "text": "[ __ ] That's the truth. Like there's no",
+          "start": 1605.039,
+          "duration": 4.64
+        },
+        {
+          "text": "way. There's no there's a truth. That's",
+          "start": 1607.919,
+          "duration": 4.961
+        },
+        {
+          "text": "the truth, guys. He's [ __ ] Like we",
+          "start": 1609.679,
+          "duration": 4.961
+        },
+        {
+          "text": "there's no way you can't defend it as a",
+          "start": 1612.88,
+          "duration": 3.84
+        },
+        {
+          "text": "Man United fan. Like I want to be on",
+          "start": 1614.64,
+          "duration": 4.399
+        },
+        {
+          "text": "here defending a manager and saying, you",
+          "start": 1616.72,
+          "duration": 4.079
+        },
+        {
+          "text": "know, this is what I love about what I'm",
+          "start": 1619.039,
+          "duration": 3.681
+        },
+        {
+          "text": "seeing and I'm not seeing it. I've",
+          "start": 1620.799,
+          "duration": 4.401
+        },
+        {
+          "text": "watched Thomas Frank go into the Spurs",
+          "start": 1622.72,
+          "duration": 5.68
+        },
+        {
+          "text": "job and with less time with less time",
+          "start": 1625.2,
+          "duration": 5.68
+        },
+        {
+          "text": "play PSG and put up a good fight and",
+          "start": 1628.4,
+          "duration": 4.08
+        },
+        {
+          "text": "they just messed up. They bottled it at",
+          "start": 1630.88,
+          "duration": 3.919
+        },
+        {
+          "text": "the end. I've seen him go to Man City",
+          "start": 1632.48,
+          "duration": 4.319
+        },
+        {
+          "text": "and put in a good fight. We've said we",
+          "start": 1634.799,
+          "duration": 4.0
+        },
+        {
+          "text": "need more time on the training ground um",
+          "start": 1636.799,
+          "duration": 4.24
+        },
+        {
+          "text": "one game a week and I'm not seeing the",
+          "start": 1638.799,
+          "duration": 4.48
+        },
+        {
+          "text": "dividends of the time. I I've seen I've",
+          "start": 1641.039,
+          "duration": 5.361
+        },
+        {
+          "text": "seen a player our best game was I think",
+          "start": 1643.279,
+          "duration": 6.321
+        },
+        {
+          "text": "Bournemouth or West Bournemouth or West",
+          "start": 1646.4,
+          "duration": 4.96
+        },
+        {
+          "text": "Ham where we've had KBY this is",
+          "start": 1649.6,
+          "duration": 4.0
+        },
+        {
+          "text": "preseason we played KB and Ugate haven't",
+          "start": 1651.36,
+          "duration": 4.319
+        },
+        {
+          "text": "played it ever again. We had Kobe and",
+          "start": 1653.6,
+          "duration": 4.16
+        },
+        {
+          "text": "Agate in the in the pivot and we had",
+          "start": 1655.679,
+          "duration": 5.36
+        },
+        {
+          "text": "Bruno and Kuna in uh we had Bruno Ca and",
+          "start": 1657.76,
+          "duration": 5.039
+        },
+        {
+          "text": "I in",
+          "start": 1661.039,
+          "duration": 3.201
+        },
+        {
+          "text": "I think Kuna was in the nine or",
+          "start": 1662.799,
+          "duration": 2.88
+        },
+        {
+          "text": "something. is the probably our best",
+          "start": 1664.24,
+          "duration": 4.08
+        },
+        {
+          "text": "game. Now we we we bought in a strike.",
+          "start": 1665.679,
+          "duration": 3.921
+        },
+        {
+          "text": "This is what's killing me. This is what",
+          "start": 1668.32,
+          "duration": 2.8
+        },
+        {
+          "text": "hurts the most.",
+          "start": 1669.6,
+          "duration": 2.559
+        },
+        {
+          "text": "The worst thing that could have happened",
+          "start": 1671.12,
+          "duration": 3.039
+        },
+        {
+          "text": "to us was that game against Leon when we",
+          "start": 1672.159,
+          "duration": 4.081
+        },
+        {
+          "text": "came back and Harry Magguire was out",
+          "start": 1674.159,
+          "duration": 4.081
+        },
+        {
+          "text": "wide and he and he jinked in and scored",
+          "start": 1676.24,
+          "duration": 4.319
+        },
+        {
+          "text": "because guess what in games instead of",
+          "start": 1678.24,
+          "duration": 5.439
+        },
+        {
+          "text": "bringing on Xerxi or playing to Cesco we",
+          "start": 1680.559,
+          "duration": 7.36
+        },
+        {
+          "text": "try to we are trying to find Maguire at",
+          "start": 1683.679,
+          "duration": 7.6
+        },
+        {
+          "text": "um 76 minute onwards from the 80th",
+          "start": 1687.919,
+          "duration": 6.48
+        },
+        {
+          "text": "minute like it's find Maguire and",
+          "start": 1691.279,
+          "duration": 4.561
+        },
+        {
+          "text": "someone should tell the players hey",
+          "start": 1694.399,
+          "duration": 5.041
+        },
+        {
+          "text": "guess what we bought a striker who's 6'5",
+          "start": 1695.84,
+          "duration": 5.68
+        },
+        {
+          "text": "cross to him, but it's not happening.",
+          "start": 1699.44,
+          "duration": 4.16
+        },
+        {
+          "text": "So, even tactically, even if you like",
+          "start": 1701.52,
+          "duration": 4.8
+        },
+        {
+          "text": "the system, find a [ __ ] striker or",
+          "start": 1703.6,
+          "duration": 6.0
+        },
+        {
+          "text": "start him. Start him. But tactically, KJ",
+          "start": 1706.32,
+          "duration": 5.2
+        },
+        {
+          "text": "did, do you know the perfect irony about",
+          "start": 1709.6,
+          "duration": 4.4
+        },
+        {
+          "text": "Man United is we watched Eric Tenhog",
+          "start": 1711.52,
+          "duration": 4.159
+        },
+        {
+          "text": "come in and we spent two years,",
+          "start": 1714.0,
+          "duration": 3.6
+        },
+        {
+          "text": "everyone's saying Tenhog, why aren't you",
+          "start": 1715.679,
+          "duration": 3.681
+        },
+        {
+          "text": "playing your style? Why doesn't he play",
+          "start": 1717.6,
+          "duration": 3.199
+        },
+        {
+          "text": "his style? And Tenhog would say in",
+          "start": 1719.36,
+          "duration": 2.559
+        },
+        {
+          "text": "interviews, he say, I don't have the",
+          "start": 1720.799,
+          "duration": 2.641
+        },
+        {
+          "text": "players. Don't have the players to play",
+          "start": 1721.919,
+          "duration": 3.36
+        },
+        {
+          "text": "my style. Now, you got the perfect flip",
+          "start": 1723.44,
+          "duration": 4.479
+        },
+        {
+          "text": "reverse. We're watching him persist with",
+          "start": 1725.279,
+          "duration": 4.721
+        },
+        {
+          "text": "this style, persist with this formation.",
+          "start": 1727.919,
+          "duration": 4.24
+        },
+        {
+          "text": "And like Marco Silva's comments after",
+          "start": 1730.0,
+          "duration": 4.0
+        },
+        {
+          "text": "that game are the most damning. That is",
+          "start": 1732.159,
+          "duration": 4.161
+        },
+        {
+          "text": "the most damning about a manager. He",
+          "start": 1734.0,
+          "duration": 4.559
+        },
+        {
+          "text": "literally in three sentences explained",
+          "start": 1736.32,
+          "duration": 3.76
+        },
+        {
+          "text": "how to overlay with that midfield. He",
+          "start": 1738.559,
+          "duration": 2.641
+        },
+        {
+          "text": "said, \"If you don't give bodies to them",
+          "start": 1740.08,
+          "duration": 2.319
+        },
+        {
+          "text": "to squeeze from the back five, you",
+          "start": 1741.2,
+          "duration": 3.28
+        },
+        {
+          "text": "create superiority in the middle. We",
+          "start": 1742.399,
+          "duration": 3.76
+        },
+        {
+          "text": "know they play two in the middle. We try",
+          "start": 1744.48,
+          "duration": 3.52
+        },
+        {
+          "text": "to overl with our three plus Alex.\" And",
+          "start": 1746.159,
+          "duration": 3.841
+        },
+        {
+          "text": "then the final sentence, this is this",
+          "start": 1748.0,
+          "duration": 4.399
+        },
+        {
+          "text": "should be the nail in Amarin's coffin.",
+          "start": 1750.0,
+          "duration": 5.6
+        },
+        {
+          "text": "It's as simple as that.",
+          "start": 1752.399,
+          "duration": 5.681
+        },
+        {
+          "text": "If you can say that about another man's",
+          "start": 1755.6,
+          "duration": 5.04
+        },
+        {
+          "text": "tactics, that's not just a disrespect.",
+          "start": 1758.08,
+          "duration": 5.12
+        },
+        {
+          "text": "That's a spit in the face.",
+          "start": 1760.64,
+          "duration": 4.8
+        },
+        {
+          "text": "Is he Is he getting sacked then? Is he",
+          "start": 1763.2,
+          "duration": 3.12
+        },
+        {
+          "text": "going to leave?",
+          "start": 1765.44,
+          "duration": 2.479
+        },
+        {
+          "text": "Look at the fixtures and you tell me.",
+          "start": 1766.32,
+          "duration": 3.04
+        },
+        {
+          "text": "I've seen the fixtures and they are",
+          "start": 1767.919,
+          "duration": 4.321
+        },
+        {
+          "text": "terrible. City uh after Burnley, it's",
+          "start": 1769.36,
+          "duration": 5.039
+        },
+        {
+          "text": "City, Chelsea, Brenford, Sunland,",
+          "start": 1772.24,
+          "duration": 4.799
+        },
+        {
+          "text": "Liverpool, Brighton, Forest, Spurs. It's",
+          "start": 1774.399,
+          "duration": 4.88
+        },
+        {
+          "text": "it's that's a tough run. It's a tough",
+          "start": 1777.039,
+          "duration": 2.481
+        },
+        {
+          "text": "run.",
+          "start": 1779.279,
+          "duration": 1.921
+        },
+        {
+          "text": "It's nasty. It's a nasty run.",
+          "start": 1779.52,
+          "duration": 4.72
+        },
+        {
+          "text": "No, it's Miranda. quit with the excuses",
+          "start": 1781.2,
+          "duration": 4.8
+        },
+        {
+          "text": "and actually show us what the [ __ ] he's",
+          "start": 1784.24,
+          "duration": 3.6
+        },
+        {
+          "text": "made of now. And like I think they",
+          "start": 1786.0,
+          "duration": 3.919
+        },
+        {
+          "text": "should give him give him halfway into",
+          "start": 1787.84,
+          "duration": 3.28
+        },
+        {
+          "text": "the season at the end of the day cuz",
+          "start": 1789.919,
+          "duration": 3.041
+        },
+        {
+          "text": "they backed him pebbly in the summer.",
+          "start": 1791.12,
+          "duration": 3.2
+        },
+        {
+          "text": "I'm not saying they should just sack him",
+          "start": 1792.96,
+          "duration": 2.8
+        },
+        {
+          "text": "immediately even though I probably would",
+          "start": 1794.32,
+          "duration": 2.719
+        },
+        {
+          "text": "have done it at the end of last season",
+          "start": 1795.76,
+          "duration": 4.88
+        },
+        {
+          "text": "personally and uh and and and find out",
+          "start": 1797.039,
+          "duration": 5.441
+        },
+        {
+          "text": "truly find out because that little",
+          "start": 1800.64,
+          "duration": 3.84
+        },
+        {
+          "text": "statement there that Jacob just said it",
+          "start": 1802.48,
+          "duration": 3.76
+        },
+        {
+          "text": "really rings true in every Newcastle",
+          "start": 1804.48,
+          "duration": 3.76
+        },
+        {
+          "text": "when Newcastle have played Man United",
+          "start": 1806.24,
+          "duration": 4.559
+        },
+        {
+          "text": "they are so easy to beat tactically when",
+          "start": 1808.24,
+          "duration": 4.799
+        },
+        {
+          "text": "you've got players and the Thomas France",
+          "start": 1810.799,
+          "duration": 6.161
+        },
+        {
+          "text": "situation perfectly uh illustrates what",
+          "start": 1813.039,
+          "duration": 5.12
+        },
+        {
+          "text": "happens when you've got a really",
+          "start": 1816.96,
+          "duration": 3.04
+        },
+        {
+          "text": "technically astute manager. He spent",
+          "start": 1818.159,
+          "duration": 4.0
+        },
+        {
+          "text": "less money. He's taken over a squad that",
+          "start": 1820.0,
+          "duration": 4.72
+        },
+        {
+          "text": "finished below Manchester United. Yeah,",
+          "start": 1822.159,
+          "duration": 4.721
+        },
+        {
+          "text": "he spent way less money and Spurs",
+          "start": 1824.72,
+          "duration": 3.6
+        },
+        {
+          "text": "finished below Man United. So, you can't",
+          "start": 1826.88,
+          "duration": 3.039
+        },
+        {
+          "text": "be like, \"Oh, well, they had more to",
+          "start": 1828.32,
+          "duration": 2.959
+        },
+        {
+          "text": "start off with.\" They were [ __ ] worse",
+          "start": 1829.919,
+          "duration": 2.801
+        },
+        {
+          "text": "than Man United last season. That's not",
+          "start": 1831.279,
+          "duration": 4.481
+        },
+        {
+          "text": "up for debate. So, he and the fact that",
+          "start": 1832.72,
+          "duration": 4.48
+        },
+        {
+          "text": "they started responding to his",
+          "start": 1835.76,
+          "duration": 3.919
+        },
+        {
+          "text": "instructions so quickly and they say,",
+          "start": 1837.2,
+          "duration": 3.92
+        },
+        {
+          "text": "you're seeing such a difference so",
+          "start": 1839.679,
+          "duration": 3.521
+        },
+        {
+          "text": "quickly when this guy's been in there",
+          "start": 1841.12,
+          "duration": 5.12
+        },
+        {
+          "text": "for months now. I think that says",
+          "start": 1843.2,
+          "duration": 6.16
+        },
+        {
+          "text": "that's stupid. even down to I think some",
+          "start": 1846.24,
+          "duration": 5.679
+        },
+        {
+          "text": "of the business they picked up Pinia for",
+          "start": 1849.36,
+          "duration": 5.439
+        },
+        {
+          "text": "the cheap like as a loan and I knew that",
+          "start": 1851.919,
+          "duration": 4.161
+        },
+        {
+          "text": "if you're looking if you know you're",
+          "start": 1854.799,
+          "duration": 2.88
+        },
+        {
+          "text": "keeping Bruno cuz we turned down 100",
+          "start": 1856.08,
+          "duration": 3.199
+        },
+        {
+          "text": "million let's not forget that we turned",
+          "start": 1857.679,
+          "duration": 4.081
+        },
+        {
+          "text": "down 100 million for a 10 and we want to",
+          "start": 1859.279,
+          "duration": 3.841
+        },
+        {
+          "text": "play him as the eight and we didn't",
+          "start": 1861.76,
+          "duration": 4.24
+        },
+        {
+          "text": "think about his partner who does this",
+          "start": 1863.12,
+          "duration": 6.0
+        },
+        {
+          "text": "like like I don't understand I honestly",
+          "start": 1866.0,
+          "duration": 5.919
+        },
+        {
+          "text": "and now you got Kobe May in the Athletic",
+          "start": 1869.12,
+          "duration": 5.84
+        },
+        {
+          "text": "saying he's open to a move thank god the",
+          "start": 1871.919,
+          "duration": 5.36
+        },
+        {
+          "text": "money's dried up on the only one I'm",
+          "start": 1874.96,
+          "duration": 4.719
+        },
+        {
+          "text": "kind worried about is if Spurs say,",
+          "start": 1877.279,
+          "duration": 5.52
+        },
+        {
+          "text": "\"Hey, we'll play you. We'll play you in",
+          "start": 1879.679,
+          "duration": 4.801
+        },
+        {
+          "text": "this team here.\" And he'll be brilliant",
+          "start": 1882.799,
+          "duration": 4.081
+        },
+        {
+          "text": "at Spurs because no Madison, you want to",
+          "start": 1884.48,
+          "duration": 4.079
+        },
+        {
+          "text": "play for England, there's a strong",
+          "start": 1886.88,
+          "duration": 3.44
+        },
+        {
+          "text": "chance if you go to Spurs, you're",
+          "start": 1888.559,
+          "duration": 3.761
+        },
+        {
+          "text": "getting an England call out for sure cuz",
+          "start": 1890.32,
+          "duration": 3.04
+        },
+        {
+          "text": "they're playing Champions League",
+          "start": 1892.32,
+          "duration": 4.0
+        },
+        {
+          "text": "football. Like, it's like Man United.",
+          "start": 1893.36,
+          "duration": 4.64
+        },
+        {
+          "text": "It's like almost self-sabotage. That's",
+          "start": 1896.32,
+          "duration": 4.4
+        },
+        {
+          "text": "what it feels like for for us as fans.",
+          "start": 1898.0,
+          "duration": 4.72
+        },
+        {
+          "text": "And we don't understand it. And you",
+          "start": 1900.72,
+          "duration": 6.16
+        },
+        {
+          "text": "can't now tell me COA, Ibumo, Cesco,",
+          "start": 1902.72,
+          "duration": 5.6
+        },
+        {
+          "text": "they're bad players cuz people are",
+          "start": 1906.88,
+          "duration": 3.279
+        },
+        {
+          "text": "saying, \"Ah, the players look tired.\"",
+          "start": 1908.32,
+          "duration": 3.28
+        },
+        {
+          "text": "The players look tired cuz the [ __ ]",
+          "start": 1910.159,
+          "duration": 3.601
+        },
+        {
+          "text": "system's working them to the to the",
+          "start": 1911.6,
+          "duration": 4.4
+        },
+        {
+          "text": "core. Like we those players have done",
+          "start": 1913.76,
+          "duration": 4.159
+        },
+        {
+          "text": "well and you never heard about them, you",
+          "start": 1916.0,
+          "duration": 4.48
+        },
+        {
+          "text": "know, really poor workers or bad pros.",
+          "start": 1917.919,
+          "duration": 4.48
+        },
+        {
+          "text": "These guys get the job done. So right",
+          "start": 1920.48,
+          "duration": 4.88
+        },
+        {
+          "text": "now, our only attention is on the",
+          "start": 1922.399,
+          "duration": 6.081
+        },
+        {
+          "text": "manager. I I I'll let him bring in a new",
+          "start": 1925.36,
+          "duration": 5.12
+        },
+        {
+          "text": "goalkeeper, but I wouldn't let him sell",
+          "start": 1928.48,
+          "duration": 3.28
+        },
+        {
+          "text": "anyone. And I wouldn't even let him sell",
+          "start": 1930.48,
+          "duration": 3.52
+        },
+        {
+          "text": "Ganacho. That's how mad it is. I",
+          "start": 1931.76,
+          "duration": 5.279
+        },
+        {
+          "text": "wouldn't let him sell anyone. Let the",
+          "start": 1934.0,
+          "duration": 4.64
+        },
+        {
+          "text": "whoever's going to inherit the squad",
+          "start": 1937.039,
+          "duration": 3.841
+        },
+        {
+          "text": "next, let him be able to choose from all",
+          "start": 1938.64,
+          "duration": 4.48
+        },
+        {
+          "text": "of those players. Sancho can go cuz he's",
+          "start": 1940.88,
+          "duration": 3.679
+        },
+        {
+          "text": "just a I don't I don't know what he's",
+          "start": 1943.12,
+          "duration": 4.799
+        },
+        {
+          "text": "doing. But everyone else, no. I'm sick",
+          "start": 1944.559,
+          "duration": 5.041
+        },
+        {
+          "text": "of it. I can't believe what we've ended",
+          "start": 1947.919,
+          "duration": 2.721
+        },
+        {
+          "text": "up with.",
+          "start": 1949.6,
+          "duration": 2.799
+        },
+        {
+          "text": "Right. One second. Cuz Brian's just",
+          "start": 1950.64,
+          "duration": 4.32
+        },
+        {
+          "text": "dropped out. Um I don't even know how",
+          "start": 1952.399,
+          "duration": 4.16
+        },
+        {
+          "text": "this is still recording, but yeah.",
+          "start": 1954.96,
+          "duration": 3.199
+        },
+        {
+          "text": "I was struggling to hear Brian a couple",
+          "start": 1956.559,
+          "duration": 3.6
+        },
+        {
+          "text": "of times.",
+          "start": 1958.159,
+          "duration": 3.52
+        },
+        {
+          "text": "I can see I could see all three of us",
+          "start": 1960.159,
+          "duration": 4.52
+        },
+        {
+          "text": "just",
+          "start": 1961.679,
+          "duration": 3.0
+        },
+        {
+          "text": "you have you finally have a game changer",
+          "start": 1965.279,
+          "duration": 5.601
+        },
+        {
+          "text": "in um in him.",
+          "start": 1968.96,
+          "duration": 3.92
+        },
+        {
+          "text": "Yeah, I can hear you now. Yeah. Yeah,",
+          "start": 1970.88,
+          "duration": 2.72
+        },
+        {
+          "text": "that's better.",
+          "start": 1972.88,
+          "duration": 2.24
+        },
+        {
+          "text": "All right, lad. This is going to I'm",
+          "start": 1973.6,
+          "duration": 2.0
+        },
+        {
+          "text": "going to have to",
+          "start": 1975.12,
+          "duration": 0.96
+        },
+        {
+          "text": "It's all right.",
+          "start": 1975.6,
+          "duration": 2.0
+        },
+        {
+          "text": "I'm going to have to finish this now. I",
+          "start": 1976.08,
+          "duration": 4.88
+        },
+        {
+          "text": "think this is this old uh this Wi-Fi is",
+          "start": 1977.6,
+          "duration": 5.679
+        },
+        {
+          "text": "killing me right now. But uh it's been a",
+          "start": 1980.96,
+          "duration": 3.92
+        },
+        {
+          "text": "good chat.",
+          "start": 1983.279,
+          "duration": 4.0
+        },
+        {
+          "text": "It's been a good chat, man. I'm fuming.",
+          "start": 1984.88,
+          "duration": 5.2
+        },
+        {
+          "text": "I know. That's all you need to know.",
+          "start": 1987.279,
+          "duration": 4.4
+        },
+        {
+          "text": "[ __ ] weird season in it. We'll find",
+          "start": 1990.08,
+          "duration": 3.52
+        },
+        {
+          "text": "out. We'll have to see how this goes for",
+          "start": 1991.679,
+          "duration": 4.081
+        },
+        {
+          "text": "both clubs, mate. I'll uh I'll wrap it",
+          "start": 1993.6,
+          "duration": 3.919
+        },
+        {
+          "text": "up there, lads. If you if that's all",
+          "start": 1995.76,
+          "duration": 3.68
+        },
+        {
+          "text": "right, I'll uh if you haven't already,",
+          "start": 1997.519,
+          "duration": 4.0
+        },
+        {
+          "text": "comment, like, subscribe. I'm going to",
+          "start": 1999.44,
+          "duration": 4.56
+        },
+        {
+          "text": "get back to enjoying myself. And uh not",
+          "start": 2001.519,
+          "duration": 3.841
+        },
+        {
+          "text": "worry about anything that happens with",
+          "start": 2004.0,
+          "duration": 2.72
+        },
+        {
+          "text": "Liverpool Football Club for the rest of",
+          "start": 2005.36,
+          "duration": 3.36
+        },
+        {
+          "text": "the season. Don't mention me. I'm not",
+          "start": 2006.72,
+          "duration": 5.61
+        },
+        {
+          "text": "listening. I'll see you later.",
+          "start": 2008.72,
+          "duration": 8.77
+        },
+        {
+          "text": "[Music]",
+          "start": 2012.33,
+          "duration": 5.16
+        }
+      ]
+    }
+  },
+  "output": [
+    {
+      "brand": "Surf Shark",
+      "end_s": 1115,
+      "start_s": 1039,
+      "duration_s": 76
+    }
+  ]
+}

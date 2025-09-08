@@ -1,40 +1,2024 @@
 {
-    "notes": "We Have To Talk About Taylor Swift And Travis Kelce’s Engagment\n\n- hard transition into ad segment\n- change in tone and outfit which suggests ad is pre-recorded on a different day\n- visual slate to indicate beginning and end of ad segment",
-    "language": "en",
-    "segments": [
-      {
-        "brand": "Good Ranchers",
-        "end_s": 472,
-        "end_url": "https://youtu.be/zNgXparJqKQ?t=472",
-        "start_s": 370,
-        "evidence": {
-          "visual": true,
-          "chapter": false,
-          "captions": true,
-          "description": true
-        },
-        "start_url": "https://youtu.be/zNgXparJqKQ?t=370",
-        "confidence": "HIGH",
-        "duration_s": 102,
-        "end_anchor": [
-          "visual_clear"
-        ],
-        "end_caption": "that's Wlash for $40 off and free meat for life. Good ranchers.com. Welcome to the table.",
-        "start_anchor": [
-          "visual_slate"
-        ],
-        "start_caption": "You know, there's nothing like firing up the grill for the family on a weekend, but I got tired of",
-        "trigger_phrase": "I've been a Good Ranchers subscriber for uh a long time now.",
-        "caption_snippet": "When I'm grilling ribe eyes for my wife and kids or making burgers for a camping trip, I know exactly where that meat came from. Plain and simple. I've been a Good Rancher subscriber for uh a long time now. I don't know, three two three years. And we eat Good Ranchers every week. And look, we found the",
-        "boundry_type_start": "hard_cut"
-      }
-    ],
+  "input": {
     "video_id": "zNgXparJqKQ",
-    "video_url": "https://www.youtube.com/watch?v=zNgXparJqKQ",
-    "video_title": "We Have To Talk About Taylor Swift And Travis Kelce’s Engagment",
-    "channel_name": "Matt Walsh",
-    "duration_sec": 774,
-    "has_captions": true,
-    "has_chapters": false,
-    "has_affiliate_links": true
-  }
+    "title": "We Have To Talk About Taylor Swift And Travis Kelce’s Engagment",
+    "description": "Good Ranchers - Visit https://goodranchers.com and subscribe to any box using code WALSH to claim $40 off + free meat for life!\n\nTaylor Swift and Travis Kelce are engaged. We have to talk about this, of course.\n\nBecome a DailyWire+ member and watch the full show: https://bit.ly/4bEQDy6\n\nLIKE & SUBSCRIBE for new videos every day. https://www.youtube.com/c/MattWalsh?sub_confirmation=1\n\nStop giving your money to woke corporations that hate you. Get your Jeremy’s Razors today at https://bit.ly/3lSGpWa\n\nWatch my hit documentary, “What Is A Woman?” here: https://utm.io/ueSdV\n\nRepresent the Sweet Baby Gang by shopping my merch: https://tinyurl.com/y5dscrmm\n\n#MattWalsh #TheMattWalshShow #News #Politics #DailyWire #WhatIsAWoman",
+    "upload_date": "20250827",
+    "uploader": "Matt Walsh",
+    "channel": "Matt Walsh",
+    "duration": 775,
+    "view_count": 65586,
+    "like_count": 2790,
+    "tags": [
+      "Taylor Swift",
+      "Travis Kelce",
+      "Taylor Swift engaged",
+      "Travis Kelce engaged",
+      "Taylor Swift Travis Kelce engagement",
+      "Taylor Swift engagement ring",
+      "Taylor Swift Travis Kelce proposal",
+      "Swifties",
+      "NFL gossip",
+      "celebrity news",
+      "pop culture",
+      "Taylor Swift wedding",
+      "Travis Kelce wedding",
+      "Taylor Swift relationship",
+      "Taylor Swift Travis Kelce 2024",
+      "Taylor Swift fiancé",
+      "Taylor Swift breaking news",
+      "Travis Kelce proposal",
+      "matt walsh",
+      "daily wire"
+    ],
+    "categories": [
+      "News & Politics"
+    ],
+    "webpage_url": "https://www.youtube.com/watch?v=zNgXparJqKQ",
+    "thumbnail": "https://i.ytimg.com/vi_webp/zNgXparJqKQ/maxresdefault.webp",
+    "channel_id": "UCO01ytfzgXYy4glnPJm4PPQ",
+    "channel_url": "https://www.youtube.com/channel/UCO01ytfzgXYy4glnPJm4PPQ",
+    "uploader_id": "@MattWalsh",
+    "uploader_url": "https://www.youtube.com/@MattWalsh",
+    "availability": "public",
+    "age_limit": 0,
+    "live_status": "not_live",
+    "is_live": false,
+    "was_live": false,
+    "transcript": {
+      "language": "English (auto-generated)",
+      "language_code": "en",
+      "is_generated": true,
+      "transcript": [
+        {
+          "text": "I was watching a YouTube video of Taylor",
+          "start": 0.08,
+          "duration": 3.28
+        },
+        {
+          "text": "Swift's concerts uh the other day where",
+          "start": 1.439,
+          "duration": 3.601
+        },
+        {
+          "text": "she was dancing like a malfunctioning",
+          "start": 3.36,
+          "duration": 3.28
+        },
+        {
+          "text": "robot and the thought definitely",
+          "start": 5.04,
+          "duration": 3.599
+        },
+        {
+          "text": "occurred to me. I mean, is this woman",
+          "start": 6.64,
+          "duration": 3.999
+        },
+        {
+          "text": "even really gay? Have I been deceived",
+          "start": 8.639,
+          "duration": 4.0
+        },
+        {
+          "text": "this whole time? Well, normally, as the",
+          "start": 10.639,
+          "duration": 3.441
+        },
+        {
+          "text": "name of this segment implies, this is",
+          "start": 12.639,
+          "duration": 2.88
+        },
+        {
+          "text": "the part of the show where I cancel",
+          "start": 14.08,
+          "duration": 3.92
+        },
+        {
+          "text": "someone. We've done this for more than a",
+          "start": 15.519,
+          "duration": 4.481
+        },
+        {
+          "text": "thousand episodes. Is it predictable?",
+          "start": 18.0,
+          "duration": 4.56
+        },
+        {
+          "text": "Yes. Is it a bit uh is the bit kind of",
+          "start": 20.0,
+          "duration": 4.16
+        },
+        {
+          "text": "overplayed and overdone at this point?",
+          "start": 22.56,
+          "duration": 3.76
+        },
+        {
+          "text": "Probably. But either way, uh the routine",
+          "start": 24.16,
+          "duration": 4.16
+        },
+        {
+          "text": "is very well established uh at this",
+          "start": 26.32,
+          "duration": 3.76
+        },
+        {
+          "text": "point. And yet today, I have to admit",
+          "start": 28.32,
+          "duration": 3.359
+        },
+        {
+          "text": "that I'm I'm simply not in the mood. Uh",
+          "start": 30.08,
+          "duration": 3.44
+        },
+        {
+          "text": "there's just no way I can cancel anyone",
+          "start": 31.679,
+          "duration": 3.601
+        },
+        {
+          "text": "right now. That's because for the first",
+          "start": 33.52,
+          "duration": 3.52
+        },
+        {
+          "text": "time in a thousand episodes, I'm truly",
+          "start": 35.28,
+          "duration": 3.36
+        },
+        {
+          "text": "ecstatic. You know, I'm not talking just",
+          "start": 37.04,
+          "duration": 3.199
+        },
+        {
+          "text": "about being happy or content, anything",
+          "start": 38.64,
+          "duration": 3.36
+        },
+        {
+          "text": "like that. I I truly cannot contain the",
+          "start": 40.239,
+          "duration": 3.441
+        },
+        {
+          "text": "emotions that are coursing through my",
+          "start": 42.0,
+          "duration": 4.399
+        },
+        {
+          "text": "veins at this very moment. As you can",
+          "start": 43.68,
+          "duration": 4.32
+        },
+        {
+          "text": "probably tell, I'm I'm very close to",
+          "start": 46.399,
+          "duration": 3.281
+        },
+        {
+          "text": "jumping up and down and screaming",
+          "start": 48.0,
+          "duration": 3.84
+        },
+        {
+          "text": "uncontrollably like Tom Cruz on Oprah's",
+          "start": 49.68,
+          "duration": 3.68
+        },
+        {
+          "text": "couch. It's taking every ounce of my",
+          "start": 51.84,
+          "duration": 3.039
+        },
+        {
+          "text": "self-restraint to keep something like",
+          "start": 53.36,
+          "duration": 4.24
+        },
+        {
+          "text": "that from happening on camera. Um, I",
+          "start": 54.879,
+          "duration": 4.561
+        },
+        {
+          "text": "don't think I can log back into",
+          "start": 57.6,
+          "duration": 3.68
+        },
+        {
+          "text": "Instagram for at least another 24 hours",
+          "start": 59.44,
+          "duration": 3.68
+        },
+        {
+          "text": "just to keep myself from overdosing on",
+          "start": 61.28,
+          "duration": 3.519
+        },
+        {
+          "text": "pure euphoria. I mean, I've never",
+          "start": 63.12,
+          "duration": 3.359
+        },
+        {
+          "text": "actually logged on to Instagram in my",
+          "start": 64.799,
+          "duration": 3.601
+        },
+        {
+          "text": "entire life, but if I ever did, I",
+          "start": 66.479,
+          "duration": 3.361
+        },
+        {
+          "text": "wouldn't be able to do it now because",
+          "start": 68.4,
+          "duration": 3.28
+        },
+        {
+          "text": "I'm just too overcome with excitement",
+          "start": 69.84,
+          "duration": 3.84
+        },
+        {
+          "text": "and joy, but I do have contractual",
+          "start": 71.68,
+          "duration": 3.52
+        },
+        {
+          "text": "obligations. So, I'm going to do my best",
+          "start": 73.68,
+          "duration": 3.759
+        },
+        {
+          "text": "to steal myself and and get through this",
+          "start": 75.2,
+          "duration": 4.08
+        },
+        {
+          "text": "segment to the extent that any man can",
+          "start": 77.439,
+          "duration": 3.521
+        },
+        {
+          "text": "possibly do so under these extraordinary",
+          "start": 79.28,
+          "duration": 4.0
+        },
+        {
+          "text": "circumstances. And you all know what I'm",
+          "start": 80.96,
+          "duration": 4.08
+        },
+        {
+          "text": "talking about, I assume. Uh, but just in",
+          "start": 83.28,
+          "duration": 3.12
+        },
+        {
+          "text": "case you're tuning in from a Siberian",
+          "start": 85.04,
+          "duration": 2.88
+        },
+        {
+          "text": "prison camp, I suppose I I should fill",
+          "start": 86.4,
+          "duration": 5.2
+        },
+        {
+          "text": "you in that Taylor Swift, Travis Kelce,",
+          "start": 87.92,
+          "duration": 5.199
+        },
+        {
+          "text": "it's all happening and engagement is",
+          "start": 91.6,
+          "duration": 3.04
+        },
+        {
+          "text": "happening. They are engaged. The two",
+          "start": 93.119,
+          "duration": 2.801
+        },
+        {
+          "text": "most important figures who have ever",
+          "start": 94.64,
+          "duration": 2.799
+        },
+        {
+          "text": "lived in this country after maybe George",
+          "start": 95.92,
+          "duration": 4.559
+        },
+        {
+          "text": "Washington or maybe before him are",
+          "start": 97.439,
+          "duration": 4.481
+        },
+        {
+          "text": "officially engaged. This is one of the",
+          "start": 100.479,
+          "duration": 3.121
+        },
+        {
+          "text": "the great moments in American history.",
+          "start": 101.92,
+          "duration": 3.04
+        },
+        {
+          "text": "It's like it's like the it's like the",
+          "start": 103.6,
+          "duration": 3.76
+        },
+        {
+          "text": "moon landing except the engagement",
+          "start": 104.96,
+          "duration": 4.4
+        },
+        {
+          "text": "happened in the garden at Travis's home",
+          "start": 107.36,
+          "duration": 3.92
+        },
+        {
+          "text": "rather than on the moon or on a",
+          "start": 109.36,
+          "duration": 3.439
+        },
+        {
+          "text": "Hollywood sound stage, depending on who",
+          "start": 111.28,
+          "duration": 3.6
+        },
+        {
+          "text": "you believe. Um, everyone will remember",
+          "start": 112.799,
+          "duration": 3.521
+        },
+        {
+          "text": "where they were when when they heard the",
+          "start": 114.88,
+          "duration": 3.12
+        },
+        {
+          "text": "news. You know, it's like the 9/11 of",
+          "start": 116.32,
+          "duration": 3.68
+        },
+        {
+          "text": "celebrity engagements, but in a good",
+          "start": 118.0,
+          "duration": 4.0
+        },
+        {
+          "text": "way. I'm obviously struggling at this",
+          "start": 120.0,
+          "duration": 3.04
+        },
+        {
+          "text": "point to come up with appropriate",
+          "start": 122.0,
+          "duration": 3.04
+        },
+        {
+          "text": "historical analogies. So, now things are",
+          "start": 123.04,
+          "duration": 3.679
+        },
+        {
+          "text": "starting to get a little weird. Maybe we",
+          "start": 125.04,
+          "duration": 3.68
+        },
+        {
+          "text": "just move on. Anyway, you may not know",
+          "start": 126.719,
+          "duration": 3.201
+        },
+        {
+          "text": "this about me, but I've actually been a",
+          "start": 128.72,
+          "duration": 2.72
+        },
+        {
+          "text": "massive fan of Travis Kelce for a very",
+          "start": 129.92,
+          "duration": 4.56
+        },
+        {
+          "text": "long time. Um, in fact, I for not not",
+          "start": 131.44,
+          "duration": 5.36
+        },
+        {
+          "text": "not even his football stuff. I mean I",
+          "start": 134.48,
+          "duration": 4.72
+        },
+        {
+          "text": "mean uh I hate the Chiefs but uh more",
+          "start": 136.8,
+          "duration": 4.4
+        },
+        {
+          "text": "more of an intellectually I'm I'm a I'm",
+          "start": 139.2,
+          "duration": 4.96
+        },
+        {
+          "text": "a I'm a fan of his of his work and I",
+          "start": 141.2,
+          "duration": 4.399
+        },
+        {
+          "text": "first began following Travis when I when",
+          "start": 144.16,
+          "duration": 3.04
+        },
+        {
+          "text": "I saw some of the insights he posted on",
+          "start": 145.599,
+          "duration": 3.521
+        },
+        {
+          "text": "social media when he was in his 20s.",
+          "start": 147.2,
+          "duration": 3.679
+        },
+        {
+          "text": "It's a real tre treasure trove of of",
+          "start": 149.12,
+          "duration": 3.68
+        },
+        {
+          "text": "insights that changed my life. If you",
+          "start": 150.879,
+          "duration": 3.521
+        },
+        {
+          "text": "missed out on some of those posts then",
+          "start": 152.8,
+          "duration": 4.159
+        },
+        {
+          "text": "I'm truly sorry for you. Uh, some people",
+          "start": 154.4,
+          "duration": 3.919
+        },
+        {
+          "text": "regret the fact that they didn't buy",
+          "start": 156.959,
+          "duration": 3.681
+        },
+        {
+          "text": "Bitcoin back in 2011, but really they",
+          "start": 158.319,
+          "duration": 4.0
+        },
+        {
+          "text": "should regret not reading Travis Kelce's",
+          "start": 160.64,
+          "duration": 3.44
+        },
+        {
+          "text": "Twitter feed from that period because",
+          "start": 162.319,
+          "duration": 3.121
+        },
+        {
+          "text": "that would have transformed their lives",
+          "start": 164.08,
+          "duration": 3.12
+        },
+        {
+          "text": "in so many important ways. So, here's",
+          "start": 165.44,
+          "duration": 3.12
+        },
+        {
+          "text": "just one of Travis Kelce's many",
+          "start": 167.2,
+          "duration": 2.72
+        },
+        {
+          "text": "inspirational posts to give you a taste",
+          "start": 168.56,
+          "duration": 2.959
+        },
+        {
+          "text": "of what you probably missed out on.",
+          "start": 169.92,
+          "duration": 3.679
+        },
+        {
+          "text": "Quote, \"I just gave a squirrel a piece",
+          "start": 171.519,
+          "duration": 3.761
+        },
+        {
+          "text": "of bread and it straight smashed all of",
+          "start": 173.599,
+          "duration": 3.601
+        },
+        {
+          "text": "it. I had no idea they ate bread like",
+          "start": 175.28,
+          "duration": 5.599
+        },
+        {
+          "text": "that. Haha. Hash crazy.\"",
+          "start": 177.2,
+          "duration": 5.52
+        },
+        {
+          "text": "Now, haters will say, \"Well, it's pretty",
+          "start": 180.879,
+          "duration": 4.0
+        },
+        {
+          "text": "dumb. He can't even spell the word",
+          "start": 182.72,
+          "duration": 5.28
+        },
+        {
+          "text": "squirrel. Uh, these are the same people",
+          "start": 184.879,
+          "duration": 4.64
+        },
+        {
+          "text": "who mocked Taylor Swift. These are the",
+          "start": 188.0,
+          "duration": 2.959
+        },
+        {
+          "text": "same people who will laugh when she",
+          "start": 189.519,
+          "duration": 3.841
+        },
+        {
+          "text": "sings the lyrics. Like lyrics like, \"I'm",
+          "start": 190.959,
+          "duration": 4.881
+        },
+        {
+          "text": "like a rainbow with all the colors.\" As",
+          "start": 193.36,
+          "duration": 4.0
+        },
+        {
+          "text": "if that's not a groundbreaking and",
+          "start": 195.84,
+          "duration": 3.28
+        },
+        {
+          "text": "deeply meaningful metaphor. But it is a",
+          "start": 197.36,
+          "duration": 3.2
+        },
+        {
+          "text": "groundbreaking and deeply meaningful",
+          "start": 199.12,
+          "duration": 3.039
+        },
+        {
+          "text": "metaphor. Now, if I'm being honest,",
+          "start": 200.56,
+          "duration": 3.2
+        },
+        {
+          "text": "every time I listen to that song, which",
+          "start": 202.159,
+          "duration": 4.481
+        },
+        {
+          "text": "I have hundreds of times, it has me uh",
+          "start": 203.76,
+          "duration": 4.399
+        },
+        {
+          "text": "feeling like a roller coaster with all",
+          "start": 206.64,
+          "duration": 3.04
+        },
+        {
+          "text": "the the ups and downs that roller",
+          "start": 208.159,
+          "duration": 3.281
+        },
+        {
+          "text": "coasters entail. I just, you know, I",
+          "start": 209.68,
+          "duration": 2.88
+        },
+        {
+          "text": "just can't get enough of it. Taylor's",
+          "start": 211.44,
+          "duration": 2.719
+        },
+        {
+          "text": "lyrics and Travis's observations about",
+          "start": 212.56,
+          "duration": 4.64
+        },
+        {
+          "text": "squirrels, they just um inspire me. It's",
+          "start": 214.159,
+          "duration": 5.44
+        },
+        {
+          "text": "as simple as that. At this point, if you",
+          "start": 217.2,
+          "duration": 3.759
+        },
+        {
+          "text": "want to call me unprofessional for",
+          "start": 219.599,
+          "duration": 2.961
+        },
+        {
+          "text": "derailing a segment of my own show in",
+          "start": 220.959,
+          "duration": 3.2
+        },
+        {
+          "text": "order to profess my excitement over the",
+          "start": 222.56,
+          "duration": 2.88
+        },
+        {
+          "text": "engagement of Taylor Swift and Travis",
+          "start": 224.159,
+          "duration": 3.601
+        },
+        {
+          "text": "Kelsey, then so be it. I'm safe and",
+          "start": 225.44,
+          "duration": 3.84
+        },
+        {
+          "text": "secure in the knowledge that uh I'm not",
+          "start": 227.76,
+          "duration": 3.119
+        },
+        {
+          "text": "alone. I'm definitely not the only",
+          "start": 229.28,
+          "duration": 3.2
+        },
+        {
+          "text": "professional in the media who in the",
+          "start": 230.879,
+          "duration": 3.44
+        },
+        {
+          "text": "wake of this historic engagement has",
+          "start": 232.48,
+          "duration": 3.52
+        },
+        {
+          "text": "felt compelled against my better",
+          "start": 234.319,
+          "duration": 3.761
+        },
+        {
+          "text": "judgment to act like a deranged fan girl",
+          "start": 236.0,
+          "duration": 4.879
+        },
+        {
+          "text": "while on the air. Uh Olivia Raldi, the",
+          "start": 238.08,
+          "duration": 5.04
+        },
+        {
+          "text": "White House correspondent at CBS News,",
+          "start": 240.879,
+          "duration": 3.841
+        },
+        {
+          "text": "did precisely the same thing. While she",
+          "start": 243.12,
+          "duration": 3.759
+        },
+        {
+          "text": "was off air,",
+          "start": 244.72,
+          "duration": 3.599
+        },
+        {
+          "text": "uh she at the White House, she was",
+          "start": 246.879,
+          "duration": 4.0
+        },
+        {
+          "text": "scrolling her Instagram as as I do all",
+          "start": 248.319,
+          "duration": 4.321
+        },
+        {
+          "text": "the time. And then when she discovered",
+          "start": 250.879,
+          "duration": 3.36
+        },
+        {
+          "text": "the big news, she told her producers to",
+          "start": 252.64,
+          "duration": 3.52
+        },
+        {
+          "text": "put her on the air immediately to break",
+          "start": 254.239,
+          "duration": 5.041
+        },
+        {
+          "text": "into the coverage. And they did. And and",
+          "start": 256.16,
+          "duration": 7.319
+        },
+        {
+          "text": "here's what that looked like. Watch.",
+          "start": 259.28,
+          "duration": 4.199
+        },
+        {
+          "text": "Taylor Swift is engaged.",
+          "start": 264.4,
+          "duration": 3.88
+        },
+        {
+          "text": "Taylor Swift is engaged. Taylor Swift is",
+          "start": 268.72,
+          "duration": 3.759
+        },
+        {
+          "text": "engaged.",
+          "start": 271.199,
+          "duration": 4.0
+        },
+        {
+          "text": "This Come back to me. She just posted",
+          "start": 272.479,
+          "duration": 6.801
+        },
+        {
+          "text": "it. Oh my god. Oh my god.",
+          "start": 275.199,
+          "duration": 6.481
+        },
+        {
+          "text": "Oh, it's huge. The ring is ginormous.",
+          "start": 279.28,
+          "duration": 4.72
+        },
+        {
+          "text": "This is so exciting.",
+          "start": 281.68,
+          "duration": 6.4
+        },
+        {
+          "text": "Oh my god. Oh my god. Oh my god. It's on",
+          "start": 284.0,
+          "duration": 5.44
+        },
+        {
+          "text": "her Instagram. It's on her Instagram.",
+          "start": 288.08,
+          "duration": 2.96
+        },
+        {
+          "text": "It's on her Instagram. Oh my god. Oh my",
+          "start": 289.44,
+          "duration": 3.12
+        },
+        {
+          "text": "god. Oh my god. Oh my god. Oh my god. I",
+          "start": 291.04,
+          "duration": 5.04
+        },
+        {
+          "text": "feel like Paul Rivere right now. Like",
+          "start": 292.56,
+          "duration": 5.6
+        },
+        {
+          "text": "this is a very exciting moment for me in",
+          "start": 296.08,
+          "duration": 3.92
+        },
+        {
+          "text": "my professional career because I get to",
+          "start": 298.16,
+          "duration": 3.92
+        },
+        {
+          "text": "announce that Taylor Swift and Travis",
+          "start": 300.0,
+          "duration": 4.72
+        },
+        {
+          "text": "Kelce are engaged. As you're talking to",
+          "start": 302.08,
+          "duration": 4.88
+        },
+        {
+          "text": "Joe Lang, our lovely producer Gabby Ach",
+          "start": 304.72,
+          "duration": 4.4
+        },
+        {
+          "text": "texted me and said, \"Taylor Swift's",
+          "start": 306.96,
+          "duration": 4.079
+        },
+        {
+          "text": "engaged.\" And you can see it right there",
+          "start": 309.12,
+          "duration": 4.16
+        },
+        {
+          "text": "on her social media. She put it up in",
+          "start": 311.039,
+          "duration": 4.321
+        },
+        {
+          "text": "that post uh that they got engaged with",
+          "start": 313.28,
+          "duration": 4.24
+        },
+        {
+          "text": "the caption, \"Your English teacher and",
+          "start": 315.36,
+          "duration": 4.64
+        },
+        {
+          "text": "your gym teacher are getting married.\"",
+          "start": 317.52,
+          "duration": 4.8
+        },
+        {
+          "text": "With a little dynam dynamite sign there.",
+          "start": 320.0,
+          "duration": 5.52
+        },
+        {
+          "text": "So, very exciting here that we get to",
+          "start": 322.32,
+          "duration": 5.12
+        },
+        {
+          "text": "break that and tell you about that.",
+          "start": 325.52,
+          "duration": 4.8
+        },
+        {
+          "text": "All right, Swifties for life. Uh, I have",
+          "start": 327.44,
+          "duration": 4.8
+        },
+        {
+          "text": "a feeling though based on his prior",
+          "start": 330.32,
+          "duration": 3.68
+        },
+        {
+          "text": "statements, the president will not be",
+          "start": 332.24,
+          "duration": 3.519
+        },
+        {
+          "text": "having a Taylor Swift wedding in the",
+          "start": 334.0,
+          "duration": 3.68
+        },
+        {
+          "text": "ballroom. Hopefully that can shift and",
+          "start": 335.759,
+          "duration": 3.681
+        },
+        {
+          "text": "change. We can have some world peace,",
+          "start": 337.68,
+          "duration": 3.76
+        },
+        {
+          "text": "right? Olivia Raldi, thank you.",
+          "start": 339.44,
+          "duration": 3.84
+        },
+        {
+          "text": "You know, Reed, I volunteer to cover it",
+          "start": 341.44,
+          "duration": 4.4
+        },
+        {
+          "text": "if in case you need. I I'll be there to",
+          "start": 343.28,
+          "duration": 4.0
+        },
+        {
+          "text": "cover it.",
+          "start": 345.84,
+          "duration": 3.6
+        },
+        {
+          "text": "Sacrifice, Olivia. We appreciate you, my",
+          "start": 347.28,
+          "duration": 3.52
+        },
+        {
+          "text": "friend.",
+          "start": 349.44,
+          "duration": 3.52
+        },
+        {
+          "text": "Now, to be clear, because you might be a",
+          "start": 350.8,
+          "duration": 3.28
+        },
+        {
+          "text": "little confused, this is footage that",
+          "start": 352.96,
+          "duration": 3.36
+        },
+        {
+          "text": "CBS News voluntarily uploaded to social",
+          "start": 354.08,
+          "duration": 3.679
+        },
+        {
+          "text": "media. This wasn't like somebody leaked",
+          "start": 356.32,
+          "duration": 3.92
+        },
+        {
+          "text": "it. This was they they put this there on",
+          "start": 357.759,
+          "duration": 4.0
+        },
+        {
+          "text": "purpose. They're under the impression",
+          "start": 360.24,
+          "duration": 3.28
+        },
+        {
+          "text": "that this footage is compatible with the",
+          "start": 361.759,
+          "duration": 3.921
+        },
+        {
+          "text": "idea that their employees are serious",
+          "start": 363.52,
+          "duration": 3.84
+        },
+        {
+          "text": "people who we can trust to report the",
+          "start": 365.68,
+          "duration": 3.519
+        },
+        {
+          "text": "news and get to the bottom of very",
+          "start": 367.36,
+          "duration": 3.279
+        },
+        {
+          "text": "important stories. You know, there's",
+          "start": 369.199,
+          "duration": 3.041
+        },
+        {
+          "text": "nothing like firing up the grill for the",
+          "start": 370.639,
+          "duration": 3.68
+        },
+        {
+          "text": "family on a weekend, but I got tired of",
+          "start": 372.24,
+          "duration": 3.92
+        },
+        {
+          "text": "wondering if the steaks I was cooking",
+          "start": 374.319,
+          "duration": 3.841
+        },
+        {
+          "text": "were actually what the label claimed",
+          "start": 376.16,
+          "duration": 3.92
+        },
+        {
+          "text": "that they were. Turns out over four",
+          "start": 378.16,
+          "duration": 4.24
+        },
+        {
+          "text": "billion pounds of imported meat can",
+          "start": 380.08,
+          "duration": 5.36
+        },
+        {
+          "text": "still be labeled product of the USA. Not",
+          "start": 382.4,
+          "duration": 5.519
+        },
+        {
+          "text": "exactly what I want on my grill, and I",
+          "start": 385.44,
+          "duration": 4.64
+        },
+        {
+          "text": "know you feel the same way. So, I found",
+          "start": 387.919,
+          "duration": 4.081
+        },
+        {
+          "text": "good ranchers, and that has been the",
+          "start": 390.08,
+          "duration": 4.559
+        },
+        {
+          "text": "solution. 100% American meat from actual",
+          "start": 392.0,
+          "duration": 4.479
+        },
+        {
+          "text": "local farms and ranches. When I'm",
+          "start": 394.639,
+          "duration": 3.441
+        },
+        {
+          "text": "grilling ribe eyes for my wife and kids",
+          "start": 396.479,
+          "duration": 3.921
+        },
+        {
+          "text": "or making burgers for a camping trip, I",
+          "start": 398.08,
+          "duration": 4.32
+        },
+        {
+          "text": "know exactly where that meat came from.",
+          "start": 400.4,
+          "duration": 3.68
+        },
+        {
+          "text": "Plain and simple. I've been a Good",
+          "start": 402.4,
+          "duration": 4.079
+        },
+        {
+          "text": "Rancher subscriber for uh a long time",
+          "start": 404.08,
+          "duration": 4.08
+        },
+        {
+          "text": "now. I don't know, three two three",
+          "start": 406.479,
+          "duration": 6.0
+        },
+        {
+          "text": "years. And we eat Good Ranchers",
+          "start": 408.16,
+          "duration": 6.0
+        },
+        {
+          "text": "every week. And look, we found the",
+          "start": 412.479,
+          "duration": 5.121
+        },
+        {
+          "text": "convenience is unbeatable. I get $25 off",
+          "start": 414.16,
+          "duration": 5.36
+        },
+        {
+          "text": "every order, free shipping, plus they",
+          "start": 417.6,
+          "duration": 4.64
+        },
+        {
+          "text": "throw in extras like uh bacon or wagu",
+          "start": 419.52,
+          "duration": 4.799
+        },
+        {
+          "text": "burgers. Perfect for those spontaneous",
+          "start": 422.24,
+          "duration": 4.72
+        },
+        {
+          "text": "family cookouts and dinners. And you",
+          "start": 424.319,
+          "duration": 3.921
+        },
+        {
+          "text": "know, the other thing I love about Good",
+          "start": 426.96,
+          "duration": 2.799
+        },
+        {
+          "text": "Ranchers, aside from the fact that it's",
+          "start": 428.24,
+          "duration": 3.84
+        },
+        {
+          "text": "uh that it's right here in America, is",
+          "start": 429.759,
+          "duration": 4.241
+        },
+        {
+          "text": "that it's also just really good, high",
+          "start": 432.08,
+          "duration": 3.839
+        },
+        {
+          "text": "quality meat, which is hard to find uh",
+          "start": 434.0,
+          "duration": 4.24
+        },
+        {
+          "text": "at your at your typical grocery store.",
+          "start": 435.919,
+          "duration": 3.84
+        },
+        {
+          "text": "And that's why we love Good Ranchers in",
+          "start": 438.24,
+          "duration": 3.359
+        },
+        {
+          "text": "my house. Best part, if we're traveling",
+          "start": 439.759,
+          "duration": 4.641
+        },
+        {
+          "text": "or if I'm uh or I'm stocked up, I can I",
+          "start": 441.599,
+          "duration": 5.201
+        },
+        {
+          "text": "can pause deliveries anytime. There's no",
+          "start": 444.4,
+          "duration": 4.56
+        },
+        {
+          "text": "hassle. There's no commitment stress.",
+          "start": 446.8,
+          "duration": 4.799
+        },
+        {
+          "text": "The difference in taste is real. I",
+          "start": 448.96,
+          "duration": 4.72
+        },
+        {
+          "text": "notice it. My family notices it. My",
+          "start": 451.599,
+          "duration": 4.32
+        },
+        {
+          "text": "producer Sean has even said the same.",
+          "start": 453.68,
+          "duration": 4.4
+        },
+        {
+          "text": "There's no substitute for quality.",
+          "start": 455.919,
+          "duration": 4.321
+        },
+        {
+          "text": "Support American Ranchers and taste the",
+          "start": 458.08,
+          "duration": 3.36
+        },
+        {
+          "text": "difference for yourself. Visit",
+          "start": 460.24,
+          "duration": 4.16
+        },
+        {
+          "text": "goodranchers.com. Use my code Walsh for",
+          "start": 461.44,
+          "duration": 5.28
+        },
+        {
+          "text": "$40 off plus free meat for life. Again,",
+          "start": 464.4,
+          "duration": 5.12
+        },
+        {
+          "text": "that's Walsh for $40 off and free meat",
+          "start": 466.72,
+          "duration": 5.36
+        },
+        {
+          "text": "for life. Good ranchers.com. Welcome to",
+          "start": 469.52,
+          "duration": 4.239
+        },
+        {
+          "text": "the table. They're under the impression",
+          "start": 472.08,
+          "duration": 4.0
+        },
+        {
+          "text": "that this footage doesn't live up to the",
+          "start": 473.759,
+          "duration": 4.641
+        },
+        {
+          "text": "to every imaginable stereotype of female",
+          "start": 476.08,
+          "duration": 4.64
+        },
+        {
+          "text": "reporters in this industry. Again, this",
+          "start": 478.4,
+          "duration": 4.0
+        },
+        {
+          "text": "is their White House correspondent, not",
+          "start": 480.72,
+          "duration": 3.36
+        },
+        {
+          "text": "an intern in her freshman year of high",
+          "start": 482.4,
+          "duration": 3.519
+        },
+        {
+          "text": "school. This is a woman who studied at",
+          "start": 484.08,
+          "duration": 3.92
+        },
+        {
+          "text": "the University of Virginia in Oxford and",
+          "start": 485.919,
+          "duration": 3.361
+        },
+        {
+          "text": "they're promoting this as if it's",
+          "start": 488.0,
+          "duration": 3.12
+        },
+        {
+          "text": "something to be proud of. And to that I",
+          "start": 489.28,
+          "duration": 4.0
+        },
+        {
+          "text": "say, good for CBS News. You know, haters",
+          "start": 491.12,
+          "duration": 4.079
+        },
+        {
+          "text": "going to hate. As the great poet once",
+          "start": 493.28,
+          "duration": 4.16
+        },
+        {
+          "text": "said, um, this reporter is indeed, as",
+          "start": 495.199,
+          "duration": 4.641
+        },
+        {
+          "text": "she said in that footage, the modern-day",
+          "start": 497.44,
+          "duration": 4.319
+        },
+        {
+          "text": "Paul River. Now, granted, Paul Rivervier",
+          "start": 499.84,
+          "duration": 4.4
+        },
+        {
+          "text": "warned Colonists at at midnight about",
+          "start": 501.759,
+          "duration": 5.28
+        },
+        {
+          "text": "the impending British march uh on",
+          "start": 504.24,
+          "duration": 4.399
+        },
+        {
+          "text": "Lexington and conquered at a time when",
+          "start": 507.039,
+          "duration": 3.521
+        },
+        {
+          "text": "when those colonists were asleep and had",
+          "start": 508.639,
+          "duration": 3.52
+        },
+        {
+          "text": "no idea the British were coming. And by",
+          "start": 510.56,
+          "duration": 3.68
+        },
+        {
+          "text": "contrast, Olivia Raldi was repeating",
+          "start": 512.159,
+          "duration": 3.36
+        },
+        {
+          "text": "something that Taylor Swift had already",
+          "start": 514.24,
+          "duration": 3.84
+        },
+        {
+          "text": "announced to her 280 million followers",
+          "start": 515.519,
+          "duration": 4.4
+        },
+        {
+          "text": "on Instagram. But other than that, she",
+          "start": 518.08,
+          "duration": 3.199
+        },
+        {
+          "text": "basically accomplished the same thing as",
+          "start": 519.919,
+          "duration": 3.6
+        },
+        {
+          "text": "Paul Rivere. She alerted the world to a",
+          "start": 521.279,
+          "duration": 3.841
+        },
+        {
+          "text": "very urgent piece of breaking news, one",
+          "start": 523.519,
+          "duration": 3.681
+        },
+        {
+          "text": "that would have major ramifications on",
+          "start": 525.12,
+          "duration": 3.6
+        },
+        {
+          "text": "this country for for generations to",
+          "start": 527.2,
+          "duration": 3.68
+        },
+        {
+          "text": "come. Come to think of it, there's",
+          "start": 528.72,
+          "duration": 4.0
+        },
+        {
+          "text": "actually a Paul River statue somewhere",
+          "start": 530.88,
+          "duration": 4.16
+        },
+        {
+          "text": "in Massachusetts, and you can see it",
+          "start": 532.72,
+          "duration": 4.88
+        },
+        {
+          "text": "there. Uh it's an equestrian statue",
+          "start": 535.04,
+          "duration": 5.12
+        },
+        {
+          "text": "because he's on his horse. It was um uh",
+          "start": 537.6,
+          "duration": 4.08
+        },
+        {
+          "text": "modeled and that's what equestrian mean",
+          "start": 540.16,
+          "duration": 3.119
+        },
+        {
+          "text": "if you didn't know that. It was modeled",
+          "start": 541.68,
+          "duration": 4.8
+        },
+        {
+          "text": "in 1885 and cast in bronze in 1940. Won",
+          "start": 543.279,
+          "duration": 5.841
+        },
+        {
+          "text": "a bunch of awards. Tourists love it. And",
+          "start": 546.48,
+          "duration": 3.84
+        },
+        {
+          "text": "frankly, there's no reason for it to",
+          "start": 549.12,
+          "duration": 2.719
+        },
+        {
+          "text": "exist anymore. We should immediately",
+          "start": 550.32,
+          "duration": 2.8
+        },
+        {
+          "text": "tear it down and replace it with a",
+          "start": 551.839,
+          "duration": 5.041
+        },
+        {
+          "text": "statue of Olivia Raldi. This is one",
+          "start": 553.12,
+          "duration": 5.2
+        },
+        {
+          "text": "statue removal that I can get behind.",
+          "start": 556.88,
+          "duration": 2.88
+        },
+        {
+          "text": "After all, if it weren't for Olivia",
+          "start": 558.32,
+          "duration": 3.68
+        },
+        {
+          "text": "Ronald Raldi, all five people who watch",
+          "start": 559.76,
+          "duration": 4.0
+        },
+        {
+          "text": "CBS News simply would not have",
+          "start": 562.0,
+          "duration": 3.519
+        },
+        {
+          "text": "discovered that Taylor Swift was",
+          "start": 563.76,
+          "duration": 3.28
+        },
+        {
+          "text": "engaged. At least not until they logged",
+          "start": 565.519,
+          "duration": 3.681
+        },
+        {
+          "text": "onto the internet. On the other hand,",
+          "start": 567.04,
+          "duration": 3.6
+        },
+        {
+          "text": "what exactly has Paul Rivervier done for",
+          "start": 569.2,
+          "duration": 3.28
+        },
+        {
+          "text": "us lately? I mean, we haven't even heard",
+          "start": 570.64,
+          "duration": 3.44
+        },
+        {
+          "text": "from the guy in like 250 years. The dude",
+          "start": 572.48,
+          "duration": 4.0
+        },
+        {
+          "text": "was a one hit wonder. Erecting a very",
+          "start": 574.08,
+          "duration": 3.92
+        },
+        {
+          "text": "large statue of Olivia Ronaldi would",
+          "start": 576.48,
+          "duration": 3.52
+        },
+        {
+          "text": "would send a very important signal,",
+          "start": 578.0,
+          "duration": 3.839
+        },
+        {
+          "text": "which is that cynicism and nihilism have",
+          "start": 580.0,
+          "duration": 3.6
+        },
+        {
+          "text": "no place in America post Taylor Swift",
+          "start": 581.839,
+          "duration": 3.601
+        },
+        {
+          "text": "engagement. And we need that signal now",
+          "start": 583.6,
+          "duration": 3.679
+        },
+        {
+          "text": "more than ever because a lot of people",
+          "start": 585.44,
+          "duration": 3.44
+        },
+        {
+          "text": "are losing their minds out there right",
+          "start": 587.279,
+          "duration": 3.361
+        },
+        {
+          "text": "now. For example, here's one post on the",
+          "start": 588.88,
+          "duration": 3.519
+        },
+        {
+          "text": "social media platform known as Blue Sky,",
+          "start": 590.64,
+          "duration": 3.92
+        },
+        {
+          "text": "which serves as the padded room of of",
+          "start": 592.399,
+          "duration": 3.761
+        },
+        {
+          "text": "the internet for liberals who",
+          "start": 594.56,
+          "duration": 3.76
+        },
+        {
+          "text": "desperately need an echo chamber. Uh the",
+          "start": 596.16,
+          "duration": 4.56
+        },
+        {
+          "text": "original post shows uh some of the uh",
+          "start": 598.32,
+          "duration": 4.0
+        },
+        {
+          "text": "Taylor Swift engagement photos. And in",
+          "start": 600.72,
+          "duration": 3.44
+        },
+        {
+          "text": "response, the Blue Sky user response,",
+          "start": 602.32,
+          "duration": 3.92
+        },
+        {
+          "text": "quote, \"What a fun thing to see while",
+          "start": 604.16,
+          "duration": 3.84
+        },
+        {
+          "text": "we're all waiting in line to go to the",
+          "start": 606.24,
+          "duration": 4.4
+        },
+        {
+          "text": "concentration camps.\"",
+          "start": 608.0,
+          "duration": 5.04
+        },
+        {
+          "text": "Now, you might be wondering, who exactly",
+          "start": 610.64,
+          "duration": 4.0
+        },
+        {
+          "text": "is waiting in line to go to the",
+          "start": 613.04,
+          "duration": 3.6
+        },
+        {
+          "text": "concentration camps at the moment?",
+          "start": 614.64,
+          "duration": 3.6
+        },
+        {
+          "text": "That's totally insane. I mean, only a",
+          "start": 616.64,
+          "duration": 2.879
+        },
+        {
+          "text": "complete nut job would write something",
+          "start": 618.24,
+          "duration": 4.159
+        },
+        {
+          "text": "like that. And it makes no sense. But we",
+          "start": 619.519,
+          "duration": 4.161
+        },
+        {
+          "text": "all know the concentration camps for",
+          "start": 622.399,
+          "duration": 2.721
+        },
+        {
+          "text": "liberals aren't supposed to be up and",
+          "start": 623.68,
+          "duration": 4.0
+        },
+        {
+          "text": "running until November at the earliest.",
+          "start": 625.12,
+          "duration": 4.32
+        },
+        {
+          "text": "At least those of us in the know were",
+          "start": 627.68,
+          "duration": 3.04
+        },
+        {
+          "text": "aware of that. That was the plan",
+          "start": 629.44,
+          "duration": 2.639
+        },
+        {
+          "text": "straight from the White House and",
+          "start": 630.72,
+          "duration": 3.52
+        },
+        {
+          "text": "Project 2025.",
+          "start": 632.079,
+          "duration": 3.521
+        },
+        {
+          "text": "So, what happened? Did someone in the",
+          "start": 634.24,
+          "duration": 3.039
+        },
+        {
+          "text": "far right jump the gun and set up their",
+          "start": 635.6,
+          "duration": 3.12
+        },
+        {
+          "text": "liberal concentration camps a little",
+          "start": 637.279,
+          "duration": 3.521
+        },
+        {
+          "text": "early? If so, it's a little pretty big",
+          "start": 638.72,
+          "duration": 3.84
+        },
+        {
+          "text": "oversight, one that should be corrected",
+          "start": 640.8,
+          "duration": 4.32
+        },
+        {
+          "text": "and quickly. Also, just so you know,",
+          "start": 642.56,
+          "duration": 4.64
+        },
+        {
+          "text": "when we do send you to the camps, you're",
+          "start": 645.12,
+          "duration": 3.36
+        },
+        {
+          "text": "not going to have to wait in line. I",
+          "start": 647.2,
+          "duration": 4.0
+        },
+        {
+          "text": "mean, we'll come grab you at your house",
+          "start": 648.48,
+          "duration": 4.479
+        },
+        {
+          "text": "in the middle of the night. You're",
+          "start": 651.2,
+          "duration": 4.4
+        },
+        {
+          "text": "welcome. Anyway, it's more likely that",
+          "start": 652.959,
+          "duration": 4.481
+        },
+        {
+          "text": "this person is suffering from delusional",
+          "start": 655.6,
+          "duration": 3.44
+        },
+        {
+          "text": "disorder, which is a serious psychiatric",
+          "start": 657.44,
+          "duration": 2.8
+        },
+        {
+          "text": "condition that affect afflicts",
+          "start": 659.04,
+          "duration": 4.0
+        },
+        {
+          "text": "precisely, I think scientists say, 100%",
+          "start": 660.24,
+          "duration": 5.44
+        },
+        {
+          "text": "of Blue Sky user base. And continuing",
+          "start": 663.04,
+          "duration": 4.16
+        },
+        {
+          "text": "along here, some of the reactions were",
+          "start": 665.68,
+          "duration": 3.52
+        },
+        {
+          "text": "even more unhinged. Um, even though that",
+          "start": 667.2,
+          "duration": 3.52
+        },
+        {
+          "text": "doesn't seem possible. Here's one recent",
+          "start": 669.2,
+          "duration": 3.44
+        },
+        {
+          "text": "post from Reddit, the official website",
+          "start": 670.72,
+          "duration": 4.16
+        },
+        {
+          "text": "for The Unhinged. The post reads, quote,",
+          "start": 672.64,
+          "duration": 4.96
+        },
+        {
+          "text": "\"Uh, I'm genuinely scared watching how",
+          "start": 674.88,
+          "duration": 4.72
+        },
+        {
+          "text": "serious Taylor and Travis are becoming.",
+          "start": 677.6,
+          "duration": 3.679
+        },
+        {
+          "text": "Sometimes I wonder what if they actually",
+          "start": 679.6,
+          "duration": 3.28
+        },
+        {
+          "text": "get married. What if she what if she's",
+          "start": 681.279,
+          "duration": 3.441
+        },
+        {
+          "text": "really not queer at all? It feels like",
+          "start": 682.88,
+          "duration": 3.199
+        },
+        {
+          "text": "everything I believed about her could",
+          "start": 684.72,
+          "duration": 3.359
+        },
+        {
+          "text": "collapse overnight. If this is real and",
+          "start": 686.079,
+          "duration": 3.601
+        },
+        {
+          "text": "not some PR game, I honestly think I",
+          "start": 688.079,
+          "duration": 3.921
+        },
+        {
+          "text": "could end up in the hospital or worse. I",
+          "start": 689.68,
+          "duration": 3.44
+        },
+        {
+          "text": "don't know if I'd ever be able to listen",
+          "start": 692.0,
+          "duration": 3.12
+        },
+        {
+          "text": "to her songs the same way again. Her",
+          "start": 693.12,
+          "duration": 3.44
+        },
+        {
+          "text": "happiness looks so different from what I",
+          "start": 695.12,
+          "duration": 3.36
+        },
+        {
+          "text": "imagined. like she's truly content going",
+          "start": 696.56,
+          "duration": 3.76
+        },
+        {
+          "text": "to his family's events. I don't know how",
+          "start": 698.48,
+          "duration": 4.0
+        },
+        {
+          "text": "to c cope with the idea that maybe I",
+          "start": 700.32,
+          "duration": 4.48
+        },
+        {
+          "text": "never knew her at all.",
+          "start": 702.48,
+          "duration": 3.68
+        },
+        {
+          "text": "Well, it's obviously a very relatable",
+          "start": 704.8,
+          "duration": 3.279
+        },
+        {
+          "text": "perspective for my part. I've also spent",
+          "start": 706.16,
+          "duration": 3.44
+        },
+        {
+          "text": "many sleepless nights wondering whether",
+          "start": 708.079,
+          "duration": 3.281
+        },
+        {
+          "text": "Taylor Swift's queerness was in fact",
+          "start": 709.6,
+          "duration": 4.32
+        },
+        {
+          "text": "merely a ruse. I was watching a YouTube",
+          "start": 711.36,
+          "duration": 4.24
+        },
+        {
+          "text": "video of Taylor Swift's concerts uh the",
+          "start": 713.92,
+          "duration": 3.44
+        },
+        {
+          "text": "other day where she was dancing like a",
+          "start": 715.6,
+          "duration": 3.76
+        },
+        {
+          "text": "malfunctioning robot, and the thought",
+          "start": 717.36,
+          "duration": 3.68
+        },
+        {
+          "text": "definitely occurred to me. I mean, is",
+          "start": 719.36,
+          "duration": 4.56
+        },
+        {
+          "text": "this woman even really gay? Have I been",
+          "start": 721.04,
+          "duration": 5.44
+        },
+        {
+          "text": "deceived this whole time? How could any",
+          "start": 723.92,
+          "duration": 4.32
+        },
+        {
+          "text": "queer singer dance like that? I asked",
+          "start": 726.48,
+          "duration": 4.88
+        },
+        {
+          "text": "myself. But despite all this negativity,",
+          "start": 728.24,
+          "duration": 4.64
+        },
+        {
+          "text": "if there's one message I would convey to",
+          "start": 731.36,
+          "duration": 3.039
+        },
+        {
+          "text": "the person on Reddit, it's this. Be",
+          "start": 732.88,
+          "duration": 3.759
+        },
+        {
+          "text": "happy for Taylor and Travis. Think of it",
+          "start": 734.399,
+          "duration": 4.321
+        },
+        {
+          "text": "this way. Taylor Swift finally realized",
+          "start": 736.639,
+          "duration": 3.361
+        },
+        {
+          "text": "after years of dating, you know,",
+          "start": 738.72,
+          "duration": 3.04
+        },
+        {
+          "text": "virtually everyone on the planet that",
+          "start": 740.0,
+          "duration": 3.68
+        },
+        {
+          "text": "the football star who can amuse himself",
+          "start": 741.76,
+          "duration": 4.48
+        },
+        {
+          "text": "by feeding bread to squirrels is in fact",
+          "start": 743.68,
+          "duration": 4.24
+        },
+        {
+          "text": "her soulmate. And there's a lesson",
+          "start": 746.24,
+          "duration": 3.68
+        },
+        {
+          "text": "there. A lesson that all of us can learn",
+          "start": 747.92,
+          "duration": 4.96
+        },
+        {
+          "text": "from for uh many, many years to come.",
+          "start": 749.92,
+          "duration": 4.8
+        },
+        {
+          "text": "I have no idea what that lesson is, but",
+          "start": 752.88,
+          "duration": 4.24
+        },
+        {
+          "text": "there is one. I'm sure of that. And that",
+          "start": 754.72,
+          "duration": 3.44
+        },
+        {
+          "text": "is why, because I'm contractually",
+          "start": 757.12,
+          "duration": 2.56
+        },
+        {
+          "text": "obligated to cancel someone on this",
+          "start": 758.16,
+          "duration": 3.52
+        },
+        {
+          "text": "joyous day, all the people hating on",
+          "start": 759.68,
+          "duration": 4.08
+        },
+        {
+          "text": "Taylor Swift and Travis Kelce's",
+          "start": 761.68,
+          "duration": 4.32
+        },
+        {
+          "text": "beautiful engagement are today",
+          "start": 763.76,
+          "duration": 4.16
+        },
+        {
+          "text": "cancelled. If you'd like to see what",
+          "start": 766.0,
+          "duration": 3.279
+        },
+        {
+          "text": "else I have to say, you can access my",
+          "start": 767.92,
+          "duration": 3.2
+        },
+        {
+          "text": "full show by going to dailywire.com or",
+          "start": 769.279,
+          "duration": 3.68
+        },
+        {
+          "text": "by going to the Mattwal Show Twitter",
+          "start": 771.12,
+          "duration": 3.36
+        },
+        {
+          "text": "page. Hope to see you there. God's",
+          "start": 772.959,
+          "duration": 3.68
+        },
+        {
+          "text": "speed.",
+          "start": 774.48,
+          "duration": 2.159
+        }
+      ]
+    }
+  },
+  "output": [
+    {
+      "brand": "Good Ranchers",
+      "end_s": 472,
+      "start_s": 370,
+      "duration_s": 102
+    }
+  ]
+}

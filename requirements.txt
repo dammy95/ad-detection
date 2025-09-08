@@ -1,0 +1,8 @@
+youtube-transcript-api>=1.2.2
+yt-dlp>=2023.12.30
+google-api-python-client>=2.100.0
+langgraph
+langgraph-prebuilt
+langchain-core
+langchain-community
+langchain-openai
