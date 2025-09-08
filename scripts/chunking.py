@@ -37,7 +37,7 @@ def create_time_chunks(transcript, window_minutes=8, overlap_minutes=2):
     return chunks
 
 
-def segments_overlap(seg1: dict, seg2: dict) -> bool:
+def should_merge_segments(seg1: dict, seg2: dict) -> bool:
     """
     Check if two segments overlap in time.
     
@@ -48,6 +48,14 @@ def segments_overlap(seg1: dict, seg2: dict) -> bool:
     Returns:
         True if segments overlap, False otherwise
     """
+
+    # Don't merge if different brands
+    if seg1['brand'] != seg2['brand']:
+        return False
+    
+    # Don't merge if different labels
+    if seg1['label'] != seg2['label']:
+        return False
     
     # Two segments overlap if one starts before the other ends
     # and the other starts before the first ends
@@ -129,7 +137,7 @@ def merge_segments(segments):
     
     for next_seg in sorted_segments[1:]:
         # Check for overlap (segments overlap if one starts before the other ends)
-        if segments_overlap(current, next_seg):
+        if should_merge_segments(current, next_seg):
             current = merge_two_segments(current, next_seg)
         else:
             # No overlap, add current segment and move to next
