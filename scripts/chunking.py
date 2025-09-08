@@ -1,4 +1,7 @@
-def create_time_chunks(transcript, window_minutes=8, overlap_minutes=2):
+from config import Config
+
+
+def create_time_chunks(transcript, window_minutes=Config.CHUNK_WINDOW_MINUTES, overlap_minutes=Config.CHUNK_OVERLAP_MINUTES):
     """
     Split transcript into overlapping time windows
     Returns: List of chunks with timing info

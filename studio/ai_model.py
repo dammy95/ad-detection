@@ -1,3 +1,6 @@
 from langchain_openai import ChatOpenAI
 
-model: ChatOpenAI = ChatOpenAI(model="gpt-5-mini",temperature=0)
+from config import Config
+
+
+model: ChatOpenAI = ChatOpenAI(model=Config.OPENAI_MODEL,temperature=Config.OPENAI_TEMPERATURE)

@@ -1,17 +1,15 @@
-import sys
-import os
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 from dotenv import load_dotenv
-load_dotenv()
 
 from langsmith import Client, traceable
 from studio.agent import graph
+from config import Config
 
-TOLERANCE = 5
+load_dotenv()
+
+TOLERANCE = Config.EVALUATION_TOLERANCE_SECONDS
 
 ls_client = Client()
-dataset = ls_client.list_examples(dataset_name="ad-detection")
+dataset = ls_client.list_examples(dataset_name=Config.LANGSMITH_DATASET_NAME)
 
 def calculate_brand_accuracy(matches):
     """Calculate brand accuracy for temporally matched segments"""
@@ -110,5 +108,5 @@ if __name__ == "__main__":
         ad_detection,
         data=dataset,
         evaluators=[evaluate_ad_detection],
-        description="Testing the baseline system."
+        description="Testing the ad detection system."
     )
