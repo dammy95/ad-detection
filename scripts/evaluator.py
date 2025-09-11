@@ -65,9 +65,21 @@ def evaluate_ad_detection(inputs: dict, outputs: dict, reference_outputs: dict) 
     false_positives = len(predicted_segments) - true_positives
     false_negatives = len(ground_truth_segments) - true_positives
     
-    precision = true_positives / (true_positives + false_positives) if (true_positives + false_positives) > 0 else 0
-    recall = true_positives / (true_positives + false_negatives) if (true_positives + false_negatives) > 0 else 0
-    f1 = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0
+    # Special-case: when there are no ground-truth segments
+    if len(ground_truth_segments) == 0:
+        if len(predicted_segments) == 0:
+            precision = 1.0
+            recall = 1.0
+            f1 = 1.0
+        else:
+            precision = 0.0
+            # Nothing to miss; recall is vacuously 1.0 when GT is empty
+            recall = 1.0
+            f1 = 0.0
+    else:
+        precision = true_positives / (true_positives + false_positives) if (true_positives + false_positives) > 0 else 0
+        recall = true_positives / (true_positives + false_negatives) if (true_positives + false_negatives) > 0 else 0
+        f1 = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0
     
     # Secondary metric: Brand accuracy (only for temporally correct segments)
     brand_accuracy = calculate_brand_accuracy(matches)

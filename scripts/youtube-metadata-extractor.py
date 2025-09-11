@@ -138,13 +138,17 @@ def extract_metadata(video_id: str, include_transcript: bool = True,
             metadata['transcript'] = None
             print(f"Warning: No transcript available for video {video_id}", file=sys.stderr)
     
+    final_metadata = {}
+    final_metadata['input'] = metadata.copy()
+    final_metadata['output'] = []
+    
     # Save to file if specified
     if output_file:
         with open(output_file, 'w', encoding='utf-8') as f:
-            json.dump(metadata, f, indent=2, ensure_ascii=False)
+            json.dump(final_metadata, f, indent=2, ensure_ascii=False)
         print(f"Metadata saved to: {output_file}")
     
-    return metadata
+    return final_metadata
 
 
 def main():
@@ -167,7 +171,7 @@ Examples:
         """
     )
     
-    parser.add_argument('video', help='YouTube video ID or URL')
+    parser.add_argument('--video', help='YouTube video ID or URL')
     parser.add_argument('--no-transcript', action='store_true',
                        help='Skip transcript extraction (metadata only)')
     parser.add_argument('--languages', '-l', nargs='+', default=['en'],
