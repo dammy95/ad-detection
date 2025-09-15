@@ -9,6 +9,7 @@
   let currentVideoId = null;
   let overlayRoot = null;
   let markersLayer = null;
+  let currentRequestId = 0;
 
   function getVideoIdFromUrl(url) {
     try {
@@ -120,6 +121,13 @@
     return overlayRoot;
   }
 
+  function removeOverlay() {
+    if (overlayRoot && document.body.contains(overlayRoot)) {
+      overlayRoot.remove();
+    }
+    overlayRoot = null;
+  }
+
   function fmtTime(seconds) {
     const s = Math.max(0, Math.floor(seconds));
     const m = Math.floor(s / 60);
@@ -208,6 +216,23 @@
     });
   }
 
+  function clearMarkers() {
+    const bar = findProgressBar();
+    if (!bar) return;
+    const layer = bar.querySelector('#ad-detector-markers');
+    if (layer) layer.innerHTML = '';
+  }
+
+  function renderLoading() {
+    const root = ensureOverlay();
+    const list = root.shadowRoot.querySelector('.overlay-list');
+    list.innerHTML = '';
+    const loading = document.createElement('div');
+    loading.className = 'overlay-empty';
+    loading.textContent = 'Detecting sponsored segments…';
+    list.appendChild(loading);
+  }
+
   function renderSegments(data) {
     const root = ensureOverlay();
     const list = root.shadowRoot.querySelector(".overlay-list");
@@ -256,14 +281,26 @@
 
   const handleNav = debounce(async () => {
     const vid = getVideoIdFromUrl(location.href);
-    if (!vid || vid === currentVideoId) return;
+    if (!vid) {
+      currentVideoId = null;
+      clearMarkers();
+      removeOverlay();
+      return;
+    }
+    if (vid === currentVideoId) return;
+
     currentVideoId = vid;
+    const requestId = ++currentRequestId;
+    clearMarkers();
+    renderLoading();
 
     try {
       const { data } = await fetchSegments(vid);
+      if (requestId !== currentRequestId) return;
       renderSegments(data);
       renderMarkers(data);
     } catch (e) {
+      if (requestId !== currentRequestId) return;
       const root = ensureOverlay();
       const list = root.shadowRoot.querySelector(".overlay-list");
       list.innerHTML = "";
@@ -272,7 +309,7 @@
       err.textContent = "Ad detector: failed to load";
       list.appendChild(err);
     }
-  }, 500);
+  }, 300);
 
   // Initial
   handleNav();
