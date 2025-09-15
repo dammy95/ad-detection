@@ -1,0 +1,35 @@
+{
+  "video_id": "v-yPOBaYDOo",
+  "cached": false,
+  "segments": [
+    {
+      "start_s": 1.92,
+      "end_s": 13.28,
+      "duration_s": 11.36,
+      "brand": "The Joe Rogan Experience",
+      "label": "self_promo_event",
+      "confidence": 0.6
+    },
+    {
+      "start_s": 1080.08,
+      "end_s": 1150.799,
+      "duration_s": 70.71900000000005,
+      "brand": "The Farmer's Dog",
+      "label": "sponsored_ad",
+      "confidence": 0.95
+    },
+    {
+      "start_s": 2063.919,
+      "end_s": 2146.68,
+      "duration_s": 82.761,
+      "brand": "BetterHelp",
+      "label": "sponsored_ad",
+      "confidence": 0.95
+    }
+  ],
+  "metadata": {
+    "title": "Joe Rogan Experience #2365 - Rep. Anna Paulina Luna",
+    "description": "Anna Paulina Luna serves as U.S. representative for Florida's 13th congressional district. She is the author of two books: \"Marrying the Beret: The Untold Stories of US Special Operations,\" and \"Bringing them Home: The Untold Cost of Putting Missions First.\"\nhttps://luna.house.gov\n\n50% off your first box at\u00a0https://www.thefarmersdog.com/rogan!\n\nThis video is sponsored by BetterHelp. Visit https://BetterHelp.com/JRE",
+    "duration": 8923
+  }
+}

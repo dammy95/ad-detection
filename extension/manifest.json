@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube In-Video Ad Detector",
+  "version": "0.1.0",
+  "description": "Detects sponsored segments in YouTube videos and overlays markers.",
+  "icons": {
+    "16": "images/icon-16.png"
+  },
+  "options_page": "popup/options.html",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:5050/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["scripts/content.js"],
+      "css": ["popup/styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+

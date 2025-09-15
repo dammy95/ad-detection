@@ -47,10 +47,8 @@ def get_transcript(video_id: str) -> list:
 
 
 def get_cache_key(video_id: str, transcript: list) -> str:
-    """Generate cache key based on video ID and transcript hash"""
-    transcript_str = json.dumps(transcript, sort_keys=True, separators=(",", ":"))
-    transcript_hash = hashlib.md5(transcript_str.encode('utf-8')).hexdigest()
-    return f"{video_id}_{transcript_hash[:8]}"
+    """Generate cache key - MVP: use video_id only for stability."""
+    return video_id
 
 
 def get_cached_result(cache_key: str) -> Optional[Dict[str, Any]]:

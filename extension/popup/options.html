@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Ad Detector Options</title>
+    <style>
+      body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;padding:20px}
+      label{display:block;margin-bottom:8px;font-weight:600}
+      input[type="text"]{width:420px;padding:8px;border-radius:6px;border:1px solid #ccc}
+      button{margin-top:12px;padding:8px 12px;border:0;border-radius:6px;background:#111;color:#fff;cursor:pointer}
+      .row{margin-bottom:16px}
+      .note{color:#555;font-size:12px;margin-top:6px}
+    </style>
+  </head>
+  <body>
+    <h2>Ad Detector Options</h2>
+    <div class="row">
+      <label for="apiBase">API Base URL</label>
+      <input id="apiBase" type="text" placeholder="http://localhost:5050" />
+      <div class="note">Your running server base URL. Must allow CORS.</div>
+    </div>
+    <button id="saveBtn">Save</button>
+    <script src="options.js"></script>
+  </body>
+  </html>
+
