@@ -29,7 +29,7 @@ For each segment, you MUST find:
 - Segments with zero duration or impossible timing
 
 ### 3. Quality Thresholds
-- **Minimum duration**: 5 seconds (shorter segments are likely false positives)
+- **Minimum duration**: {min_sponsored_ad_duration} seconds (shorter segments are likely false positives)
 - **Maximum confidence without clear evidence**: 0.6
 - **Required for high confidence (0.9+)**: Brand name + sponsor cue + CTA in transcript
 

@@ -1,4 +1,42 @@
 from config import Config
+import re
+from rapidfuzz.fuzz import token_set_ratio
+
+
+def filter_segments_by_duration(segments, min_duration=Config.MIN_SPONSORED_AD_DURATION):
+    """Filter segments by minimum duration threshold."""
+    filtered_segments = []
+    for seg in segments:
+        if seg.get('duration_s', 0) >= min_duration:
+            filtered_segments.append(seg)
+    return filtered_segments
+
+
+def canonicalize_brand(brand: str) -> str:
+    """
+    Lightweight normalization for brand comparison:
+    - Lowercase, trim
+    - Remove quotes/apostrophes
+    - Replace non-alphanumeric with spaces
+    - Collapse whitespace
+    """
+
+    if not brand:
+        return ""
+
+    # Remove quotes/apostrophes
+    text = brand.strip().lower()
+
+    # Replace non-alphanumeric with spaces
+    text = re.sub(r"[’'`]+", "", text)
+
+    # Replace non-alphanumeric with spaces
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+
+    # Collapse whitespace
+    text = re.sub(r"\s+", " ", text).strip()
+    
+    return text
 
 
 def create_time_chunks(transcript, window_minutes=Config.CHUNK_WINDOW_MINUTES, overlap_minutes=Config.CHUNK_OVERLAP_MINUTES):
@@ -52,10 +90,14 @@ def should_merge_segments(seg1: dict, seg2: dict) -> bool:
         True if segments overlap, False otherwise
     """
 
-    # Don't merge if different brands
-    if seg1['brand'] != seg2['brand']:
-        return False
-    
+    # Don't merge if different brands (use canonical + strict token similarity)
+    brand_1 = canonicalize_brand(seg1['brand'])
+    brand_2 = canonicalize_brand(seg2['brand'])
+
+    if brand_1 != brand_2:
+        if token_set_ratio(brand_1, brand_2) < Config.BRAND_SIMILARITY_THRESHOLD:
+            return False
+
     # Don't merge if different labels
     if seg1['label'] != seg2['label']:
         return False

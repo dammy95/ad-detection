@@ -4,10 +4,20 @@ from langgraph.graph import StateGraph, START, END
 from studio.types import InputState, OverallState, SponsoredAds
 from studio.prompts import SYSTEM_PROMPT
 from studio.ai_model import model
-from scripts.chunking import create_time_chunks, merge_segments
+from scripts.chunking import create_time_chunks, merge_segments, filter_segments_by_duration
+from config import Config
 
 
-def thinking_node(state: InputState):
+def thinking_node(state: InputState) -> OverallState:
+    """
+    This node is responsible for creating time chunks of the transcript and calling the AI model to detect sponsored ads in each chunk.
+
+    Args:
+        state: InputState
+
+    Returns:
+        OverallState
+    """
     transcript = state['transcript']
     description = state['description']
 
@@ -17,7 +27,14 @@ def thinking_node(state: InputState):
 
     for chunk in chunks:
         duration = chunk['end_time'] - chunk['start_time']
-        system_message = SYSTEM_PROMPT.format(chunk_start=chunk['start_time'], chunk_end=chunk['end_time'], chunk_duration=duration, transcript=chunk['segments'], description=description)
+        system_message = SYSTEM_PROMPT.format(
+            chunk_start=chunk['start_time'],
+            chunk_end=chunk['end_time'],
+            chunk_duration=duration,
+            transcript=chunk['segments'],
+            min_sponsored_ad_duration=Config.MIN_SPONSORED_AD_DURATION,
+            description=description
+        )
         model_with_struct = model.with_structured_output(SponsoredAds)
         structured_output = model_with_struct.invoke(system_message)
 
@@ -25,8 +42,9 @@ def thinking_node(state: InputState):
             chunk_results.extend(structured_output['segments'])
     
     merged_segments = merge_segments(chunk_results)
+    filtered_segments = filter_segments_by_duration(merged_segments)
 
-    return {"segments": merged_segments}
+    return {"segments": filtered_segments}
 
 
 def answer_node(state: OverallState) -> SponsoredAds:

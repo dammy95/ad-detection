@@ -6,3 +6,4 @@ langgraph-prebuilt
 langchain-core
 langchain-community
 langchain-openai
+rapidfuzz>=3.9.0

@@ -16,3 +16,9 @@ class Config:
     # Evaluation
     EVALUATION_TOLERANCE_SECONDS = int(os.getenv("EVALUATION_TOLERANCE_SECONDS", "5"))
     LANGSMITH_DATASET_NAME = os.getenv("LANGSMITH_DATASET_NAME", "ad-detection")
+
+    # Brand Similarity Threshold
+    BRAND_SIMILARITY_THRESHOLD = int(os.getenv("BRAND_SIMILARITY_THRESHOLD", "92"))
+    
+    # Minimum spoonsored_ad Duration
+    MIN_SPONSORED_AD_DURATION = int(os.getenv("MIN_SPONSORED_AD_DURATION", "10"))
