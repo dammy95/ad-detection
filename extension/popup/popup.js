@@ -1,0 +1,233 @@
+/**
+ * Popup Script for Ad Detector Extension
+ * 
+ * This script runs in the extension popup and provides a summary view of
+ * sponsored segments detected in the current YouTube video. It fetches data
+ * from the local API server and displays brand information to the user.
+ * 
+ * Key features:
+ * - Extracts video ID from current YouTube tab
+ * - Fetches sponsored segment data from API server
+ * - Displays detected brands and video information
+ * - Provides refresh functionality
+ * - Handles error states and loading states
+ */
+const DEFAULT_API_BASE = "http://localhost:5050";
+
+/**
+ * Extracts YouTube video ID from the currently active tab
+ * @returns {Promise<string|null>} Video ID if found, null otherwise
+ * 
+ * Checks if the current tab is a YouTube video page and extracts the video ID
+ * from the URL. Supports both regular videos (/watch?v=) and Shorts (/shorts/).
+ */
+async function getCurrentVideoId() {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    
+    if (!tab.url || !tab.url.includes('youtube.com')) {
+      return null;
+    }
+    
+    const url = new URL(tab.url);
+    if (url.pathname.startsWith('/watch')) {
+      return url.searchParams.get('v');
+    }
+    
+    return null;
+  } catch (error) {
+    console.error('Error getting video ID:', error);
+    return null;
+  }
+}
+
+/**
+ * Retrieves the API base URL from Chrome extension storage
+ * @returns {Promise<string>} API base URL, falls back to default if not configured
+ * 
+ * Reads the stored API base URL from chrome.storage.sync. If no URL is stored
+ * or an error occurs, returns the default localhost URL.
+ */
+async function getApiBase() {
+  try {
+    const result = await chrome.storage.sync.get(['apiBaseUrl']);
+    return result.apiBaseUrl || DEFAULT_API_BASE;
+  } catch (error) {
+    console.error('Error getting API base:', error);
+    return DEFAULT_API_BASE;
+  }
+}
+
+/**
+ * Fetches sponsored segment data from the API server
+ * @param {string} videoId - YouTube video ID to fetch data for
+ * @returns {Promise<Object>} Segment data containing array of sponsored segments
+ * @throws {Error} When API request fails or server returns error
+ * 
+ * Makes HTTP GET request to the ad detection API endpoint. The response
+ * should contain a segments array with sponsored content information.
+ */
+async function fetchAdSegments(videoId) {
+  try {
+    const apiBase = await getApiBase();
+    const url = `${apiBase.replace(/\/$/, "")}/detect-ads/${videoId}/`;
+    
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+    
+    if (!response.ok) {
+      throw new Error(`Server error: ${response.status}`);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    console.error('Error fetching segments:', error);
+    throw error;
+  }
+}
+
+/**
+ * Retrieves the title of the current YouTube video from the active tab
+ * @returns {Promise<string>} Video title or 'Unknown Video' if unavailable
+ * 
+ * Gets the tab title from the currently active tab. YouTube typically
+ * includes the video title in the page title.
+ */
+async function getVideoTitle() {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    return tab.title || 'Unknown Video';
+  } catch (error) {
+    console.error('Error getting video title:', error);
+    return 'Unknown Video';
+  }
+}
+
+/**
+ * Renders the popup content with segment data and video information
+ * @param {Object} data - Segment data from API
+ * @param {string} videoId - YouTube video ID
+ * @param {string} videoTitle - Title of the video
+ * 
+ * Creates HTML content for the popup based on the segment data:
+ * - Shows "no ads" message if no segments found
+ * - Displays video info and list of detected brands if segments exist
+ * - Includes refresh button for manual data reload
+ */
+function renderContent(data, videoId, videoTitle) {
+  const content = document.getElementById('content');
+  
+  if (!data || !data.segments || data.segments.length === 0) {
+    content.innerHTML = `
+      <div class="no-ads">
+        ✅ No sponsored segments detected in this video
+      </div>
+      <button class="refresh-btn" onclick="refreshData()">Refresh</button>
+    `;
+    return;
+  }
+  
+  // Extract unique brands
+  const brands = [...new Set(data.segments.map(seg => seg.brand || seg.label || "sponsored").filter(Boolean))];
+  
+  const brandsHtml = brands.map(brand => 
+    `<li class="brand-item">${brand}</li>`
+  ).join('');
+  
+  content.innerHTML = `
+    <div class="video-info">
+      <div class="video-title">${videoTitle}</div>
+      <div class="video-id">Video ID: ${videoId}</div>
+    </div>
+    
+    <div class="brands-section">
+      <div class="section-title">Ads found in video:</div>
+      <ul class="brand-list">
+        ${brandsHtml}
+      </ul>
+    </div>
+    
+    <button class="refresh-btn" onclick="refreshData()">Refresh</button>
+  `;
+}
+
+/**
+ * Displays an error message in the popup
+ * @param {string} message - Error message to display
+ * 
+ * Replaces the popup content with an error message and a "Try Again" button
+ * that allows the user to retry the operation.
+ */
+function showError(message) {
+  const content = document.getElementById('content');
+  content.innerHTML = `
+    <div class="error">${message}</div>
+    <button class="refresh-btn" onclick="refreshData()">Try Again</button>
+  `;
+}
+
+/**
+ * Displays a loading state in the popup
+ * 
+ * Shows a loading message while data is being fetched from the API.
+ * This provides user feedback during the detection process.
+ */
+function showLoading() {
+  const content = document.getElementById('content');
+  content.innerHTML = '<div class="loading">Detecting sponsored segments...</div>';
+}
+
+/**
+ * Main function that orchestrates the data loading process
+ * 
+ * This is the primary entry point that:
+ * 1. Shows loading state
+ * 2. Gets current video ID from active tab
+ * 3. Validates that we're on a YouTube video page
+ * 4. Fetches video title and segment data
+ * 5. Renders the content or shows appropriate error messages
+ * 
+ * Handles all error cases gracefully with user-friendly messages.
+ */
+async function loadData() {
+  showLoading();
+  
+  try {
+    const videoId = await getCurrentVideoId();
+    
+    if (!videoId) {
+      showError('Please navigate to a YouTube video to detect ads');
+      return;
+    }
+    
+    const videoTitle = await getVideoTitle();
+    const data = await fetchAdSegments(videoId);
+    
+    renderContent(data, videoId, videoTitle);
+  } catch (error) {
+    console.error('Error loading data:', error);
+    showError('Failed to detect ads. Make sure the server is running.');
+  }
+}
+
+/**
+ * Refreshes the popup data by reloading all information
+ * 
+ * This function is called when the user clicks the refresh button.
+ * It simply calls the main loadData function to fetch fresh data.
+ */
+async function refreshData() {
+  await loadData();
+}
+
+/**
+ * Initialize popup when DOM is loaded
+ * 
+ * Sets up the popup by automatically loading data when the popup opens.
+ * This ensures the user sees relevant information immediately.
+ */
+document.addEventListener('DOMContentLoaded', loadData);

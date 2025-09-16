@@ -1,25 +1,62 @@
+/**
+ * YouTube Ad Detection Browser Extension - Content Script
+ * 
+ * This content script runs on YouTube pages and detects sponsored segments in videos.
+ * It overlays markers on the progress bar and provides a sidebar with segment details.
+ * 
+ * Key features:
+ * - Fetches sponsored segment data from local API server
+ * - Renders colored markers on YouTube's progress bar
+ * - Provides clickable overlay with segment information
+ * - Handles YouTube's SPA navigation and video loading
+ * - Implements caching with ETag support for efficient data fetching
+ */
 (function () {
+  /** Default API base URL for the ad detection server */
   const DEFAULT_API_BASE = "http://localhost:5050";
+  
+  /** Storage key generators for Chrome extension storage */
   const STORAGE_KEYS = {
     apiBase: "apiBaseUrl",
     cache: (videoId) => `cache:${videoId}`,
     etag: (videoId) => `etag:${videoId}`,
   };
 
+  /** Configuration constants */
+  const MARKER_MIN_WIDTH_SECONDS = 0.25;
+  const MARKER_Z_INDEX = 30;
+  const DEBOUNCE_NAV_MS = 300;
+  const DEBOUNCE_RESIZE_MS = 200;
+  const URL_CHECK_INTERVAL_MS = 1000;
+
+  /** Current YouTube video ID being processed */
   let currentVideoId = null;
+  /** Root element of the overlay UI */
   let overlayRoot = null;
+  /** Layer containing progress bar markers */
   let markersLayer = null;
+  /** Request ID counter for handling race conditions */
   let currentRequestId = 0;
 
+  // ============================================================================
+  // URL & Navigation Utilities
+  // ============================================================================
+
+  /**
+   * Extracts YouTube video ID from various URL formats
+   * @param {string} url - The URL to parse
+   * @returns {string|null} The video ID if found, null otherwise
+   * 
+   * Supported formats:
+   * - /watch?v=VIDEO_ID (standard videos)
+   * - /shorts/VIDEO_ID (YouTube Shorts - currently disabled)
+   */
   function getVideoIdFromUrl(url) {
     try {
       const u = new URL(url);
       if (u.hostname.endsWith("youtube.com")) {
         if (u.pathname.startsWith("/watch")) {
           return u.searchParams.get("v");
-        }
-        if (u.pathname.startsWith("/shorts/")) {
-          return u.pathname.split("/")[2] || null;
         }
       }
       return null;
@@ -28,6 +65,15 @@
     }
   }
 
+  /**
+   * Debounces a function to prevent excessive calls
+   * @param {Function} fn - The function to debounce
+   * @param {number} ms - Delay in milliseconds
+   * @returns {Function} Debounced function
+   * 
+   * Used to prevent excessive API calls during rapid navigation or user interactions.
+   * The function will only execute after the specified delay has passed without new calls.
+   */
   function debounce(fn, ms) {
     let t;
     return (...args) => {
@@ -36,24 +82,55 @@
     };
   }
 
+  // ============================================================================
+  // Storage & API Functions
+  // ============================================================================
+
+  /**
+   * Reads data from Chrome extension storage
+   * @param {string|string[]} keys - Storage keys to read
+   * @returns {Promise<Object>} Promise resolving to storage data
+   */
   function readStorage(keys) {
     return new Promise((resolve) => {
       chrome.storage.sync.get(keys, (items) => resolve(items || {}));
     });
   }
 
+  /**
+   * Writes data to Chrome extension storage
+   * @param {Object} obj - Object containing key-value pairs to store
+   * @returns {Promise<void>} Promise that resolves when storage is complete
+   */
   function writeStorage(obj) {
     return new Promise((resolve) => {
       chrome.storage.sync.set(obj, () => resolve());
     });
   }
 
+  /**
+   * Gets the API base URL from storage or returns default
+   * @param {Object} items - Storage items object
+   * @returns {string} API base URL
+   */
   function getApiBase(items) {
     return (items && items[STORAGE_KEYS.apiBase]) || DEFAULT_API_BASE;
   }
 
+  /**
+   * Fetches sponsored segment data for a video with caching support
+   * @param {string} videoId - YouTube video ID
+   * @returns {Promise<{data: Object, fromCache: boolean}>} Segment data and cache status
+   * 
+   * Implements HTTP caching with ETag support:
+   * - Uses If-None-Match header for conditional requests
+   * - Falls back to cached data on network errors or 304 responses
+   * - Updates cache and ETag on successful responses
+   * - Returns both data and whether it came from cache
+   */
   async function fetchSegments(videoId) {
     const items = await readStorage([STORAGE_KEYS.apiBase, STORAGE_KEYS.etag(videoId), STORAGE_KEYS.cache(videoId)]);
+
     const apiBase = getApiBase(items);
     const etag = items[STORAGE_KEYS.etag(videoId)];
 
@@ -90,6 +167,20 @@
     return { data, fromCache: false };
   }
 
+  // ============================================================================
+  // DOM & UI Management
+  // ============================================================================
+
+  /**
+   * Creates and manages the main overlay UI for displaying sponsored segments
+   * @returns {HTMLElement} The overlay root element
+   * 
+   * Creates a shadow DOM container with:
+   * - Header showing "Sponsored Segments"
+   * - List container for segment items
+   * - Isolated styling from extension CSS
+   * - Proper DOM structure for the overlay
+   */
   function ensureOverlay() {
     if (overlayRoot && document.body.contains(overlayRoot)) return overlayRoot;
 
@@ -112,7 +203,7 @@
 
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = chrome.runtime.getURL("styles.css");
+    style.href = chrome.runtime.getURL("popup/styles.css");
 
     shadow.appendChild(style);
     shadow.appendChild(container);
@@ -121,6 +212,9 @@
     return overlayRoot;
   }
 
+  /**
+   * Removes the overlay from the DOM and cleans up references
+   */
   function removeOverlay() {
     if (overlayRoot && document.body.contains(overlayRoot)) {
       overlayRoot.remove();
@@ -128,6 +222,16 @@
     overlayRoot = null;
   }
 
+  /**
+   * Formats seconds into MM:SS time format
+   * @param {number} seconds - Time in seconds
+   * @returns {string} Formatted time string (e.g., "2:05")
+   * 
+   * Handles edge cases:
+   * - Negative values are clamped to 0
+   * - Seconds are zero-padded to 2 digits
+   * - Minutes can be any length
+   */
   function fmtTime(seconds) {
     const s = Math.max(0, Math.floor(seconds));
     const m = Math.floor(s / 60);
@@ -135,15 +239,34 @@
     return `${m}:${r.toString().padStart(2, "0")}`;
   }
 
+  /**
+   * Finds the YouTube video player element
+   * @returns {HTMLVideoElement|null} The video player or null if not found
+   * 
+   * Tries YouTube-specific selector first, then falls back to generic video tag.
+   * This handles different YouTube player implementations.
+   */
   function findPlayer() {
     return document.querySelector("video.html5-main-video") || document.querySelector("video");
   }
 
+  /**
+   * Finds YouTube's progress bar element
+   * @returns {HTMLElement|null} The progress bar element or null if not found
+   */
   function findProgressBar() {
     // YouTube progress bar element
     return document.querySelector('.ytp-progress-bar');
   }
 
+  /**
+   * Creates and manages the markers layer on the progress bar
+   * @returns {HTMLElement|null} The markers layer element or null if progress bar not found
+   * 
+   * Creates an absolute-positioned overlay on the progress bar for rendering markers.
+   * Handles DOM changes by reusing existing layers when possible.
+   * Ensures proper positioning and z-index for marker visibility.
+   */
   function ensureMarkersLayer() {
     const bar = findProgressBar();
     if (!bar) return null;
@@ -163,7 +286,7 @@
     layer.style.top = '0';
     layer.style.bottom = '0';
     layer.style.pointerEvents = 'none';
-    layer.style.zIndex = '30';
+    layer.style.zIndex = MARKER_Z_INDEX.toString();
 
     // The bar is position:relative; ensure it is
     const cs = window.getComputedStyle(bar);
@@ -176,6 +299,17 @@
     return markersLayer;
   }
 
+  /**
+   * Renders colored markers on the progress bar for each sponsored segment
+   * @param {Object} data - Segment data containing array of segments
+   * 
+   * Creates clickable markers that:
+   * - Show position and duration of sponsored segments
+   * - Use consistent colors per brand across the video
+   * - Have minimum width to ensure visibility
+   * - Allow clicking to seek to segment start time
+   * - Handle edge cases like missing duration or invalid segments
+   */
   function renderMarkers(data) {
     const player = findPlayer();
     const bar = findProgressBar();
@@ -189,22 +323,29 @@
     if (!duration || !isFinite(duration)) return;
 
     const segs = (data && data.segments) || [];
-    segs.forEach((seg) => {
+
+    // Brand → color cache for consistent coloring per video render
+    const brandToColor = new Map();
+    const colorForBrand = createColorForBrand(brandToColor);
+
+    segs.forEach((seg, idx) => {
       const start = Math.max(0, Number(seg.start_s || 0));
       const end = Math.max(start, Number(seg.end_s || start));
       const brand = seg.brand || '';
-      const label = seg.label || 'sponsored';
 
       const leftPct = (start / duration) * 100;
-      const widthPct = (Math.max(0.25, end - start) / duration) * 100; // ensure visible minimum
+      const widthPct = (Math.max(MARKER_MIN_WIDTH_SECONDS, end - start) / duration) * 100; // ensure visible minimum
 
       const el = document.createElement('div');
       el.className = 'ad-marker';
-      el.title = `${brand || label}: ${fmtTime(start)}–${fmtTime(end)}`;
+      const base = colorForBrand(brand, idx);
+      el.style.background = `linear-gradient(180deg, ${base}, ${base})`;
+      el.style.boxShadow = '0 0 0 1px rgba(0,0,0,.25)';
       el.style.left = leftPct + '%';
       el.style.width = widthPct + '%';
       el.style.pointerEvents = 'auto';
 
+      // Click handler: seeks to segment start and plays video
       el.addEventListener('click', (e) => {
         e.stopPropagation();
         e.preventDefault();
@@ -216,6 +357,49 @@
     });
   }
 
+  // ============================================================================
+  // Color & Visual Rendering
+  // ============================================================================
+
+  /**
+   * Converts a string to a hue value for consistent color generation
+   * @param {string} str - Input string to hash
+   * @returns {number} Hue value between 0-359
+   * 
+   * Uses a simple 31-bit hash algorithm to convert strings to hue values.
+   * This ensures the same string always produces the same color.
+   */
+  function hashHue(str) {
+    // Simple string hash → 0..359 hue
+    let h = 0;
+    for (let i = 0; i < str.length; i++) {
+      h = (h * 31 + str.charCodeAt(i)) >>> 0;
+    }
+    return h % 360;
+  }
+
+  /**
+   * Creates a color function for brands with a shared color cache
+   * @param {Map} brandToColor - Map to store brand-to-color mappings
+   * @returns {Function} Function that takes (brand, fallbackIndex) and returns HSL color
+   * 
+   * Generates consistent colors for brands using hash-based hue assignment.
+   * The returned function maintains the color cache across calls.
+   */
+  function createColorForBrand(brandToColor) {
+    return function colorForBrand(brand, fallbackIndex) {
+      const key = (brand || '').trim().toLowerCase();
+      if (brandToColor.has(key)) return brandToColor.get(key);
+      const hue = hashHue(key || String(fallbackIndex));
+      const color = `hsl(${hue}, 85%, 50%)`;
+      brandToColor.set(key, color);
+      return color;
+    };
+  }
+
+  /**
+   * Removes all markers from the progress bar
+   */
   function clearMarkers() {
     const bar = findProgressBar();
     if (!bar) return;
@@ -223,6 +407,9 @@
     if (layer) layer.innerHTML = '';
   }
 
+  /**
+   * Shows loading state in the overlay while fetching segment data
+   */
   function renderLoading() {
     const root = ensureOverlay();
     const list = root.shadowRoot.querySelector('.overlay-list');
@@ -233,6 +420,16 @@
     list.appendChild(loading);
   }
 
+  /**
+   * Renders the list of sponsored segments in the overlay
+   * @param {Object} data - Segment data containing array of segments
+   * 
+   * Creates clickable rows for each segment showing:
+   * - Brand name or label
+   * - Start and end times in MM:SS format
+   * - Click handling to seek to segment start
+   * - Empty state when no segments are found
+   */
   function renderSegments(data) {
     const root = ensureOverlay();
     const list = root.shadowRoot.querySelector(".overlay-list");
@@ -263,6 +460,7 @@
 
       const times = document.createElement("div");
       times.className = "row-times";
+
       times.textContent = `${fmtTime(start)}–${fmtTime(end)}`;
 
       row.appendChild(title);
@@ -279,42 +477,88 @@
     });
   }
 
-  const handleNav = debounce(async () => {
-    const vid = getVideoIdFromUrl(location.href);
-    if (!vid) {
-      currentVideoId = null;
-      clearMarkers();
-      removeOverlay();
-      return;
-    }
-    if (vid === currentVideoId) return;
+  /**
+   * Clears current video state and UI
+   */
+  function clearCurrentVideo() {
+    currentVideoId = null;
+    clearMarkers();
+    removeOverlay();
+  }
 
-    currentVideoId = vid;
+  /**
+   * Processes a new video and sets up loading state
+   * @param {string} videoId - The video ID to process
+   * @returns {number} Request ID for race condition handling
+   */
+  function processNewVideo(videoId) {
+    currentVideoId = videoId;
     const requestId = ++currentRequestId;
     clearMarkers();
     renderLoading();
+    return requestId;
+  }
 
+  /**
+   * Renders error state in the overlay
+   */
+  function renderError() {
+    const root = ensureOverlay();
+    const list = root.shadowRoot.querySelector(".overlay-list");
+    list.innerHTML = "";
+    const err = document.createElement("div");
+    err.className = "overlay-error";
+    err.textContent = "Ad detector: failed to load";
+    list.appendChild(err);
+  }
+
+  /**
+   * Loads segment data and renders UI components
+   * @param {string} videoId - The video ID to fetch data for
+   * @param {number} requestId - Request ID for race condition handling
+   */
+  async function loadAndRenderSegments(videoId, requestId) {
     try {
-      const { data } = await fetchSegments(vid);
+      const { data } = await fetchSegments(videoId);
       if (requestId !== currentRequestId) return;
       renderSegments(data);
       renderMarkers(data);
     } catch (e) {
       if (requestId !== currentRequestId) return;
-      const root = ensureOverlay();
-      const list = root.shadowRoot.querySelector(".overlay-list");
-      list.innerHTML = "";
-      const err = document.createElement("div");
-      err.className = "overlay-error";
-      err.textContent = "Ad detector: failed to load";
-      list.appendChild(err);
+      renderError();
     }
-  }, 300);
+  }
 
-  // Initial
+  /**
+   * Main navigation handler - processes video changes and fetches segment data
+   * 
+   * Handles:
+   * - Video ID extraction from URL
+   * - Clearing UI when not on YouTube videos
+   * - Preventing duplicate processing for same video
+   * - Race condition handling with request IDs
+   * - Error handling with fallback messages
+   * - Rendering both overlay and progress bar markers
+   */
+  const handleNav = debounce(async () => {
+    const vid = getVideoIdFromUrl(location.href);
+    if (!vid) {
+      clearCurrentVideo();
+      return;
+    }
+    if (vid === currentVideoId) return;
+
+    const requestId = processNewVideo(vid);
+    await loadAndRenderSegments(vid, requestId);
+  }, DEBOUNCE_NAV_MS);
+
+  // Initial page load
   handleNav();
 
-  // Re-render markers when metadata is loaded (duration becomes available)
+  /**
+   * Re-render markers when video metadata loads (duration becomes available)
+   * This ensures markers appear even if the video loads after the page
+   */
   document.addEventListener('loadedmetadata', () => {
     if (currentVideoId) {
       readStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
@@ -324,7 +568,10 @@
     }
   }, true);
 
-  // Re-render on resize (progress bar width changes)
+  /**
+   * Re-render markers on window resize to maintain proper positioning
+   * as the progress bar width changes
+   */
   window.addEventListener('resize', debounce(() => {
     if (currentVideoId) {
       readStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
@@ -332,18 +579,24 @@
         if (cached) renderMarkers(cached);
       });
     }
-  }, 200));
+  }, DEBOUNCE_RESIZE_MS));
 
-  // Listen to YouTube SPA navigation
+  /**
+   * Listen to YouTube's SPA navigation events
+   * This is the primary way to detect page changes in YouTube's single-page app
+   */
   window.addEventListener("yt-navigate-finish", handleNav, true);
 
-  // Fallback: monitor URL changes
+  /**
+   * Fallback URL monitoring for cases where SPA events might be missed
+   * Polls location.href every second to detect navigation changes
+   */
   let lastHref = location.href;
   setInterval(() => {
     if (location.href !== lastHref) {
       lastHref = location.href;
       handleNav();
     }
-  }, 1000);
+  }, URL_CHECK_INTERVAL_MS);
 })();
 
