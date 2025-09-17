@@ -4,6 +4,7 @@ import hashlib
 from typing import Dict, Any, Optional
 from flask import Flask, request, jsonify, make_response
 from flask_cors import CORS
+import re
 import yt_dlp
 from youtube_transcript_api import YouTubeTranscriptApi
 
@@ -12,10 +13,21 @@ from studio.types import InputState
 from config import Config
 
 app = Flask(__name__)
-CORS(app)  # Enable CORS for Chrome extension
+CORS(app, origins=Config.get_allowed_hosts())  # Enable CORS with configurable origins
+
+# Security headers middleware
+@app.after_request
+def add_security_headers(response):
+    """Add security headers to all responses"""
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    return response
 
 # Cache directory
-CACHE_DIR = "cache"
+CACHE_DIR = Config.CACHE_DIR
 os.makedirs(CACHE_DIR, exist_ok=True)
 
 def get_video_metadata(video_id: str) -> Dict[str, Any]:
@@ -45,6 +57,13 @@ def get_transcript(video_id: str) -> list:
         print(f"Error getting transcript: {e}")
         return []
 
+
+def validate_video_id(video_id: str) -> bool:
+    """Validate YouTube video ID format"""
+    if not video_id or not isinstance(video_id, str):
+        return False
+    # YouTube video IDs are 11 characters long and contain alphanumeric characters, hyphens, and underscores
+    return bool(re.match(r'^[a-zA-Z0-9_-]{11}$', video_id))
 
 def get_cache_key(video_id: str, transcript: list) -> str:
     """Generate cache key - MVP: use video_id only for stability."""
@@ -83,10 +102,14 @@ def health_check():
 def detect_ads(video_id: str):
     """Detect sponsored ads for a given YouTube video ID"""
     try:
+        # Validate video ID format
+        if not validate_video_id(video_id):
+            return make_response(jsonify({'error': 'Invalid video ID format'}), 400)
+
         # Get transcript
         transcript = get_transcript(video_id)
         if not transcript:
-            return jsonify({'error': 'Could not retrieve transcript'}), 400
+            return make_response(jsonify({'error': 'Could not retrieve transcript'}), 400)
         
         # Check cache
         cache_key = get_cache_key(video_id, transcript)
@@ -142,18 +165,22 @@ def detect_ads(video_id: str):
         
     except Exception as e:
         print(f"Error in detect_ads: {e}")
-        return jsonify({'error': 'Internal server error'}), 500
+        return make_response(jsonify({'error': 'Internal server error'}), 500)
 
 
 @app.route('/video/<video_id>', methods=['GET'])
 def get_video_info(video_id: str):
     """Get cached results for a specific video ID"""
     try:
+        # Validate video ID format
+        if not validate_video_id(video_id):
+            return make_response(jsonify({'error': 'Invalid video ID format'}), 400)
+
         # Try to find cached results for this video
         cache_files = [f for f in os.listdir(CACHE_DIR) if f.startswith(video_id)]
 
         if not cache_files:
-            return jsonify({'error': 'No cached results found'}), 404
+            return make_response(jsonify({'error': 'No cached results found'}), 404)
         
         # Get the most recent cache file
         latest_cache = max(cache_files, key=lambda x: os.path.getctime(os.path.join(CACHE_DIR, x)))
@@ -185,9 +212,12 @@ def get_video_info(video_id: str):
         
     except Exception as e:
         print(f"Error in get_video_info: {e}")
-        return jsonify({'error': 'Internal server error'}), 500
+        return make_response(jsonify({'error': 'Internal server error'}), 500)
 
 
 if __name__ == '__main__':
-    port = int(os.getenv('PORT', '5050'))
-    app.run(debug=True, host='0.0.0.0', port=port)
+    app.run(
+        debug=Config.DEBUG,
+        host=Config.API_HOST,
+        port=Config.API_PORT
+    )
