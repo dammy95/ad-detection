@@ -8,10 +8,10 @@ import re
 import yt_dlp
 from youtube_transcript_api import YouTubeTranscriptApi
 
-from api.studio.agent import graph
-from api.studio.types import InputState
-from api.config import Config
-from api.models import db
+from studio.agent import graph
+from studio.types import InputState
+from config import Config
+from models import db
 
 app = Flask(__name__)
 app.config.from_object(Config)

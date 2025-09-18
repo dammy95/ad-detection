@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ad_detection
+      POSTGRES_USER: ad_detection_user
+      POSTGRES_PASSWORD: ad_detection_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ad_detection_user -d ad_detection"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://ad_detection_user:ad_detection_password@db:5432/ad_detection
+      FLASK_ENV: development
+      API_HOST: 0.0.0.0
+      API_PORT: 5050
+    ports:
+      - "5050:5050"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - /app/__pycache__
+    command: >
+      sh -c "
+        flask db upgrade &&
+        python server.py
+      "
+
+volumes:
+  postgres_data:

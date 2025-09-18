@@ -40,7 +40,7 @@ class Config:
     ENVIRONMENT = os.getenv('ENVIRONMENT', 'development')
     
     # Database Configuration
-    DATABASE_URL = os.getenv('DATABASE_URL', 'postgresql://localhost/ad_detection')
+    DATABASE_URL = os.getenv('DATABASE_URL', 'postgresql://ad_detection_user:ad_detection_password@localhost:5432/ad_detection')
     SQLALCHEMY_DATABASE_URI = DATABASE_URL
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     

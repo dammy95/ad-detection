@@ -9,8 +9,8 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from langsmith import Client, traceable
-from api.studio.agent import graph
-from api.config import Config
+from studio.agent import graph
+from config import Config
 
 load_dotenv()
 
