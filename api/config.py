@@ -39,6 +39,11 @@ class Config:
     # Environment
     ENVIRONMENT = os.getenv('ENVIRONMENT', 'development')
     
+    # Database Configuration
+    DATABASE_URL = os.getenv('DATABASE_URL', 'postgresql://localhost/ad_detection')
+    SQLALCHEMY_DATABASE_URI = DATABASE_URL
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    
     @classmethod
     def is_production(cls) -> bool:
         """Check if running in production environment"""

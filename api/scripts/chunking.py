@@ -1,4 +1,4 @@
-from config import Config
+from api.config import Config
 import re
 from rapidfuzz.fuzz import token_set_ratio
 

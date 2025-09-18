@@ -1,11 +1,11 @@
 
 from langgraph.graph import StateGraph, START, END
 
-from studio.types import InputState, OverallState, SponsoredAds
-from studio.prompts import SYSTEM_PROMPT
-from studio.ai_model import model
-from scripts.chunking import create_time_chunks, merge_segments, filter_segments_by_duration
-from config import Config
+from api.studio.types import InputState, OverallState, SponsoredAds
+from api.studio.prompts import SYSTEM_PROMPT
+from api.studio.ai_model import model
+from api.scripts.chunking import create_time_chunks, merge_segments, filter_segments_by_duration
+from api.config import Config
 
 
 def thinking_node(state: InputState) -> OverallState:

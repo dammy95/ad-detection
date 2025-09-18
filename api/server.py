@@ -1,18 +1,25 @@
 import os
 import json
-import hashlib
 from typing import Dict, Any, Optional
 from flask import Flask, request, jsonify, make_response
 from flask_cors import CORS
+from flask_migrate import Migrate
 import re
 import yt_dlp
 from youtube_transcript_api import YouTubeTranscriptApi
 
-from studio.agent import graph
-from studio.types import InputState
-from config import Config
+from api.studio.agent import graph
+from api.studio.types import InputState
+from api.config import Config
+from api.models import db
 
 app = Flask(__name__)
+app.config.from_object(Config)
+
+# Initialize database
+db.init_app(app)
+migrate = Migrate(app, db)
+
 CORS(app, origins=Config.get_allowed_hosts())  # Enable CORS with configurable origins
 
 # Security headers middleware
