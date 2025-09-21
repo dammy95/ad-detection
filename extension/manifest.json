@@ -16,7 +16,9 @@
     "tabs"
   ],
   "host_permissions": [
-    "http://localhost:5050/*"
+    "http://localhost:5050/*",
+    "https://api.youtubeaddetector.com/*",
+    "https://www.youtube.com/*"
   ],
   "content_scripts": [
     {
@@ -25,6 +27,9 @@
       "css": ["popup/styles.css"],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' http://localhost:5050 https://api.youtubeaddetector.com"
+  }
 }
 

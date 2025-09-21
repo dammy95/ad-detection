@@ -1,12 +1,13 @@
 import os
 import json
 import logging
-from flask import Flask, jsonify, make_response
+from flask import Flask, jsonify, make_response, request
 from flask_cors import CORS
 from flask_migrate import Migrate
 
 from config import Config
 from web.models import db,  ProcessingStatus
+from web.security import security_middleware, log_security_event
 
 from web.utils import get_video_metadata, get_or_create_video, return_cached_results, process_video, validate_video_id
 
@@ -31,6 +32,15 @@ migrate = Migrate(app, db)
 CORS(app, origins=Config.get_allowed_hosts())  # Enable CORS with configurable origins
 
 
+# Security middleware - validate extension requests
+@app.before_request
+def validate_extension_access():
+    """Validate that requests are coming from authorized Chrome extension"""
+    security_response = security_middleware()
+    if security_response:
+        return security_response
+
+
 # Security headers middleware
 @app.after_request
 def add_security_headers(response):
@@ -40,6 +50,13 @@ def add_security_headers(response):
     response.headers['X-XSS-Protection'] = '1; mode=block'
     response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    
+    # Add CORS headers for extension
+    response.headers['Access-Control-Allow-Origin'] = request.headers.get('Origin', '')
+    response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
+    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, X-Extension-ID'
+    response.headers['Access-Control-Allow-Credentials'] = 'false'
+    
     return response
 
 
@@ -53,6 +70,10 @@ def health_check():
 def detect_ads(video_id: str):
     """Detect sponsored ads for a given YouTube video ID"""
     logger.info(f"Processing request for video: {video_id}")
+    
+    # Log successful security validation
+    log_security_event("API_ACCESS", {"video_id": video_id, "endpoint": "detect_ads"})
+    
     try:
         # Validate video ID format
         if not validate_video_id(video_id):

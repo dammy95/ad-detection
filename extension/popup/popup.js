@@ -66,6 +66,7 @@ async function getApiBase() {
  * 
  * Makes HTTP GET request to the ad detection API endpoint. The response
  * should contain a segments array with sponsored content information.
+ * Includes security headers for API authentication.
  */
 async function fetchAdSegments(videoId) {
   try {
@@ -76,7 +77,10 @@ async function fetchAdSegments(videoId) {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
+        'User-Agent': 'YouTubeAdDetector-Extension/1.0',
+        'X-Extension-ID': chrome.runtime.id
       },
+      credentials: 'omit'  // Don't send cookies
     });
     
     if (!response.ok) {

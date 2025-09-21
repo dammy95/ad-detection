@@ -127,6 +127,7 @@
    * - Falls back to cached data on network errors or 304 responses
    * - Updates cache and ETag on successful responses
    * - Returns both data and whether it came from cache
+   * - Includes security headers for API authentication
    */
   async function fetchSegments(videoId) {
     const items = await readStorage([STORAGE_KEYS.apiBase, STORAGE_KEYS.etag(videoId), STORAGE_KEYS.cache(videoId)]);
@@ -135,12 +136,20 @@
     const etag = items[STORAGE_KEYS.etag(videoId)];
 
     const url = `${apiBase.replace(/\/$/, "")}/detect-ads/${videoId}/`;
-    const headers = {};
+    const headers = {
+      'User-Agent': 'YouTubeAdDetector-Extension/1.0',
+      'X-Extension-ID': chrome.runtime.id,
+      'Content-Type': 'application/json'
+    };
     if (etag) headers["If-None-Match"] = etag;
 
     let resp;
     try {
-      resp = await fetch(url, { headers, cache: "no-store" });
+      resp = await fetch(url, { 
+        headers, 
+        cache: "no-store",
+        credentials: 'omit'  // Don't send cookies
+      });
     } catch (e) {
       const cached = items[STORAGE_KEYS.cache(videoId)];
       if (cached) return { data: cached, fromCache: true };

@@ -24,17 +24,15 @@ class Config:
     ALLOWED_ORIGINS = os.getenv('ALLOWED_ORIGINS', 'http://localhost:3000,http://localhost:5050').split(',')
     CORS_ORIGINS = os.getenv('CORS_ORIGINS', '*').split(',')
     
-    # Cache Configuration
-    CACHE_DIR = os.getenv('CACHE_DIR', 'cache')
-
+    # Extension Security Configuration
+    EXTENSION_ID = os.getenv('EXTENSION_ID', '')
+    EXTENSION_USER_AGENT = os.getenv('EXTENSION_USER_AGENT', 'YouTubeAdDetector-Extension/1.0')
+    ALLOW_EXTENSION_DEVELOPMENT = os.getenv('ALLOW_EXTENSION_DEVELOPMENT', 'true').lower() == 'true'
+    
     # Agent Configuration
     MIN_SPONSORED_AD_DURATION = float(os.getenv('MIN_SPONSORED_AD_DURATION', '10.0'))
     CHUNK_WINDOW_MINUTES = int(os.getenv('CHUNK_WINDOW_MINUTES', '8'))
     CHUNK_OVERLAP_MINUTES = int(os.getenv('CHUNK_OVERLAP_MINUTES', '2'))
-    
-    # Rate Limiting
-    RATE_LIMIT_REQUESTS = int(os.getenv('RATE_LIMIT_REQUESTS', '100'))
-    RATE_LIMIT_WINDOW = int(os.getenv('RATE_LIMIT_WINDOW', '3600'))  # 1 hour
     
     # Environment
     ENVIRONMENT = os.getenv('ENVIRONMENT', 'development')
@@ -55,8 +53,33 @@ class Config:
         return cls.ENVIRONMENT.lower() == 'development'
     
     @classmethod
+    def is_extension_configured(cls) -> bool:
+        """Check if extension ID is properly configured"""
+        return bool(cls.EXTENSION_ID and cls.EXTENSION_ID.strip())
+    
+    @classmethod
     def get_allowed_hosts(cls) -> List[str]:
         """Get list of allowed hosts for CORS"""
         if cls.is_production():
-            return [origin.strip() for origin in cls.ALLOWED_ORIGINS if origin.strip()]
+            # In production, only allow specific origins and Chrome extensions
+            allowed = [origin.strip() for origin in cls.ALLOWED_ORIGINS if origin.strip()]
+            # Add Chrome extension origin if configured
+            if cls.EXTENSION_ID:
+                allowed.append(f"chrome-extension://{cls.EXTENSION_ID}")
+            return allowed
         return ['*']  # Allow all in development
+
+    @classmethod
+    def get_extension_origins(cls) -> List[str]:
+        """Get list of allowed Chrome extension origins"""
+        origins = []
+        
+        # Add configured extension ID if present
+        if cls.EXTENSION_ID:
+            origins.append(f"chrome-extension://{cls.EXTENSION_ID}")
+        
+        # Allow any extension in development
+        if cls.is_development() and cls.ALLOW_EXTENSION_DEVELOPMENT:
+            origins.append("chrome-extension://*")
+            
+        return origins
