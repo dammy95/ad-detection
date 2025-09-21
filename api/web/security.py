@@ -33,7 +33,7 @@ def validate_extension_request() -> tuple[bool, Optional[str]]:
     origin = request.headers.get('Origin')
     if not origin:
         return False, "Missing Origin header"
-    
+
     # Check if origin is from a Chrome extension
     if not origin.startswith('chrome-extension://'):
         return False, "Invalid origin: not from Chrome extension"
@@ -130,7 +130,7 @@ def security_middleware():
         return None
     
     # Skip security for development if configured
-    if _is_development() and request.headers.get('X-Skip-Security') == 'true':
+    if _is_development():
         logger.warning("Security validation skipped for development request")
         return None
     
