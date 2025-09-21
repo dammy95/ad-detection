@@ -17,8 +17,8 @@ class Config:
     DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 
     # OpenAI Configuration
-    OPEN_AI_MODEL = os.getenv('OPEN_AI_MODEL', 'gpt-5-mini')
-    OPEN_AI_TEMPERATURE = float(os.getenv('OPEN_AI_TEMPERATURE', '0.0'))
+    OPENAI_MODEL = os.getenv('OPENAI_MODEL', 'gpt-5-mini')
+    OPENAI_TEMPERATURE = float(os.getenv('OPENAI_TEMPERATURE', '0.0'))
     
     # Security Configuration
     ALLOWED_ORIGINS = os.getenv('ALLOWED_ORIGINS', 'http://localhost:3000,http://localhost:5050').split(',')
@@ -33,6 +33,7 @@ class Config:
     MIN_SPONSORED_AD_DURATION = float(os.getenv('MIN_SPONSORED_AD_DURATION', '10.0'))
     CHUNK_WINDOW_MINUTES = int(os.getenv('CHUNK_WINDOW_MINUTES', '8'))
     CHUNK_OVERLAP_MINUTES = int(os.getenv('CHUNK_OVERLAP_MINUTES', '2'))
+    BRAND_SIMILARITY_THRESHOLD = int(os.getenv('BRAND_SIMILARITY_THRESHOLD', '92'))
     
     # Environment
     ENVIRONMENT = os.getenv('ENVIRONMENT', 'development')

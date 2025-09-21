@@ -26,7 +26,7 @@ USER app
 EXPOSE 5050
 
 # Set environment variables
-ENV FLASK_APP=server:app
+ENV FLASK_APP=web.server:app
 ENV FLASK_ENV=production
 ENV PYTHONPATH=/app
 

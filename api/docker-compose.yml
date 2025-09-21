@@ -3,10 +3,12 @@ version: '3.8'
 services:
   db:
     image: postgres:16-alpine
+    env_file:
+      - .env
     environment:
-      POSTGRES_DB: ad_detection
-      POSTGRES_USER: ad_detection_user
-      POSTGRES_PASSWORD: ad_detection_password
+      POSTGRES_DB: ${POSTGRES_DB:-ad_detection}
+      POSTGRES_USER: ${POSTGRES_USER:-ad_detection_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ad_detection_password}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -19,11 +21,26 @@ services:
 
   api:
     build: .
+    env_file:
+      - .env
     environment:
-      DATABASE_URL: postgresql://ad_detection_user:ad_detection_password@db:5432/ad_detection
-      FLASK_ENV: development
-      API_HOST: 0.0.0.0
-      API_PORT: 5050
+      DATABASE_URL: ${DATABASE_URL:-postgresql://ad_detection_user:ad_detection_password@db:5432/ad_detection}
+      FLASK_ENV: ${FLASK_ENV}
+      API_HOST: ${API_HOST}
+      API_PORT: ${API_PORT}
+      EXTENSION_ID: ${EXTENSION_ID}
+      EXTENSION_USER_AGENT: ${EXTENSION_USER_AGENT}
+      ALLOW_EXTENSION_DEVELOPMENT: ${ALLOW_EXTENSION_DEVELOPMENT}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL}
+      OPENAI_TEMPERATURE: ${OPENAI_TEMPERATURE}
+      LANGSMITH_DATASET_NAME: ${LANGSMITH_DATASET_NAME}
+      EVALUATION_TOLERANCE_SECONDS: ${EVALUATION_TOLERANCE_SECONDS}
+      LANGSMITH_TRACING_V2: ${LANGSMITH_TRACING_V2}
+      BRAND_SIMILARITY_THRESHOLD: ${BRAND_SIMILARITY_THRESHOLD}
+      MIN_SPONSORED_DURATION: ${MIN_SPONSORED_DURATION}
+      CHUNK_WINDOW_MINUTES: ${CHUNK_WINDOW_MINUTES}
+      CHUNK_OVERLAP_MINUTES: ${CHUNK_OVERLAP_MINUTES}
     ports:
       - "5050:5050"
     depends_on:
@@ -34,8 +51,10 @@ services:
       - /app/__pycache__
     command: >
       sh -c "
+        flask db init 2>/dev/null || true &&
+        flask db migrate -m 'Initial migration' 2>/dev/null || true &&
         flask db upgrade &&
-        python server.py
+        python web/server.py
       "
 
 volumes:
