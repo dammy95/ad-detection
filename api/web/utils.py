@@ -1,0 +1,173 @@
+
+import json
+import logging
+from datetime import datetime, timezone
+from typing import Any
+from flask import jsonify, make_response
+import re
+import yt_dlp
+from youtube_transcript_api import YouTubeTranscriptApi
+
+from studio.agent import graph
+from studio.types import InputState
+from web.models import db, Video, AdSegment, ProcessingStatus
+
+logger = logging.getLogger(__name__)
+
+
+def get_video_metadata(video_id: str) -> dict[str, Any]:
+    """Get video metadata including title and description"""
+
+    try:
+        with yt_dlp.YoutubeDL() as ydl:
+            info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=False)
+            return {
+                'title': info.get('title', ''),
+                'description': info.get('description', ''),
+                'duration': info.get('duration', 0)
+            }
+    except Exception as e:
+        logger.error(f"Error getting metadata for video {video_id}: {e}")
+        return {'title': '', 'description': '', 'duration': 0}
+
+
+def get_transcript(video_id: str) -> list:
+    """Get transcript for YouTube video"""
+
+    try:
+        transcript = YouTubeTranscriptApi() \
+            .fetch(video_id, languages=['en'], preserve_formatting=False) \
+            .to_raw_data()
+
+        return transcript
+    except Exception as e:
+        logger.error(f"Error getting transcript for video {video_id}: {e}")
+        return []
+
+
+def validate_video_id(video_id: str) -> bool:
+    """Validate YouTube video ID format"""
+
+    if not video_id or not isinstance(video_id, str):
+        return False
+    # YouTube video IDs are 11 characters long and contain alphanumeric characters, hyphens, and underscores
+    return bool(re.match(r'^[a-zA-Z0-9_-]{11}$', video_id))
+
+
+def get_or_create_video(video_id: str, metadata: dict[str, Any]) -> Video:
+    """Get existing video or create new one"""
+
+    video = Video.query.get(video_id)
+    if not video:
+        video = Video(
+            id=video_id,
+            title=metadata.get('title', ''),
+            description=metadata.get('description', ''),
+            duration=metadata.get('duration', 0),
+            processing_status=ProcessingStatus.PENDING
+        )
+        db.session.add(video)
+        db.session.commit()
+    return video
+
+
+def get_video_segments(video_id: str) -> list:
+    """Get ad segments for a video from database"""
+
+    segments = AdSegment.query.filter_by(video_id=video_id).all()
+    return [
+        {
+            'start_s': segment.start_s,
+            'end_s': segment.end_s,
+            'duration_s': segment.duration_s,
+            'brand': segment.brand,
+            'label': segment.label,
+            'confidence': segment.confidence
+        }
+        for segment in segments
+    ]
+
+
+def save_video_segments(video_id: str, segments: list) -> None:
+    """Save ad segments to database"""
+
+    # Clear existing segments
+    AdSegment.query.filter_by(video_id=video_id).delete()
+    
+    # Add new segments
+    for segment_data in segments:
+        segment = AdSegment(
+            video_id=video_id,
+            start_s=segment_data['start_s'],
+            end_s=segment_data['end_s'],
+            duration_s=segment_data['duration_s'],
+            brand=segment_data['brand'],
+            label=segment_data['label'],
+            confidence=segment_data['confidence']
+        )
+        db.session.add(segment)
+    
+    db.session.commit()
+
+
+
+def return_cached_results(video: Video) -> dict:
+    """Return cached results for successfully processed video"""
+
+    segments = get_video_segments(video.id)
+    return jsonify({
+        'video_id': video.id,
+        'segments': segments,
+        'metadata': {
+            'title': video.title,
+            'description': video.description,
+            'duration': video.duration
+        }
+    })
+
+
+def process_video(video: Video) -> dict:
+    """Process video and return results"""
+
+    # Get transcript
+    transcript = get_transcript(video.id)
+    if not transcript:
+        video.processing_status = ProcessingStatus.FAILED
+        video.processing_error = "Could not retrieve transcript"
+        db.session.commit()
+        return make_response(jsonify({'error': 'Could not retrieve transcript'}), 400)
+    
+    # Mark as processing
+    video.processing_status = ProcessingStatus.IN_PROGRESS
+    db.session.commit()
+    
+    try:
+        # Run agent
+        input_state: InputState = {
+            'transcript': transcript,
+            'description': video.description
+        }
+        
+        result = graph.invoke(input_state)
+        
+        # Save segments to database
+        save_video_segments(video.id, result['segments'])
+        
+        # Mark as completed
+        video.processing_status = ProcessingStatus.SUCCESS
+        video.processing_completed_at = datetime.now(timezone.utc)
+        db.session.commit()
+        
+        # Return response
+        return make_response(jsonify({
+            'video_id': video.id,
+            'segments': result['segments'],
+            'description': video.description,
+        }), 200)
+        
+    except Exception as e:
+        # Mark as failed
+        video.processing_status = ProcessingStatus.FAILED
+        video.processing_error = str(e)
+        db.session.commit()
+        return make_response(jsonify({'error': 'Processing failed'}), 500)
