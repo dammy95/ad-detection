@@ -13,6 +13,7 @@
  * - Handles error states and loading states
  */
 const DEFAULT_API_BASE = "http://localhost:5050";
+const STORAGE_KEY_AD_DETECTION = "adDetectionEnabled";
 
 /**
  * Extracts YouTube video ID from the currently active tab
@@ -56,6 +57,68 @@ async function getApiBase() {
     console.error('Error getting API base:', error);
     return DEFAULT_API_BASE;
   }
+}
+
+/**
+ * Gets the ad detection enabled state from storage
+ * @returns {Promise<boolean>} True if enabled, false if disabled, defaults to true
+ */
+async function getAdDetectionEnabled() {
+  try {
+    const result = await chrome.storage.local.get([STORAGE_KEY_AD_DETECTION]);
+    return result[STORAGE_KEY_AD_DETECTION] !== false; // Default to true if not set
+  } catch (error) {
+    console.error('Error getting ad detection state:', error);
+    return true; // Default to enabled on error
+  }
+}
+
+/**
+ * Sets the ad detection enabled state in storage
+ * @param {boolean} enabled - Whether to enable ad detection
+ */
+async function setAdDetectionEnabled(enabled) {
+  try {
+    await chrome.storage.local.set({ [STORAGE_KEY_AD_DETECTION]: enabled });
+  } catch (error) {
+    console.error('Error setting ad detection state:', error);
+  }
+}
+
+/**
+ * Initializes the toggle state and sets up event listeners
+ */
+async function initializeToggle() {
+  const toggle = document.getElementById('ad-detection-toggle');
+  if (!toggle) return;
+  
+  // Set initial state
+  const isEnabled = await getAdDetectionEnabled();
+  toggle.checked = isEnabled;
+  
+  // Add event listener for toggle changes
+  toggle.addEventListener('change', async (e) => {
+    const enabled = e.target.checked;
+    await setAdDetectionEnabled(enabled);
+    
+    // Notify content script of the change
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (tab && tab.url && tab.url.includes('youtube.com')) {
+        chrome.tabs.sendMessage(tab.id, { 
+          type: 'TOGGLE_STATE_CHANGED', 
+          enabled: enabled 
+        }).catch(() => {
+          // Content script might not be ready, ignore error
+        });
+      }
+    } catch (error) {
+      console.error('Error notifying content script:', error);
+    }
+    
+    // Refresh the popup content to reflect the new state
+    await refreshData();
+  });
 }
 
 /**
@@ -173,14 +236,26 @@ async function getVideoTitle() {
  * @param {Object} data - Segment data from API
  * @param {string} videoId - YouTube video ID
  * @param {string} videoTitle - Title of the video
+ * @param {boolean} isEnabled - Whether ad detection is enabled
  * 
  * Creates HTML content for the popup based on the segment data:
  * - Shows "no ads" message if no segments found
  * - Displays video info and list of detected brands if segments exist
+ * - Shows disabled message when detection is turned off
  * - Includes refresh button for manual data reload
  */
-function renderContent(data, videoId, videoTitle) {
+function renderContent(data, videoId, videoTitle, isEnabled = true) {
   const content = document.getElementById('content');
+  
+  // If detection is disabled, show disabled message
+  if (!isEnabled) {
+    content.innerHTML = `
+      <div class="disabled-message">
+        Ad detection is currently disabled. Enable to see ad segments in videos.
+      </div>
+    `;
+    return;
+  }
   
   if (!data || !data.segments || data.segments.length === 0) {
     content.innerHTML = `
@@ -329,12 +404,22 @@ async function retryFailedVideo(videoId) {
  * 1. Shows loading state
  * 2. Gets current video ID from active tab
  * 3. Validates that we're on a YouTube video page
- * 4. Fetches video title and segment data
- * 5. Renders the content or shows appropriate error messages
+ * 4. Checks if ad detection is enabled
+ * 5. Fetches video title and segment data (if enabled)
+ * 6. Renders the content or shows appropriate error messages
  * 
  * Handles all error cases gracefully with user-friendly messages.
  */
 async function loadData() {
+  const isEnabled = await getAdDetectionEnabled();
+    
+  // If detection is disabled, show disabled message
+  if (!isEnabled) {
+    console.log('Detection is disabled, showing disabled message');
+    renderContent(null, videoId, videoTitle, false);
+    return;
+  }
+  
   showLoading('initializing');
   
   // Set up timeout
@@ -352,6 +437,7 @@ async function loadData() {
     }
     
     const videoTitle = await getVideoTitle();
+
     
     showLoading('processing');
     const data = await fetchAdSegments(videoId);
@@ -360,7 +446,7 @@ async function loadData() {
     // Small delay to show finalizing stage
     await new Promise(resolve => setTimeout(resolve, 300));
     
-    renderContent(data, videoId, videoTitle);
+    renderContent(data, videoId, videoTitle, true);
   } catch (error) {
     console.error('Error loading data:', error);
     const videoId = await getCurrentVideoId();
@@ -383,10 +469,15 @@ async function refreshData() {
 /**
  * Initialize popup when DOM is loaded
  * 
- * Sets up the popup by automatically loading data when the popup opens.
+ * Sets up the popup by:
+ * 1. Initializing the toggle state and event listeners
+ * 2. Automatically loading data when the popup opens
  * This ensures the user sees relevant information immediately.
  */
-document.addEventListener('DOMContentLoaded', loadData);
+document.addEventListener('DOMContentLoaded', async () => {
+  await initializeToggle();
+  await loadData();
+});
 
 // Make functions globally accessible for debugging
 window.refreshData = refreshData;

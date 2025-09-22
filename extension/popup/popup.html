@@ -158,11 +158,106 @@
         background: #ccc;
         cursor: not-allowed;
       }
+      
+      .toggle-section {
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e1e5e9;
+      }
+      
+      .toggle-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .toggle-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        user-select: none;
+      }
+      
+      .toggle-text {
+        font-size: 14px;
+        font-weight: 500;
+        color: #1a1a1a;
+      }
+      
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 48px;
+        height: 24px;
+      }
+      
+      .toggle-input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      
+      .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .3s;
+        border-radius: 24px;
+      }
+      
+      .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: .3s;
+        border-radius: 50%;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      }
+      
+      .toggle-input:checked + .toggle-slider {
+        background-color: #1976d2;
+      }
+      
+      .toggle-input:checked + .toggle-slider:before {
+        transform: translateX(24px);
+      }
+      
+      .disabled-message {
+        text-align: center;
+        padding: 20px;
+        color: #666;
+        font-size: 14px;
+        background: #f5f5f5;
+        border-radius: 8px;
+        margin: 8px 0;
+        border: 1px solid #e1e5e9;
+      }
     </style>
   </head>
   <body>
     <div class="header">
       <h1>Ad Detector</h1>
+    </div>
+    
+    <div class="toggle-section">
+      <div class="toggle-container">
+        <label class="toggle-label" for="ad-detection-toggle">
+          <span class="toggle-text">Ad Detection</span>
+          <div class="toggle-switch">
+            <input type="checkbox" id="ad-detection-toggle" class="toggle-input" checked>
+            <span class="toggle-slider"></span>
+          </div>
+        </label>
+      </div>
     </div>
     
     <div id="content">

@@ -20,6 +20,7 @@
     apiBase: "apiBaseUrl",
     cache: (videoId) => `cache:${videoId}`,
     etag: (videoId) => `etag:${videoId}`,
+    adDetection: "adDetectionEnabled",
   };
 
   /** Configuration constants */
@@ -87,24 +88,46 @@
   // ============================================================================
 
   /**
-   * Reads data from Chrome extension storage
+   * Reads data from Chrome extension sync storage (for user settings)
    * @param {string|string[]} keys - Storage keys to read
    * @returns {Promise<Object>} Promise resolving to storage data
    */
-  function readStorage(keys) {
+  function readSyncStorage(keys) {
     return new Promise((resolve) => {
       chrome.storage.sync.get(keys, (items) => resolve(items || {}));
     });
   }
 
   /**
-   * Writes data to Chrome extension storage
+   * Writes data to Chrome extension sync storage (for user settings)
    * @param {Object} obj - Object containing key-value pairs to store
    * @returns {Promise<void>} Promise that resolves when storage is complete
    */
-  function writeStorage(obj) {
+  function writeSyncStorage(obj) {
     return new Promise((resolve) => {
       chrome.storage.sync.set(obj, () => resolve());
+    });
+  }
+
+  /**
+   * Reads data from Chrome extension local storage (for toggle state)
+   * @param {string|string[]} keys - Storage keys to read
+   * @returns {Promise<Object>} Promise resolving to storage data
+   */
+  function readLocalStorage(keys) {
+    return new Promise((resolve) => {
+      chrome.storage.local.get(keys, (items) => resolve(items || {}));
+    });
+  }
+
+  /**
+   * Writes data to Chrome extension local storage (for toggle state)
+   * @param {Object} obj - Object containing key-value pairs to store
+   * @returns {Promise<void>} Promise that resolves when storage is complete
+   */
+  function writeLocalStorage(obj) {
+    return new Promise((resolve) => {
+      chrome.storage.local.set(obj, () => resolve());
     });
   }
 
@@ -115,6 +138,15 @@
    */
   function getApiBase(items) {
     return (items && items[STORAGE_KEYS.apiBase]) || DEFAULT_API_BASE;
+  }
+
+  /**
+   * Checks if ad detection is enabled
+   * @param {Object} items - Storage items object
+   * @returns {boolean} True if enabled, false if disabled, defaults to true
+   */
+  function isAdDetectionEnabled(items) {
+    return items && items[STORAGE_KEYS.adDetection] !== false;
   }
 
   /**
@@ -130,7 +162,9 @@
    * - Includes security headers for API authentication
    */
   async function fetchSegments(videoId) {
-    const items = await readStorage([STORAGE_KEYS.apiBase, STORAGE_KEYS.etag(videoId), STORAGE_KEYS.cache(videoId)]);
+    const syncItems = await readSyncStorage([STORAGE_KEYS.apiBase]);
+    const localItems = await readLocalStorage([STORAGE_KEYS.etag(videoId), STORAGE_KEYS.cache(videoId)]);
+    const items = { ...syncItems, ...localItems };
 
     const apiBase = getApiBase(items);
     const etag = items[STORAGE_KEYS.etag(videoId)];
@@ -183,7 +217,7 @@
 
     const data = await resp.json();
     const newEtag = resp.headers.get("ETag");
-    await writeStorage({
+    await writeLocalStorage({
       [STORAGE_KEYS.cache(videoId)]: data,
       ...(newEtag ? { [STORAGE_KEYS.etag(videoId)]: newEtag } : {}),
     });
@@ -608,7 +642,7 @@
     renderLoading('initializing', true);
     
     try {
-      const items = await readStorage([STORAGE_KEYS.apiBase]);
+      const items = await readSyncStorage([STORAGE_KEYS.apiBase]);
       const apiBase = getApiBase(items);
       const url = `${apiBase.replace(/\/$/, "")}/retry/${videoId}/`;
       
@@ -630,7 +664,7 @@
       const data = await response.json();
       
       // Update cache with new data
-      await writeStorage({
+      await writeLocalStorage({
         [STORAGE_KEYS.cache(videoId)]: data,
       });
       
@@ -650,6 +684,14 @@
    * @param {number} requestId - Request ID for race condition handling
    */
   async function loadAndRenderSegments(videoId, requestId) {
+    // Check if ad detection is still enabled before showing results
+    // Mid-process exception: if disabled during processing, complete the request but don't show results
+    const items = await readLocalStorage([STORAGE_KEYS.adDetection]);
+    if (!isAdDetectionEnabled(items)) {
+      // Detection was disabled during processing, clear UI and don't show results
+      clearCurrentVideo();
+      return;
+    }
     // Set up timeout
     const timeoutId = setTimeout(() => {
       if (requestId === currentRequestId) {
@@ -680,7 +722,7 @@
       await new Promise(resolve => setTimeout(resolve, 300));
       
       if (requestId !== currentRequestId) return;
-      
+
       renderSegments(data);
       renderMarkers(data);
     } catch (e) {
@@ -703,6 +745,7 @@
    * Handles:
    * - Video ID extraction from URL
    * - Clearing UI when not on YouTube videos
+   * - Checking if ad detection is enabled
    * - Preventing duplicate processing for same video
    * - Race condition handling with request IDs
    * - Error handling with fallback messages
@@ -715,6 +758,13 @@
       return;
     }
     if (vid === currentVideoId) return;
+
+    // Check if ad detection is enabled
+    const items = await readLocalStorage([STORAGE_KEYS.adDetection]);
+    if (!isAdDetectionEnabled(items)) {
+      clearCurrentVideo();
+      return;
+    }
 
     const requestId = processNewVideo(vid);
     await loadAndRenderSegments(vid, requestId);
@@ -729,7 +779,7 @@
    */
   document.addEventListener('loadedmetadata', () => {
     if (currentVideoId) {
-      readStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+      readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
         const cached = items[STORAGE_KEYS.cache(currentVideoId)];
         if (cached) {
           console.log('Video metadata loaded, re-rendering markers');
@@ -744,7 +794,7 @@
    */
   document.addEventListener('canplay', () => {
     if (currentVideoId) {
-      readStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+      readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
         const cached = items[STORAGE_KEYS.cache(currentVideoId)];
         if (cached) {
           console.log('Video can play, re-rendering markers');
@@ -759,7 +809,7 @@
    */
   document.addEventListener('durationchange', () => {
     if (currentVideoId) {
-      readStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+      readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
         const cached = items[STORAGE_KEYS.cache(currentVideoId)];
         if (cached) {
           console.log('Video duration changed, re-rendering markers');
@@ -775,7 +825,7 @@
    */
   window.addEventListener('resize', debounce(() => {
     if (currentVideoId) {
-      readStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+      readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
         const cached = items[STORAGE_KEYS.cache(currentVideoId)];
         if (cached) renderMarkers(cached);
       });
@@ -790,7 +840,7 @@
       const progressBar = findProgressBar();
       if (progressBar && currentVideoId) {
         console.log('Progress bar detected, attempting to render markers');
-        readStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+        readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
           const cached = items[STORAGE_KEYS.cache(currentVideoId)];
           if (cached) {
             renderMarkers(cached);
@@ -837,5 +887,39 @@
       handleNav();
     }
   }, URL_CHECK_INTERVAL_MS);
+
+  /**
+   * Listen for messages from the popup (toggle state changes)
+   */
+  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.type === 'TOGGLE_STATE_CHANGED') {
+      const enabled = message.enabled;
+      
+      if (!enabled) {
+        // Clear all UI elements when disabled
+        clearCurrentVideo();
+      } else {
+        // Re-run navigation handler when enabled
+        handleNav();
+      }
+    }
+  });
+
+  /**
+   * Listen for storage changes to handle toggle state changes
+   */
+  chrome.storage.onChanged.addListener((changes, namespace) => {
+    if (namespace === 'local' && changes[STORAGE_KEYS.adDetection]) {
+      const enabled = changes[STORAGE_KEYS.adDetection].newValue;
+      
+      if (!enabled) {
+        // Clear all UI elements when disabled
+        clearCurrentVideo();
+      } else {
+        // Re-run navigation handler when enabled
+        handleNav();
+      }
+    }
+  });
 })();
 
