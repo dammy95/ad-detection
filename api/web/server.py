@@ -1,12 +1,13 @@
 import os
 import json
 import logging
+from datetime import datetime, timezone
 from flask import Flask, jsonify, make_response, request
 from flask_cors import CORS
 from flask_migrate import Migrate
 
 from config import Config
-from web.models import db,  ProcessingStatus
+from web.models import db, Video, ProcessingStatus
 from web.security import security_middleware, log_security_event
 
 from web.utils import get_video_metadata, get_or_create_video, return_cached_results, process_video, validate_video_id
@@ -95,13 +96,76 @@ def detect_ads(video_id: str):
         
         if video.processing_status == ProcessingStatus.FAILED:
             logger.warning(f"Previous processing failed for video {video_id}: {video.processing_error}")
-            return make_response(jsonify({'message': f'Previous processing failed: {video.processing_error}'}), 500)
+            return make_response(jsonify({
+                'message': f'Previous processing failed: {video.processing_error}',
+                'error': video.processing_error,
+                'retry_count': video.retry_count,
+                'last_retry_at': video.last_retry_at.isoformat() if video.last_retry_at else None
+            }), 500)
         
         # Process the video
         return process_video(video)
         
     except Exception as e:
         logger.error(f"Error in detect_ads for video {video_id}: {e}", exc_info=True)
+        return make_response(jsonify({'message': 'Internal server error'}), 500)
+
+
+@app.route('/retry/<video_id>/', methods=['POST'])
+def retry_video(video_id: str):
+    """Retry processing a failed video"""
+    logger.info(f"Retry request for video: {video_id}")
+    
+    # Log successful security validation
+    log_security_event("API_ACCESS", {"video_id": video_id, "endpoint": "retry_video"})
+    
+    try:
+        # Validate video ID format
+        if not validate_video_id(video_id):
+            logger.warning(f"Invalid video ID format: {video_id}")
+            return make_response(jsonify({'message': 'Invalid video ID format'}), 400)
+
+        # Get existing video record
+        video = Video.query.get(video_id)
+        if not video:
+            logger.warning(f"Video {video_id} not found for retry")
+            return make_response(jsonify({'message': 'Video not found'}), 404)
+        
+        # Check if video is in a retryable state
+        if video.processing_status == ProcessingStatus.IN_PROGRESS:
+            logger.info(f"Video {video_id} is already being processed")
+            return make_response(jsonify({'message': 'Video is currently being processed'}), 202)
+        
+        if video.processing_status == ProcessingStatus.SUCCESS:
+            logger.info(f"Video {video_id} already processed successfully")
+            return return_cached_results(video)
+        
+        # Check retry limit (prevent infinite retries)
+        if video.retry_count >= Config.MAX_RETRIES:
+            logger.warning(f"Video {video_id} has exceeded maximum retry attempts ({Config.MAX_RETRIES})")
+            return make_response(jsonify({
+                'message': f'Maximum retry attempts ({Config.MAX_RETRIES}) exceeded. Video processing has failed permanently.',
+                'error': video.processing_error,
+                'status': 'failed_permanently',
+                'retry_count': video.retry_count,
+                'last_retry_at': video.last_retry_at.isoformat() if video.last_retry_at else None
+            }), 429)  # Too Many Requests
+        
+        # Reset video status for retry and increment retry count
+        video.processing_status = ProcessingStatus.PENDING
+        video.processing_error = None
+        video.processing_completed_at = None
+        video.retry_count += 1
+        video.last_retry_at = datetime.now(timezone.utc)
+        db.session.commit()
+        
+        logger.info(f"Retrying processing for video: {video_id}")
+        
+        # Process the video
+        return process_video(video)
+        
+    except Exception as e:
+        logger.error(f"Error in retry_video for video {video_id}: {e}", exc_info=True)
         return make_response(jsonify({'message': 'Internal server error'}), 500)
 
 
