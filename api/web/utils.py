@@ -131,6 +131,7 @@ def process_video(video: Video) -> dict:
 
     # Get transcript
     transcript = get_transcript(video.id)
+
     if not transcript:
         video.processing_status = ProcessingStatus.FAILED
         video.processing_error = "Could not retrieve transcript"

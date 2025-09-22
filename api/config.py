@@ -35,6 +35,9 @@ class Config:
     CHUNK_OVERLAP_MINUTES = int(os.getenv('CHUNK_OVERLAP_MINUTES', '2'))
     BRAND_SIMILARITY_THRESHOLD = int(os.getenv('BRAND_SIMILARITY_THRESHOLD', '92'))
     
+    # Retry Configuration
+    MAX_RETRIES = int(os.getenv('MAX_RETRIES', '5'))
+    
     # Environment
     ENVIRONMENT = os.getenv('ENVIRONMENT', 'development')
     

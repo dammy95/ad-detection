@@ -31,6 +31,10 @@ class Video(db.Model):
     processing_error = db.Column(db.Text)  # Error message if processing failed
     processing_completed_at = db.Column(db.DateTime)  # When processing finished
     
+    # Retry tracking
+    retry_count = db.Column(db.Integer, default=0, nullable=False)  # Number of retry attempts
+    last_retry_at = db.Column(db.DateTime)  # When the last retry was attempted
+    
     # Timestamps
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
     updated_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
