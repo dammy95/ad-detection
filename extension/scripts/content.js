@@ -164,7 +164,21 @@
     if (!resp.ok) {
       const cached = items[STORAGE_KEYS.cache(videoId)];
       if (cached) return { data: cached, fromCache: true };
-      throw new Error(`Server error ${resp.status}`);
+      
+      // Try to get error details from response
+      let errorMessage = `Server error ${resp.status}`;
+      try {
+        const errorData = await resp.json();
+        if (errorData.message) {
+          errorMessage = errorData.message;
+        }
+      } catch (_) {
+        // Ignore JSON parsing errors
+      }
+      
+      const error = new Error(errorMessage);
+      error.status = resp.status;
+      throw error;
     }
 
     const data = await resp.json();
@@ -311,6 +325,7 @@
   /**
    * Renders colored markers on the progress bar for each sponsored segment
    * @param {Object} data - Segment data containing array of segments
+   * @param {number} maxRetries - Maximum number of retry attempts (default: 5)
    * 
    * Creates clickable markers that:
    * - Show position and duration of sponsored segments
@@ -318,18 +333,44 @@
    * - Have minimum width to ensure visibility
    * - Allow clicking to seek to segment start time
    * - Handle edge cases like missing duration or invalid segments
+   * - Retries rendering if video elements aren't ready yet
    */
-  function renderMarkers(data) {
+  function renderMarkers(data, maxRetries = 5) {
     const player = findPlayer();
     const bar = findProgressBar();
-    if (!player || !bar) return;
+    
+    // If elements aren't ready, retry after a short delay
+    if (!player || !bar) {
+      if (maxRetries > 0) {
+        console.log('Video elements not ready, retrying marker rendering in 500ms...');
+        setTimeout(() => renderMarkers(data, maxRetries - 1), 500);
+      } else {
+        console.warn('Failed to render markers: video elements not found after retries');
+      }
+      return;
+    }
+    
     const layer = ensureMarkersLayer();
-    if (!layer) return;
+    if (!layer) {
+      if (maxRetries > 0) {
+        console.log('Markers layer not ready, retrying in 500ms...');
+        setTimeout(() => renderMarkers(data, maxRetries - 1), 500);
+      }
+      return;
+    }
 
     layer.innerHTML = '';
 
     const duration = Number(player.duration || 0);
-    if (!duration || !isFinite(duration)) return;
+    if (!duration || !isFinite(duration)) {
+      if (maxRetries > 0) {
+        console.log('Video duration not available, retrying in 500ms...');
+        setTimeout(() => renderMarkers(data, maxRetries - 1), 500);
+      } else {
+        console.warn('Failed to render markers: video duration not available');
+      }
+      return;
+    }
 
     const segs = (data && data.segments) || [];
 
@@ -509,16 +550,73 @@
   }
 
   /**
-   * Renders error state in the overlay
+   * Renders error state in the overlay with retry button
    */
-  function renderError() {
+  function renderError(errorMessage = "Ad detector: failed to load") {
     const root = ensureOverlay();
     const list = root.shadowRoot.querySelector(".overlay-list");
     list.innerHTML = "";
+    
     const err = document.createElement("div");
     err.className = "overlay-error";
-    err.textContent = "Ad detector: failed to load";
+    err.textContent = errorMessage;
     list.appendChild(err);
+    
+    // Add retry button
+    const retryBtn = document.createElement("button");
+    retryBtn.className = "retry-btn";
+    retryBtn.textContent = "Try Again";
+    retryBtn.addEventListener("click", () => {
+      if (currentVideoId) {
+        retryVideo(currentVideoId);
+      }
+    });
+    list.appendChild(retryBtn);
+  }
+
+  /**
+   * Retries processing a failed video
+   * @param {string} videoId - The video ID to retry
+   */
+  async function retryVideo(videoId) {
+    const requestId = ++currentRequestId;
+    renderLoading();
+    
+    try {
+      const items = await readStorage([STORAGE_KEYS.apiBase]);
+      const apiBase = getApiBase(items);
+      const url = `${apiBase.replace(/\/$/, "")}/retry/${videoId}/`;
+      
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'User-Agent': 'YouTubeAdDetector-Extension/1.0',
+          'X-Extension-ID': chrome.runtime.id,
+          'Content-Type': 'application/json'
+        },
+        credentials: 'omit'
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || `Server error ${response.status}`);
+      }
+      
+      const data = await response.json();
+      
+      // Update cache with new data
+      await writeStorage({
+        [STORAGE_KEYS.cache(videoId)]: data,
+      });
+      
+      if (requestId !== currentRequestId) return;
+      renderSegments(data);
+      renderMarkers(data);
+      
+    } catch (e) {
+      if (requestId !== currentRequestId) return;
+      renderError(e.message || "Retry failed");
+    }
   }
 
   /**
@@ -534,7 +632,13 @@
       renderMarkers(data);
     } catch (e) {
       if (requestId !== currentRequestId) return;
-      renderError();
+      
+      // Check if this is a failed video response
+      if (e.message && e.message.includes('Previous processing failed')) {
+        renderError(e.message);
+      } else {
+        renderError();
+      }
     }
   }
 
@@ -572,7 +676,40 @@
     if (currentVideoId) {
       readStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
         const cached = items[STORAGE_KEYS.cache(currentVideoId)];
-        if (cached) renderMarkers(cached);
+        if (cached) {
+          console.log('Video metadata loaded, re-rendering markers');
+          renderMarkers(cached);
+        }
+      });
+    }
+  }, true);
+
+  /**
+   * Re-render markers when video can play (more reliable than loadedmetadata)
+   */
+  document.addEventListener('canplay', () => {
+    if (currentVideoId) {
+      readStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+        const cached = items[STORAGE_KEYS.cache(currentVideoId)];
+        if (cached) {
+          console.log('Video can play, re-rendering markers');
+          renderMarkers(cached);
+        }
+      });
+    }
+  }, true);
+
+  /**
+   * Re-render markers when video duration changes (YouTube sometimes updates this)
+   */
+  document.addEventListener('durationchange', () => {
+    if (currentVideoId) {
+      readStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+        const cached = items[STORAGE_KEYS.cache(currentVideoId)];
+        if (cached) {
+          console.log('Video duration changed, re-rendering markers');
+          renderMarkers(cached);
+        }
       });
     }
   }, true);
@@ -589,6 +726,44 @@
       });
     }
   }, DEBOUNCE_RESIZE_MS));
+
+  /**
+   * Watch for YouTube progress bar to become available and render markers immediately
+   */
+  function watchForProgressBar() {
+    const observer = new MutationObserver((mutations) => {
+      const progressBar = findProgressBar();
+      if (progressBar && currentVideoId) {
+        console.log('Progress bar detected, attempting to render markers');
+        readStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+          const cached = items[STORAGE_KEYS.cache(currentVideoId)];
+          if (cached) {
+            renderMarkers(cached);
+            // Stop observing once we've rendered markers
+            observer.disconnect();
+          }
+        });
+      }
+    });
+
+    // Watch for changes in the document body
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: false
+    });
+
+    // Stop observing after 10 seconds to prevent memory leaks
+    setTimeout(() => observer.disconnect(), 10000);
+  }
+
+  // Start watching for progress bar when navigation happens
+  const originalHandleNav = handleNav;
+  handleNav = debounce(async () => {
+    await originalHandleNav();
+    // Start watching for progress bar after navigation
+    setTimeout(watchForProgressBar, 100);
+  }, DEBOUNCE_NAV_MS);
 
   /**
    * Listen to YouTube's SPA navigation events

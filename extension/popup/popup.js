@@ -84,12 +84,69 @@ async function fetchAdSegments(videoId) {
     });
     
     if (!response.ok) {
-      throw new Error(`Server error: ${response.status}`);
+      // Try to get error details from response
+      let errorMessage = `Server error: ${response.status}`;
+      try {
+        const errorData = await response.json();
+        if (errorData.message) {
+          errorMessage = errorData.message;
+        }
+      } catch (_) {
+        // Ignore JSON parsing errors
+      }
+      
+      const error = new Error(errorMessage);
+      error.status = response.status;
+      throw error;
     }
     
     return await response.json();
   } catch (error) {
     console.error('Error fetching segments:', error);
+    throw error;
+  }
+}
+
+/**
+ * Retries processing a failed video
+ * @param {string} videoId - YouTube video ID to retry
+ * @returns {Promise<Object>} Segment data from retry
+ * @throws {Error} When retry request fails
+ */
+async function retryVideo(videoId) {
+  try {
+    const apiBase = await getApiBase();
+    const url = `${apiBase.replace(/\/$/, "")}/retry/${videoId}/`;
+    
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'YouTubeAdDetector-Extension/1.0',
+        'X-Extension-ID': chrome.runtime.id
+      },
+      credentials: 'omit'  // Don't send cookies
+    });
+    
+    if (!response.ok) {
+      let errorMessage = `Retry failed: ${response.status}`;
+      try {
+        const errorData = await response.json();
+        if (errorData.message) {
+          errorMessage = errorData.message;
+        }
+      } catch (_) {
+        // Ignore JSON parsing errors
+      }
+      
+      const error = new Error(errorMessage);
+      error.status = response.status;
+      throw error;
+    }
+    
+    return await response.json();
+  } catch (error) {
+    console.error('Error retrying video:', error);
     throw error;
   }
 }
@@ -130,8 +187,12 @@ function renderContent(data, videoId, videoTitle) {
       <div class="no-ads">
         ✅ No sponsored segments detected in this video
       </div>
-      <button class="refresh-btn" onclick="refreshData()">Refresh</button>
+      <button class="refresh-btn" id="refresh-btn">Refresh</button>
     `;
+    
+    // Add event listener for refresh button
+    const refreshBtn = document.getElementById('refresh-btn');
+    refreshBtn.addEventListener('click', refreshData);
     return;
   }
   
@@ -154,24 +215,56 @@ function renderContent(data, videoId, videoTitle) {
         ${brandsHtml}
       </ul>
     </div>
-    
-    <button class="refresh-btn" onclick="refreshData()">Refresh</button>
   `;
 }
 
 /**
  * Displays an error message in the popup
  * @param {string} message - Error message to display
+ * @param {string} videoId - Video ID for retry functionality
  * 
  * Replaces the popup content with an error message and a "Try Again" button
  * that allows the user to retry the operation.
  */
-function showError(message) {
+function showError(message, videoId = null) {
+  console.log('showError called with:', { message, videoId });
   const content = document.getElementById('content');
-  content.innerHTML = `
-    <div class="error">${message}</div>
-    <button class="refresh-btn" onclick="refreshData()">Try Again</button>
-  `;
+  
+  // Check if this is a failed video error
+  const isFailedVideo = message && message.includes('Previous processing failed');
+  console.log('isFailedVideo:', isFailedVideo);
+  
+  if (isFailedVideo && videoId) {
+    console.log('Showing retry button for failed video');
+    content.innerHTML = `
+      <div class="error">${message}</div>
+      <button class="refresh-btn" id="retry-btn">Retry Processing</button>
+    `;
+    
+    // Add event listener for retry button
+    const retryBtn = document.getElementById('retry-btn');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => {
+        console.log('Retry button clicked');
+        retryFailedVideo(videoId);
+      });
+      console.log('Event listener added to retry button');
+    } else {
+      console.error('Retry button not found');
+    }
+  } else {
+    console.log('Showing regular refresh button');
+    content.innerHTML = `
+      <div class="error">${message}</div>
+      <button class="refresh-btn" id="refresh-btn">Try Again</button>
+    `;
+    
+    // Add event listener for refresh button
+    const refreshBtn = document.getElementById('refresh-btn');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', refreshData);
+    }
+  }
 }
 
 /**
@@ -183,6 +276,25 @@ function showError(message) {
 function showLoading() {
   const content = document.getElementById('content');
   content.innerHTML = '<div class="loading">Detecting sponsored segments...</div>';
+}
+
+/**
+ * Retries processing a failed video from the popup
+ * @param {string} videoId - Video ID to retry
+ */
+async function retryFailedVideo(videoId) {
+  console.log('retryFailedVideo called with videoId:', videoId);
+  showLoading();
+  
+  try {
+    const videoTitle = await getVideoTitle();
+    const data = await retryVideo(videoId);
+    
+    renderContent(data, videoId, videoTitle);
+  } catch (error) {
+    console.error('Error retrying video:', error);
+    showError(error.message || 'Retry failed. Please try again.', videoId);
+  }
 }
 
 /**
@@ -214,7 +326,8 @@ async function loadData() {
     renderContent(data, videoId, videoTitle);
   } catch (error) {
     console.error('Error loading data:', error);
-    showError('Failed to detect ads. Make sure the server is running.');
+    const videoId = await getCurrentVideoId();
+    showError(error.message || 'Failed to detect ads. Make sure the server is running.', videoId);
   }
 }
 
@@ -235,3 +348,7 @@ async function refreshData() {
  * This ensures the user sees relevant information immediately.
  */
 document.addEventListener('DOMContentLoaded', loadData);
+
+// Make functions globally accessible for debugging
+window.refreshData = refreshData;
+window.retryFailedVideo = retryFailedVideo;
