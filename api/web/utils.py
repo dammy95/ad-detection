@@ -54,11 +54,13 @@ def validate_video_id(video_id: str) -> bool:
     return bool(re.match(r'^[a-zA-Z0-9_-]{11}$', video_id))
 
 
-def get_or_create_video(video_id: str, metadata: dict[str, Any]) -> Video:
+def get_or_create_video(video_id: str) -> Video:
     """Get existing video or create new one"""
 
     video = Video.query.get(video_id)
     if not video:
+        metadata = get_video_metadata(video_id)
+
         video = Video(
             id=video_id,
             title=metadata.get('title', ''),

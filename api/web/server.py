@@ -10,7 +10,7 @@ from config import Config
 from web.models import db, Video, ProcessingStatus
 from web.security import security_middleware, log_security_event
 
-from web.utils import get_video_metadata, get_or_create_video, return_cached_results, process_video, validate_video_id
+from web.utils import get_or_create_video, return_cached_results, process_video, validate_video_id
 
 # Configure logging
 logging.basicConfig(
@@ -81,9 +81,7 @@ def detect_ads(video_id: str):
             logger.warning(f"Invalid video ID format: {video_id}")
             return make_response(jsonify({'message': 'Invalid video ID format'}), 400)
 
-        # Get video metadata and create/retrieve video record
-        metadata = get_video_metadata(video_id)
-        video = get_or_create_video(video_id, metadata)
+        video = get_or_create_video(video_id)
         
         # Check processing status and return appropriate response
         if video.processing_status == ProcessingStatus.SUCCESS:
