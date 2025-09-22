@@ -269,13 +269,31 @@ function showError(message, videoId = null) {
 
 /**
  * Displays a loading state in the popup
+ * @param {string} stage - Current loading stage (optional)
+ * @param {boolean} isRetry - Whether this is a retry attempt
  * 
  * Shows a loading message while data is being fetched from the API.
  * This provides user feedback during the detection process.
  */
-function showLoading() {
+function showLoading(stage = 'initializing', isRetry = false) {
   const content = document.getElementById('content');
-  content.innerHTML = '<div class="loading">Detecting sponsored segments...</div>';
+  
+  const stageTexts = {
+    'initializing': 'Initializing detection...',
+    'fetching': 'Fetching video data...',
+    'processing': 'Analyzing content...',
+    'finalizing': 'Finalizing results...'
+  };
+  
+  const baseText = isRetry ? 'Retrying detection...' : 'Detecting sponsored segments...';
+  const stageText = stageTexts[stage] || baseText;
+  
+  content.innerHTML = `
+    <div class="loading">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">${stageText}</div>
+    </div>
+  `;
 }
 
 /**
@@ -284,11 +302,18 @@ function showLoading() {
  */
 async function retryFailedVideo(videoId) {
   console.log('retryFailedVideo called with videoId:', videoId);
-  showLoading();
+  showLoading('initializing', true);
   
   try {
+    showLoading('fetching', true);
     const videoTitle = await getVideoTitle();
+    
+    showLoading('processing', true);
     const data = await retryVideo(videoId);
+    
+    showLoading('finalizing', true);
+    // Small delay to show finalizing stage
+    await new Promise(resolve => setTimeout(resolve, 300));
     
     renderContent(data, videoId, videoTitle);
   } catch (error) {
@@ -310,9 +335,15 @@ async function retryFailedVideo(videoId) {
  * Handles all error cases gracefully with user-friendly messages.
  */
 async function loadData() {
-  showLoading();
+  showLoading('initializing');
+  
+  // Set up timeout
+  const timeoutId = setTimeout(() => {
+    showError('Request timed out. Please try again.');
+  }, 30000); // 30 second timeout
   
   try {
+    showLoading('fetching');
     const videoId = await getCurrentVideoId();
     
     if (!videoId) {
@@ -321,13 +352,21 @@ async function loadData() {
     }
     
     const videoTitle = await getVideoTitle();
+    
+    showLoading('processing');
     const data = await fetchAdSegments(videoId);
+    
+    showLoading('finalizing');
+    // Small delay to show finalizing stage
+    await new Promise(resolve => setTimeout(resolve, 300));
     
     renderContent(data, videoId, videoTitle);
   } catch (error) {
     console.error('Error loading data:', error);
     const videoId = await getCurrentVideoId();
     showError(error.message || 'Failed to detect ads. Make sure the server is running.', videoId);
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 

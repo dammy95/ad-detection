@@ -459,14 +459,39 @@
 
   /**
    * Shows loading state in the overlay while fetching segment data
+   * @param {string} stage - Current loading stage (optional)
+   * @param {boolean} isRetry - Whether this is a retry attempt
    */
-  function renderLoading() {
+  function renderLoading(stage = 'initializing', isRetry = false) {
     const root = ensureOverlay();
     const list = root.shadowRoot.querySelector('.overlay-list');
     list.innerHTML = '';
+    
     const loading = document.createElement('div');
-    loading.className = 'overlay-empty';
-    loading.textContent = 'Detecting sponsored segments…';
+    loading.className = 'overlay-loading';
+    
+    // Create spinner
+    const spinner = document.createElement('div');
+    spinner.className = 'loading-spinner';
+    
+    // Create loading text
+    const text = document.createElement('div');
+    text.className = 'loading-text';
+    
+    const stageTexts = {
+      'initializing': 'Initializing detection...',
+      'fetching': 'Fetching video data...',
+      'processing': 'Analyzing content...',
+      'finalizing': 'Finalizing results...'
+    };
+    
+    const baseText = isRetry ? 'Retrying detection...' : 'Detecting sponsored segments...';
+    const stageText = stageTexts[stage] || baseText;
+    
+    text.textContent = stageText;
+    
+    loading.appendChild(spinner);
+    loading.appendChild(text);
     list.appendChild(loading);
   }
 
@@ -545,7 +570,7 @@
     currentVideoId = videoId;
     const requestId = ++currentRequestId;
     clearMarkers();
-    renderLoading();
+    renderLoading('initializing');
     return requestId;
   }
 
@@ -580,7 +605,7 @@
    */
   async function retryVideo(videoId) {
     const requestId = ++currentRequestId;
-    renderLoading();
+    renderLoading('initializing', true);
     
     try {
       const items = await readStorage([STORAGE_KEYS.apiBase]);
@@ -625,9 +650,37 @@
    * @param {number} requestId - Request ID for race condition handling
    */
   async function loadAndRenderSegments(videoId, requestId) {
+    // Set up timeout
+    const timeoutId = setTimeout(() => {
+      if (requestId === currentRequestId) {
+        renderError('Request timed out. Please try again.');
+      }
+    }, 30000); // 30 second timeout
+    
     try {
+      // Update loading stage
+      if (requestId === currentRequestId) {
+        renderLoading('fetching');
+      }
+      
       const { data } = await fetchSegments(videoId);
       if (requestId !== currentRequestId) return;
+      
+      // Update loading stage
+      renderLoading('processing');
+      
+      // Small delay to show processing stage
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
+      if (requestId !== currentRequestId) return;
+      
+      renderLoading('finalizing');
+      
+      // Small delay to show finalizing stage
+      await new Promise(resolve => setTimeout(resolve, 300));
+      
+      if (requestId !== currentRequestId) return;
+      
       renderSegments(data);
       renderMarkers(data);
     } catch (e) {
@@ -639,6 +692,8 @@
       } else {
         renderError();
       }
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
 

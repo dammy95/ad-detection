@@ -35,10 +35,33 @@
       }
       
       .loading {
-        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         padding: 20px;
         color: #666;
         font-size: 14px;
+      }
+      
+      .loading-spinner {
+        width: 24px;
+        height: 24px;
+        border: 3px solid #e1e5e9;
+        border-top: 3px solid #1976d2;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 12px;
+      }
+      
+      .loading-text {
+        text-align: center;
+        color: #666;
+        font-size: 13px;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
       }
       
       .error {
