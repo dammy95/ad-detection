@@ -15,6 +15,7 @@ class ProcessingStatus(Enum):
     IN_PROGRESS = "IN_PROGRESS"
     SUCCESS = "SUCCESS"
     FAILED = "FAILED"
+    NO_TRANSCRIPT = "NO_TRANSCRIPT"
 
 
 class Video(db.Model):

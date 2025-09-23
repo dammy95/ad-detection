@@ -161,7 +161,16 @@ async function fetchAdSegments(videoId) {
       throw error;
     }
     
-    return await response.json();
+    const data = await response.json();
+    
+    // Check if this is a "no transcript" response
+    if (data.status === 'no_transcript') {
+      const noTranscriptError = new Error('NO_TRANSCRIPT');
+      noTranscriptError.data = data;
+      throw noTranscriptError;
+    }
+    
+    return data;
   } catch (error) {
     throw error;
   }
@@ -280,6 +289,27 @@ function renderContent(data, videoId, videoTitle, isEnabled = true) {
       <ul class="brand-list">
         ${brandsHtml}
       </ul>
+    </div>
+  `;
+}
+
+/**
+ * Displays a "no transcript available" message in the popup
+ * @param {Object} data - Response data containing transcript info
+ * @param {string} videoId - Video ID
+ * 
+ * Shows a specific message when a video has no transcript available.
+ */
+function showNoTranscript(data, videoId) {
+  const content = document.getElementById('content');
+  
+  content.innerHTML = `
+    <div class="no-transcript">
+      <div class="no-transcript-icon">📝</div>
+      <div class="no-transcript-message">No transcript available for this video</div>
+      <div class="no-transcript-explanation">
+        This video doesn't have captions or transcripts available, so we can't detect sponsored content.
+      </div>
     </div>
   `;
 }
@@ -428,7 +458,13 @@ async function loadData() {
     renderContent(data, videoId, videoTitle, true);
   } catch (error) {
     const videoId = await getCurrentVideoId();
-    showError(error.message || 'Failed to detect ads. Make sure the server is running.', videoId);
+    
+    // Handle no transcript case specially
+    if (error.message === 'NO_TRANSCRIPT') {
+      showNoTranscript(error.data, videoId);
+    } else {
+      showError(error.message || 'Failed to detect ads. Make sure the server is running.', videoId);
+    }
   } finally {
     clearTimeout(timeoutId);
   }

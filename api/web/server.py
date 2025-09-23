@@ -92,6 +92,14 @@ def detect_ads(video_id: str):
             logger.info(f"Video {video_id} is currently being processed")
             return make_response(jsonify({'message': 'Video is currently being processed'}), 202)
         
+        if video.processing_status == ProcessingStatus.NO_TRANSCRIPT:
+            logger.info(f"Video {video_id} has no transcript available")
+            return make_response(jsonify({
+                'status': 'no_transcript',
+                'message': 'This video has no transcript available',
+                'video_id': video_id
+            }), 200)
+        
         if video.processing_status == ProcessingStatus.FAILED:
             logger.warning(f"Previous processing failed for video {video_id}: {video.processing_error}")
             return make_response(jsonify({
@@ -125,6 +133,7 @@ def retry_video(video_id: str):
 
         # Get existing video record
         video = Video.query.get(video_id)
+
         if not video:
             logger.warning(f"Video {video_id} not found for retry")
             return make_response(jsonify({'message': 'Video not found'}), 404)
@@ -138,15 +147,19 @@ def retry_video(video_id: str):
             logger.info(f"Video {video_id} already processed successfully")
             return return_cached_results(video)
         
+        if video.processing_status == ProcessingStatus.NO_TRANSCRIPT:
+            logger.info(f"Video {video_id} has no transcript available")
+            return make_response(jsonify({
+                'status': 'no_transcript',
+                'message': 'This video has no transcript available',
+            }), 200)
+        
         # Check retry limit (prevent infinite retries)
         if video.retry_count >= Config.MAX_RETRIES:
             logger.warning(f"Video {video_id} has exceeded maximum retry attempts ({Config.MAX_RETRIES})")
             return make_response(jsonify({
                 'message': f'Maximum retry attempts ({Config.MAX_RETRIES}) exceeded. Video processing has failed permanently.',
-                'error': video.processing_error,
                 'status': 'failed_permanently',
-                'retry_count': video.retry_count,
-                'last_retry_at': video.last_retry_at.isoformat() if video.last_retry_at else None
             }), 429)  # Too Many Requests
         
         # Reset video status for retry and increment retry count

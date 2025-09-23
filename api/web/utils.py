@@ -2,11 +2,11 @@
 import json
 import logging
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Optional
 from flask import jsonify, make_response
 import re
 import yt_dlp
-from youtube_transcript_api import YouTubeTranscriptApi
+from youtube_transcript_api import YouTubeTranscriptApi, NoTranscriptFound, TranscriptsDisabled, VideoUnavailable
 
 from studio.agent import graph
 from studio.types import InputState
@@ -31,18 +31,30 @@ def get_video_metadata(video_id: str) -> dict[str, Any]:
         return {'title': '', 'description': '', 'duration': 0}
 
 
-def get_transcript(video_id: str) -> list:
-    """Get transcript for YouTube video"""
+def get_transcript(video_id: str) -> tuple[list, Optional[str]]:
+    """Get transcript for YouTube video
+    
+    Returns:
+        tuple: (transcript_data, error_type)
+        - transcript_data: list of transcript segments if successful, empty list if no transcript
+        - error_type: None if successful, "no_transcript" if no transcript available, "error" for other issues
+    """
 
     try:
         transcript = YouTubeTranscriptApi() \
             .fetch(video_id, languages=['en'], preserve_formatting=False) \
             .to_raw_data()
 
-        return transcript
+        return transcript, None
+    except (NoTranscriptFound, TranscriptsDisabled) as e:
+        logger.info(f"No transcript available for video {video_id}: {e}")
+        return [], "no_transcript"
+    except VideoUnavailable as e:
+        logger.warning(f"Video unavailable for transcript {video_id}: {e}")
+        return [], "error"
     except Exception as e:
         logger.error(f"Error getting transcript for video {video_id}: {e}")
-        return []
+        return [], "error"
 
 
 def validate_video_id(video_id: str) -> bool:
@@ -108,33 +120,36 @@ def save_video_segments(video_id: str, segments: list) -> None:
             confidence=segment_data['confidence']
         )
         db.session.add(segment)
-    
-    db.session.commit()
 
+    db.session.commit()
 
 
 def return_cached_results(video: Video) -> dict:
     """Return cached results for successfully processed video"""
 
     segments = get_video_segments(video.id)
-    return jsonify({
+    return make_response(jsonify({
         'video_id': video.id,
         'segments': segments,
-        'metadata': {
-            'title': video.title,
-            'description': video.description,
-            'duration': video.duration
-        }
-    })
+    }), 200)
 
 
 def process_video(video: Video) -> dict:
     """Process video and return results"""
 
     # Get transcript
-    transcript = get_transcript(video.id)
+    transcript, error_type = get_transcript(video.id)
 
-    if not transcript:
+    if not transcript and error_type == "no_transcript":
+        video.processing_status = ProcessingStatus.NO_TRANSCRIPT
+        video.processing_error = "No transcript available for this video"
+        db.session.commit()
+        return make_response(jsonify({
+            'status': 'no_transcript',
+            'message': 'This video has no transcript available',
+        }), 200)
+
+    if not transcript and error_type == "error":
         video.processing_status = ProcessingStatus.FAILED
         video.processing_error = "Could not retrieve transcript"
         db.session.commit()
