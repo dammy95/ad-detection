@@ -181,8 +181,10 @@ def retry_video(video_id: str):
 
 
 if __name__ == '__main__':
+    # Railway provides PORT environment variable
+    port = int(os.getenv('PORT', Config.API_PORT))
     app.run(
         debug=Config.DEBUG,
-        host=Config.API_HOST,
-        port=Config.API_PORT
+        host='0.0.0.0',  # Railway requires 0.0.0.0
+        port=port
     )

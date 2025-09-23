@@ -22,7 +22,7 @@ COPY . .
 RUN useradd --create-home --shell /bin/bash app && chown -R app:app /app
 USER app
 
-# Expose port
+# Expose port (Railway will override with PORT env var)
 EXPOSE 5050
 
 # Set environment variables
@@ -34,5 +34,5 @@ ENV PYTHONPATH=/app
 HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
     CMD curl -f http://localhost:5050/health || exit 1
 
-# Run the application
-CMD ["python", "server.py"]
+# Run the application (Railway will set PORT env var)
+CMD ["sh", "-c", "python -m flask run --host=0.0.0.0 --port=${PORT:-5050}"]
