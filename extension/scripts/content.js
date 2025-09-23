@@ -376,10 +376,8 @@
     // If elements aren't ready, retry after a short delay
     if (!player || !bar) {
       if (maxRetries > 0) {
-        console.log('Video elements not ready, retrying marker rendering in 500ms...');
         setTimeout(() => renderMarkers(data, maxRetries - 1), 500);
       } else {
-        console.warn('Failed to render markers: video elements not found after retries');
       }
       return;
     }
@@ -387,7 +385,6 @@
     const layer = ensureMarkersLayer();
     if (!layer) {
       if (maxRetries > 0) {
-        console.log('Markers layer not ready, retrying in 500ms...');
         setTimeout(() => renderMarkers(data, maxRetries - 1), 500);
       }
       return;
@@ -398,10 +395,8 @@
     const duration = Number(player.duration || 0);
     if (!duration || !isFinite(duration)) {
       if (maxRetries > 0) {
-        console.log('Video duration not available, retrying in 500ms...');
         setTimeout(() => renderMarkers(data, maxRetries - 1), 500);
       } else {
-        console.warn('Failed to render markers: video duration not available');
       }
       return;
     }
@@ -782,7 +777,6 @@
       readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
         const cached = items[STORAGE_KEYS.cache(currentVideoId)];
         if (cached) {
-          console.log('Video metadata loaded, re-rendering markers');
           renderMarkers(cached);
         }
       });
@@ -797,7 +791,6 @@
       readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
         const cached = items[STORAGE_KEYS.cache(currentVideoId)];
         if (cached) {
-          console.log('Video can play, re-rendering markers');
           renderMarkers(cached);
         }
       });
@@ -812,7 +805,6 @@
       readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
         const cached = items[STORAGE_KEYS.cache(currentVideoId)];
         if (cached) {
-          console.log('Video duration changed, re-rendering markers');
           renderMarkers(cached);
         }
       });
@@ -839,7 +831,6 @@
     const observer = new MutationObserver((mutations) => {
       const progressBar = findProgressBar();
       if (progressBar && currentVideoId) {
-        console.log('Progress bar detected, attempting to render markers');
         readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
           const cached = items[STORAGE_KEYS.cache(currentVideoId)];
           if (cached) {

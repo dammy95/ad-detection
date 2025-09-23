@@ -14,7 +14,9 @@
       }
       
       .header {
-        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         margin-bottom: 16px;
         padding-bottom: 12px;
         border-bottom: 1px solid #e1e5e9;
@@ -159,30 +161,16 @@
         cursor: not-allowed;
       }
       
-      .toggle-section {
-        margin-bottom: 16px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid #e1e5e9;
-      }
-      
       .toggle-container {
         display: flex;
-        justify-content: center;
         align-items: center;
       }
       
       .toggle-label {
         display: flex;
         align-items: center;
-        gap: 12px;
         cursor: pointer;
         user-select: none;
-      }
-      
-      .toggle-text {
-        font-size: 14px;
-        font-weight: 500;
-        color: #1a1a1a;
       }
       
       .toggle-switch {
@@ -245,13 +233,9 @@
   </head>
   <body>
     <div class="header">
-      <h1>Ad Detector</h1>
-    </div>
-    
-    <div class="toggle-section">
+      <h1>Youtube Ad Detector</h1>
       <div class="toggle-container">
         <label class="toggle-label" for="ad-detection-toggle">
-          <span class="toggle-text">Ad Detection</span>
           <div class="toggle-switch">
             <input type="checkbox" id="ad-detection-toggle" class="toggle-input" checked>
             <span class="toggle-slider"></span>

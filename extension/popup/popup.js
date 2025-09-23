@@ -37,7 +37,6 @@ async function getCurrentVideoId() {
     
     return null;
   } catch (error) {
-    console.error('Error getting video ID:', error);
     return null;
   }
 }
@@ -54,7 +53,6 @@ async function getApiBase() {
     const result = await chrome.storage.sync.get(['apiBaseUrl']);
     return result.apiBaseUrl || DEFAULT_API_BASE;
   } catch (error) {
-    console.error('Error getting API base:', error);
     return DEFAULT_API_BASE;
   }
 }
@@ -68,7 +66,6 @@ async function getAdDetectionEnabled() {
     const result = await chrome.storage.local.get([STORAGE_KEY_AD_DETECTION]);
     return result[STORAGE_KEY_AD_DETECTION] !== false; // Default to true if not set
   } catch (error) {
-    console.error('Error getting ad detection state:', error);
     return true; // Default to enabled on error
   }
 }
@@ -81,7 +78,6 @@ async function setAdDetectionEnabled(enabled) {
   try {
     await chrome.storage.local.set({ [STORAGE_KEY_AD_DETECTION]: enabled });
   } catch (error) {
-    console.error('Error setting ad detection state:', error);
   }
 }
 
@@ -90,7 +86,10 @@ async function setAdDetectionEnabled(enabled) {
  */
 async function initializeToggle() {
   const toggle = document.getElementById('ad-detection-toggle');
-  if (!toggle) return;
+  if (!toggle) {
+    return;
+  }
+  
   
   // Set initial state
   const isEnabled = await getAdDetectionEnabled();
@@ -113,7 +112,6 @@ async function initializeToggle() {
         });
       }
     } catch (error) {
-      console.error('Error notifying content script:', error);
     }
     
     // Refresh the popup content to reflect the new state
@@ -165,7 +163,6 @@ async function fetchAdSegments(videoId) {
     
     return await response.json();
   } catch (error) {
-    console.error('Error fetching segments:', error);
     throw error;
   }
 }
@@ -209,7 +206,6 @@ async function retryVideo(videoId) {
     
     return await response.json();
   } catch (error) {
-    console.error('Error retrying video:', error);
     throw error;
   }
 }
@@ -226,7 +222,6 @@ async function getVideoTitle() {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     return tab.title || 'Unknown Video';
   } catch (error) {
-    console.error('Error getting video title:', error);
     return 'Unknown Video';
   }
 }
@@ -256,18 +251,14 @@ function renderContent(data, videoId, videoTitle, isEnabled = true) {
     `;
     return;
   }
-  
-  if (!data || !data.segments || data.segments.length === 0) {
+
+  // Check if segments array is empty (this is the only case for "no ads" message)
+  if (data && data.segments && data.segments.length === 0) {
     content.innerHTML = `
       <div class="no-ads">
         ✅ No sponsored segments detected in this video
       </div>
-      <button class="refresh-btn" id="refresh-btn">Refresh</button>
     `;
-    
-    // Add event listener for refresh button
-    const refreshBtn = document.getElementById('refresh-btn');
-    refreshBtn.addEventListener('click', refreshData);
     return;
   }
   
@@ -302,15 +293,12 @@ function renderContent(data, videoId, videoTitle, isEnabled = true) {
  * that allows the user to retry the operation.
  */
 function showError(message, videoId = null) {
-  console.log('showError called with:', { message, videoId });
   const content = document.getElementById('content');
   
   // Check if this is a failed video error
   const isFailedVideo = message && message.includes('Previous processing failed');
-  console.log('isFailedVideo:', isFailedVideo);
   
   if (isFailedVideo && videoId) {
-    console.log('Showing retry button for failed video');
     content.innerHTML = `
       <div class="error">${message}</div>
       <button class="refresh-btn" id="retry-btn">Retry Processing</button>
@@ -320,15 +308,11 @@ function showError(message, videoId = null) {
     const retryBtn = document.getElementById('retry-btn');
     if (retryBtn) {
       retryBtn.addEventListener('click', () => {
-        console.log('Retry button clicked');
         retryFailedVideo(videoId);
       });
-      console.log('Event listener added to retry button');
     } else {
-      console.error('Retry button not found');
     }
   } else {
-    console.log('Showing regular refresh button');
     content.innerHTML = `
       <div class="error">${message}</div>
       <button class="refresh-btn" id="refresh-btn">Try Again</button>
@@ -376,7 +360,6 @@ function showLoading(stage = 'initializing', isRetry = false) {
  * @param {string} videoId - Video ID to retry
  */
 async function retryFailedVideo(videoId) {
-  console.log('retryFailedVideo called with videoId:', videoId);
   showLoading('initializing', true);
   
   try {
@@ -392,7 +375,6 @@ async function retryFailedVideo(videoId) {
     
     renderContent(data, videoId, videoTitle);
   } catch (error) {
-    console.error('Error retrying video:', error);
     showError(error.message || 'Retry failed. Please try again.', videoId);
   }
 }
@@ -411,15 +393,6 @@ async function retryFailedVideo(videoId) {
  * Handles all error cases gracefully with user-friendly messages.
  */
 async function loadData() {
-  const isEnabled = await getAdDetectionEnabled();
-    
-  // If detection is disabled, show disabled message
-  if (!isEnabled) {
-    console.log('Detection is disabled, showing disabled message');
-    renderContent(null, videoId, videoTitle, false);
-    return;
-  }
-  
   showLoading('initializing');
   
   // Set up timeout
@@ -437,8 +410,14 @@ async function loadData() {
     }
     
     const videoTitle = await getVideoTitle();
-
+    const isEnabled = await getAdDetectionEnabled();
     
+    // If detection is disabled, show disabled message
+    if (!isEnabled) {
+      renderContent(null, videoId, videoTitle, false);
+      return;
+    }
+
     showLoading('processing');
     const data = await fetchAdSegments(videoId);
     
@@ -448,7 +427,6 @@ async function loadData() {
     
     renderContent(data, videoId, videoTitle, true);
   } catch (error) {
-    console.error('Error loading data:', error);
     const videoId = await getCurrentVideoId();
     showError(error.message || 'Failed to detect ads. Make sure the server is running.', videoId);
   } finally {
@@ -475,8 +453,13 @@ async function refreshData() {
  * This ensures the user sees relevant information immediately.
  */
 document.addEventListener('DOMContentLoaded', async () => {
-  await initializeToggle();
-  await loadData();
+  try {
+    await initializeToggle();
+    await loadData();
+  } catch (error) {
+    // Fallback: just load data without toggle
+    await loadData();
+  }
 });
 
 // Make functions globally accessible for debugging
