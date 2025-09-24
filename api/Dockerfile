@@ -34,5 +34,5 @@ ENV PYTHONPATH=/app
 HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
     CMD curl -f http://localhost:5050/health || exit 1
 
-# Run the application (Railway will set PORT env var)
-CMD ["sh", "-c", "python -m flask run --host=0.0.0.0 --port=${PORT:-5050}"]
+# Run the application with Gunicorn (production WSGI server)
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-5050} --workers 2 --timeout 120 web.server:app"]
