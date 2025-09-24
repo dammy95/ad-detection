@@ -34,5 +34,9 @@ ENV PYTHONPATH=/app
 HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
     CMD curl -f http://localhost:5050/health || exit 1
 
-# Run the application with Gunicorn (production WSGI server)
-CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-5050} --workers 2 --timeout 120 web.server:app"]
+# Create startup script
+COPY start.sh /app/start.sh
+RUN chmod +x /app/start.sh
+
+# Run the application with automated migrations
+CMD ["/app/start.sh"]
