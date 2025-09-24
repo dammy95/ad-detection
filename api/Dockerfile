@@ -35,4 +35,4 @@ HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
     CMD curl -f http://localhost:5050/health || exit 1
 
 # Run the application with automated migrations
-CMD ["sh", "-c", "cd migrations && PYTHONPATH=/app alembic upgrade head && cd .. && gunicorn --bind 0.0.0.0:${PORT:-5050} --workers 2 --timeout 120 web.server:app"]
+CMD ["sh", "-c", "cd migrations && alembic upgrade head && cd .. && gunicorn --bind 0.0.0.0:${PORT:-5050} --workers 2 --timeout 120 web.server:app"]
