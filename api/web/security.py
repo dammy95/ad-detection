@@ -31,6 +31,10 @@ def validate_extension_request() -> tuple[bool, Optional[str]]:
     
     # 1. Validate X-Extension-ID header (Extension ID)
     extension_id = request.headers.get('X-Extension-ID')
+    
+    # Debug: Log all headers to see what's being received
+    logger.info(f"Received headers: {dict(request.headers)}")
+    
     if not extension_id:
         return False, "Missing X-Extension-ID header"
     
