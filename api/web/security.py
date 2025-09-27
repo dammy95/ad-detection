@@ -29,17 +29,10 @@ def validate_extension_request() -> tuple[bool, Optional[str]]:
     
     config = _get_extension_config()
     
-    # 1. Validate Origin header (Extension ID)
-    origin = request.headers.get('Origin')
-    if not origin:
-        return False, "Missing Origin header"
-
-    # Check if origin is from a Chrome extension
-    if not origin.startswith('chrome-extension://'):
-        return False, "Invalid origin: not from Chrome extension"
-    
-    # Extract extension ID from origin
-    extension_id = origin.replace('chrome-extension://', '')
+    # 1. Validate X-Extension-ID header (Extension ID)
+    extension_id = request.headers.get('X-Extension-ID')
+    if not extension_id:
+        return False, "Missing X-Extension-ID header"
     
     # Validate extension ID is authorized
     if not _is_extension_authorized(extension_id, config):
