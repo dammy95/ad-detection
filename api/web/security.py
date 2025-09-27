@@ -29,23 +29,25 @@ def validate_extension_request() -> tuple[bool, Optional[str]]:
     
     config = _get_extension_config()
     
-    # 1. Validate X-Extension-ID header (Extension ID)
-    extension_id = request.headers.get('X-Extension-ID')
-    
-    # Debug: Log all headers to see what's being received
-    logger.info(f"Received headers: {dict(request.headers)}")
+    # 1. Validate X-Extension-Id header (Extension Id)
+    extension_id = request.headers.get('X-Extension-Id')
     
     if not extension_id:
-        return False, "Missing X-Extension-ID header"
+        return False, "Missing X-Extension-Id header"
     
-    # Validate extension ID is authorized
+    # Validate extension Id is authorized
     if not _is_extension_authorized(extension_id, config):
-        return False, f"Extension ID not authorized: {extension_id}"
+        return False, f"Extension Id not authorized: {extension_id}"
     
-    # 2. Validate User-Agent header
+    # 2. Validate User-Agent header (more flexible for browser overrides)
     user_agent = request.headers.get('User-Agent', '')
-    if not user_agent or config['user_agent'] not in user_agent:
-        return False, f"Invalid User-Agent: expected {config['user_agent']}"
+    if not user_agent:
+        return False, "Missing User-Agent header"
+    
+    # For Chrome extensions, the browser may override the User-Agent, so we'll be more flexible
+    # Just check that it's a Chrome browser (which extensions require)
+    if 'Chrome' not in user_agent:
+        return False, f"Invalid User-Agent: expected Chrome browser, got {user_agent[:50]}..."
     
     # 3. Additional security checks
     if not _validate_request_headers():
