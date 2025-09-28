@@ -32,6 +32,10 @@ def validate_extension_request() -> tuple[bool, Optional[str]]:
     # 1. Validate X-Extension-Id header (Extension Id)
     extension_id = request.headers.get('X-Extension-Id')
     
+    # Debug: Log all headers to see what's being received
+    logger.info(f"All headers: {dict(request.headers)}")
+    logger.info(f"X-Extension-Id header value: {extension_id}")
+    
     if not extension_id:
         return False, "Missing X-Extension-Id header"
     
@@ -66,11 +70,10 @@ def _validate_request_headers() -> bool:
     """
     
     # Check for suspicious headers that might indicate non-extension requests
+    # Note: X-Forwarded-For, X-Real-IP, X-Forwarded-Proto are normal from load balancers
     suspicious_headers = [
-        'X-Forwarded-For',
-        'X-Real-IP', 
         'CF-Connecting-IP',  # Cloudflare
-        'X-Forwarded-Proto'
+        'X-Forwarded-Host'  # Potentially suspicious
     ]
     
     for header in suspicious_headers:
