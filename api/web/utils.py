@@ -189,3 +189,10 @@ def process_video(video: Video) -> dict:
         video.processing_error = str(e)
         db.session.commit()
         return make_response(jsonify({'error': 'Processing failed'}), 500)
+    except BaseException as e:
+        # Catch system-level exceptions like SystemExit, KeyboardInterrupt, etc.
+        logger.error(f"System-level exception in agent processing for video {video.id}: {e}")
+        video.processing_status = ProcessingStatus.FAILED
+        video.processing_error = f"System error: {str(e)}"
+        db.session.commit()
+        return make_response(jsonify({'error': 'System processing failed'}), 500)
