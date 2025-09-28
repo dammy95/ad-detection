@@ -21,8 +21,7 @@ class Config:
     OPENAI_TEMPERATURE = float(os.getenv('OPENAI_TEMPERATURE', '0.0'))
     
     # Security Configuration
-    ALLOWED_ORIGINS = os.getenv('ALLOWED_ORIGINS', 'http://localhost:3000,http://localhost:5050').split(',')
-    CORS_ORIGINS = os.getenv('CORS_ORIGINS', '*').split(',')
+    ALLOWED_ORIGINS = os.getenv('ALLOWED_ORIGINS', '').split(',')
     
     # Extension Security Configuration
     EXTENSION_ID = os.getenv('EXTENSION_ID', '')
@@ -73,6 +72,9 @@ class Config:
             # Add Chrome extension origin if configured
             if cls.EXTENSION_ID:
                 allowed.append(f"chrome-extension://{cls.EXTENSION_ID}")
+            # Always include YouTube for content script access
+            if 'https://www.youtube.com' not in allowed:
+                allowed.append('https://www.youtube.com')
             return allowed
         return ['*']  # Allow all in development
 
