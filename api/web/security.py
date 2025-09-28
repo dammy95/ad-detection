@@ -135,6 +135,12 @@ def security_middleware():
         logger.warning("Security validation skipped for development request")
         return None
     
+    # Skip security for requests from YouTube (content script context)
+    origin = request.headers.get('Origin', '')
+    if origin == 'https://www.youtube.com':
+        logger.info("Security validation skipped for YouTube content script request")
+        return None
+    
     # Validate the request
     is_valid, error_msg = validate_extension_request()
     

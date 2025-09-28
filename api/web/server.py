@@ -55,7 +55,7 @@ def add_security_headers(response):
     # Add CORS headers for extension
     response.headers['Access-Control-Allow-Origin'] = request.headers.get('Origin', '')
     response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
-    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, X-Extension-Id, User-Agent'
+    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, X-Extension-Id'
     response.headers['Access-Control-Allow-Credentials'] = 'false'
     
     return response
@@ -65,17 +65,6 @@ def add_security_headers(response):
 def health_check():
     """Health check endpoint"""
     return jsonify({'status': 'healthy'})
-
-
-@app.route('/detect-ads/<video_id>/', methods=['OPTIONS'])
-def detect_ads_options(video_id: str):
-    """Handle CORS preflight requests for detect-ads endpoint"""
-    response = make_response('', 200)
-    response.headers['Access-Control-Allow-Origin'] = request.headers.get('Origin', '')
-    response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
-    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, X-Extension-Id, User-Agent'
-    response.headers['Access-Control-Allow-Credentials'] = 'false'
-    return response
 
 
 @app.route('/detect-ads/<video_id>/', methods=['GET'])
@@ -126,17 +115,6 @@ def detect_ads(video_id: str):
     except Exception as e:
         logger.error(f"Error in detect_ads for video {video_id}: {e}", exc_info=True)
         return make_response(jsonify({'message': 'Internal server error'}), 500)
-
-
-@app.route('/retry/<video_id>/', methods=['OPTIONS'])
-def retry_video_options(video_id: str):
-    """Handle CORS preflight requests for retry endpoint"""
-    response = make_response('', 200)
-    response.headers['Access-Control-Allow-Origin'] = request.headers.get('Origin', '')
-    response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
-    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, X-Extension-Id, User-Agent'
-    response.headers['Access-Control-Allow-Credentials'] = 'false'
-    return response
 
 
 @app.route('/retry/<video_id>/', methods=['POST'])
