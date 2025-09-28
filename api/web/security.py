@@ -70,10 +70,9 @@ def _validate_request_headers() -> bool:
     """
     
     # Check for suspicious headers that might indicate non-extension requests
-    # Note: X-Forwarded-For, X-Real-IP, X-Forwarded-Proto are normal from load balancers
+    # Note: X-Forwarded-For, X-Real-IP, X-Forwarded-Proto, X-Forwarded-Host are normal from load balancers
     suspicious_headers = [
         'CF-Connecting-IP',  # Cloudflare
-        'X-Forwarded-Host'  # Potentially suspicious
     ]
     
     for header in suspicious_headers:
