@@ -47,6 +47,10 @@ class Config:
     DATABASE_URL = os.getenv('DATABASE_URL', 'postgresql://ad_detection_user:ad_detection_password@localhost:5432/ad_detection')
     SQLALCHEMY_DATABASE_URI = DATABASE_URL
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    # Webshare Configuration
+    WEBSHARE_PROXY_USERNAME = os.getenv('WEBSHARE_PROXY_USERNAME', '')
+    WEBSHARE_PROXY_PASSWORD = os.getenv('WEBSHARE_PROXY_PASSWORD', '')
     
     @classmethod
     def is_production(cls) -> bool:

@@ -7,12 +7,31 @@ from flask import jsonify, make_response
 import re
 import yt_dlp
 from youtube_transcript_api import YouTubeTranscriptApi, NoTranscriptFound, TranscriptsDisabled, VideoUnavailable
+from youtube_transcript_api.proxies import WebshareProxyConfig
 
 from studio.agent import graph
 from studio.types import InputState
 from web.models import db, Video, AdSegment, ProcessingStatus
+from config import Config
 
 logger = logging.getLogger(__name__)
+
+
+def get_ytt_api():
+    """Get YouTube Transcript API instance with proxy configuration"""
+    # Check if proxy credentials are available
+    if Config.WEBSHARE_PROXY_USERNAME and Config.WEBSHARE_PROXY_PASSWORD:
+        try:
+            proxy_config = WebshareProxyConfig(
+                proxy_username=Config.WEBSHARE_PROXY_USERNAME,
+                proxy_password=Config.WEBSHARE_PROXY_PASSWORD,
+            )
+            return YouTubeTranscriptApi(proxy_config=proxy_config)
+        except Exception as e:
+            logger.warning(f"Failed to configure proxy, falling back to direct connection: {e}")
+    
+    # Fallback to direct connection
+    return YouTubeTranscriptApi()
 
 
 def get_video_metadata(video_id: str) -> dict[str, Any]:
@@ -41,7 +60,8 @@ def get_transcript(video_id: str) -> tuple[list, Optional[str]]:
     """
 
     try:
-        transcript = YouTubeTranscriptApi() \
+        ytt_api = get_ytt_api()
+        transcript = ytt_api \
             .fetch(video_id, languages=['en'], preserve_formatting=False) \
             .to_raw_data()
 
