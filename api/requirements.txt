@@ -14,3 +14,5 @@ flask-sqlalchemy>=3.0.0
 flask-migrate>=4.0.0
 psycopg2-binary>=2.9.0
 gunicorn>=21.2.0
+celery>=5.5.3
+redis>=6.4.0

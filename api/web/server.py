@@ -9,6 +9,7 @@ from flask_migrate import Migrate
 from config import Config
 from web.models import db, Video, ProcessingStatus
 from web.security import security_middleware, log_security_event
+from celery_app import celery_init_app
 
 from web.utils import get_or_create_video, return_cached_results, process_video, validate_video_id
 
@@ -26,9 +27,15 @@ logger = logging.getLogger(__name__)
 app = Flask(__name__)
 app.config.from_object(Config)
 
+# Add Celery configuration to Flask config
+app.config['CELERY'] = Config.get_celery_config()
+
 # Initialize database
 db.init_app(app)
 migrate = Migrate(app, db)
+
+# Initialize Celery
+celery_app = celery_init_app(app)
 
 CORS(app, origins=Config.get_allowed_hosts())  # Enable CORS with configurable origins
 

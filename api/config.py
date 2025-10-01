@@ -48,6 +48,40 @@ class Config:
     SQLALCHEMY_DATABASE_URI = DATABASE_URL
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
+    # Redis Configuration
+    REDIS_URL = os.getenv('REDIS_URL', 'redis://localhost:6379/0')
+    
+    # Celery Configuration
+    CELERY_TASK_TIME_LIMIT = int(os.getenv('CELERY_TASK_TIME_LIMIT', '1800'))  # 30 minutes
+    CELERY_TASK_SOFT_TIME_LIMIT = int(os.getenv('CELERY_TASK_SOFT_TIME_LIMIT', '1500'))  # 25 minutes
+    CELERY_WORKER_CONCURRENCY = int(os.getenv('CELERY_WORKER_CONCURRENCY', '1'))  # Single worker for memory efficiency
+    
+    @classmethod
+    def get_celery_config(cls) -> dict:
+        """Get Celery configuration dictionary"""
+        return {
+            'broker_url': cls.REDIS_URL,
+            'result_backend': cls.REDIS_URL,
+            'task_ignore_result': True,  # Ignore results by default for performance
+            'task_serializer': 'json',
+            'accept_content': ['json'],
+            'result_serializer': 'json',
+            'timezone': 'UTC',
+            'enable_utc': True,
+            'task_track_started': True,
+            'task_time_limit': cls.CELERY_TASK_TIME_LIMIT,
+            'task_soft_time_limit': cls.CELERY_TASK_SOFT_TIME_LIMIT,
+            'worker_prefetch_multiplier': 1,  # Process one task at a time for memory efficiency
+            'task_acks_late': True,  # Acknowledge tasks after completion
+            'worker_disable_rate_limits': True,
+            'task_reject_on_worker_lost': True,
+            'result_expires': 3600,  # Results expire after 1 hour
+            'task_routes': {
+                'process_video_task': {'queue': 'video_processing'},
+                'retry_video_task': {'queue': 'video_retry'},
+            }
+        }
+
     # Webshare Configuration
     WEBSHARE_PROXY_USERNAME = os.getenv('WEBSHARE_PROXY_USERNAME', '')
     WEBSHARE_PROXY_PASSWORD = os.getenv('WEBSHARE_PROXY_PASSWORD', '')
