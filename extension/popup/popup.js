@@ -12,74 +12,11 @@
  * - Provides refresh functionality
  * - Handles error states and loading states
  */
-const DEFAULT_API_BASE = "http://localhost:5050";
-const STORAGE_KEY_AD_DETECTION = "adDetectionEnabled";
 
-/**
- * Extracts YouTube video ID from the currently active tab
- * @returns {Promise<string|null>} Video ID if found, null otherwise
- * 
- * Checks if the current tab is a YouTube video page and extracts the video ID
- * from the URL. Supports both regular videos (/watch?v=) and Shorts (/shorts/).
- */
-async function getCurrentVideoId() {
-  try {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    
-    if (!tab.url || !tab.url.includes('youtube.com')) {
-      return null;
-    }
-    
-    const url = new URL(tab.url);
-    if (url.pathname.startsWith('/watch')) {
-      return url.searchParams.get('v');
-    }
-    
-    return null;
-  } catch (error) {
-    return null;
-  }
-}
 
-/**
- * Retrieves the API base URL from Chrome extension storage
- * @returns {Promise<string>} API base URL, falls back to default if not configured
- * 
- * Reads the stored API base URL from chrome.storage.sync. If no URL is stored
- * or an error occurs, returns the default localhost URL.
- */
-async function getApiBase() {
-  try {
-    const result = await chrome.storage.sync.get(['apiBaseUrl']);
-    return result.apiBaseUrl || DEFAULT_API_BASE;
-  } catch (error) {
-    return DEFAULT_API_BASE;
-  }
-}
+// Import shared utilities
+const Utils = window.AdDetectorUtils;
 
-/**
- * Gets the ad detection enabled state from storage
- * @returns {Promise<boolean>} True if enabled, false if disabled, defaults to true
- */
-async function getAdDetectionEnabled() {
-  try {
-    const result = await chrome.storage.local.get([STORAGE_KEY_AD_DETECTION]);
-    return result[STORAGE_KEY_AD_DETECTION] !== false; // Default to true if not set
-  } catch (error) {
-    return true; // Default to enabled on error
-  }
-}
-
-/**
- * Sets the ad detection enabled state in storage
- * @param {boolean} enabled - Whether to enable ad detection
- */
-async function setAdDetectionEnabled(enabled) {
-  try {
-    await chrome.storage.local.set({ [STORAGE_KEY_AD_DETECTION]: enabled });
-  } catch (error) {
-  }
-}
 
 /**
  * Initializes the toggle state and sets up event listeners
@@ -89,16 +26,15 @@ async function initializeToggle() {
   if (!toggle) {
     return;
   }
-  
-  
+
   // Set initial state
-  const isEnabled = await getAdDetectionEnabled();
+  const isEnabled = await Utils.getAdDetectionEnabled();
   toggle.checked = isEnabled;
   
   // Add event listener for toggle changes
   toggle.addEventListener('change', async (e) => {
     const enabled = e.target.checked;
-    await setAdDetectionEnabled(enabled);
+    await Utils.setAdDetectionEnabled(enabled);
     
     // Notify content script of the change
     try {
@@ -117,122 +53,6 @@ async function initializeToggle() {
     // Refresh the popup content to reflect the new state
     await refreshData();
   });
-}
-
-/**
- * Fetches sponsored segment data from the API server
- * @param {string} videoId - YouTube video ID to fetch data for
- * @returns {Promise<Object>} Segment data containing array of sponsored segments
- * @throws {Error} When API request fails or server returns error
- * 
- * Makes HTTP GET request to the ad detection API endpoint. The response
- * should contain a segments array with sponsored content information.
- * Includes security headers for API authentication.
- */
-async function fetchAdSegments(videoId) {
-  try {
-    const apiBase = await getApiBase();
-    const url = `${apiBase.replace(/\/$/, "")}/detect-ads/${videoId}/`;
-    
-    const response = await fetch(url, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        'User-Agent': 'YouTubeAdDetector-Extension/1.0',
-        'X-Extension-ID': chrome.runtime.id
-      },
-      credentials: 'omit'  // Don't send cookies
-    });
-    
-    if (!response.ok) {
-      // Try to get error details from response
-      let errorMessage = `Server error: ${response.status}`;
-      try {
-        const errorData = await response.json();
-        if (errorData.message) {
-          errorMessage = errorData.message;
-        }
-      } catch (_) {
-        // Ignore JSON parsing errors
-      }
-      
-      const error = new Error(errorMessage);
-      error.status = response.status;
-      throw error;
-    }
-    
-    const data = await response.json();
-    
-    // Check if this is a "no transcript" response
-    if (data.status === 'no_transcript') {
-      const noTranscriptError = new Error('NO_TRANSCRIPT');
-      noTranscriptError.data = data;
-      throw noTranscriptError;
-    }
-    
-    return data;
-  } catch (error) {
-    throw error;
-  }
-}
-
-/**
- * Retries processing a failed video
- * @param {string} videoId - YouTube video ID to retry
- * @returns {Promise<Object>} Segment data from retry
- * @throws {Error} When retry request fails
- */
-async function retryVideo(videoId) {
-  try {
-    const apiBase = await getApiBase();
-    const url = `${apiBase.replace(/\/$/, "")}/retry/${videoId}/`;
-    
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'User-Agent': 'YouTubeAdDetector-Extension/1.0',
-        'X-Extension-ID': chrome.runtime.id
-      },
-      credentials: 'omit'  // Don't send cookies
-    });
-    
-    if (!response.ok) {
-      let errorMessage = `Retry failed: ${response.status}`;
-      try {
-        const errorData = await response.json();
-        if (errorData.message) {
-          errorMessage = errorData.message;
-        }
-      } catch (_) {
-        // Ignore JSON parsing errors
-      }
-      
-      const error = new Error(errorMessage);
-      error.status = response.status;
-      throw error;
-    }
-    
-    return await response.json();
-  } catch (error) {
-    throw error;
-  }
-}
-
-/**
- * Retrieves the title of the current YouTube video from the active tab
- * @returns {Promise<string>} Video title or 'Unknown Video' if unavailable
- * 
- * Gets the tab title from the currently active tab. YouTube typically
- * includes the video title in the page title.
- */
-async function getVideoTitle() {
-  try {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    return tab.title || 'Unknown Video';
-  } catch (error) {
-    return 'Unknown Video';
-  }
 }
 
 /**
@@ -261,8 +81,18 @@ function renderContent(data, videoId, videoTitle, isEnabled = true) {
     return;
   }
 
+  // Validate data structure first
+  if (!data || typeof data !== 'object') {
+    content.innerHTML = `
+      <div class="error">
+        Invalid data received from server. Please try again.
+      </div>
+    `;
+    return;
+  }
+  
   // Check if segments array is empty (this is the only case for "no ads" message)
-  if (data && data.segments && data.segments.length === 0) {
+  if (data.segments && Array.isArray(data.segments) && data.segments.length === 0) {
     content.innerHTML = `
       <div class="no-ads">
         ✅ No sponsored segments detected in this video
@@ -271,8 +101,21 @@ function renderContent(data, videoId, videoTitle, isEnabled = true) {
     return;
   }
   
-  // Extract unique brands
-  const brands = [...new Set(data.segments.map(seg => seg.brand || seg.label || "sponsored").filter(Boolean))];
+  // Validate segments array exists and is an array
+  if (!data.segments || !Array.isArray(data.segments)) {
+    content.innerHTML = `
+      <div class="error">
+        No segment data available. The video may not have been processed yet.
+      </div>
+    `;
+    return;
+  }
+  
+  // Extract unique brands with additional safety checks
+  const brands = [...new Set(data.segments
+    .filter(seg => seg && typeof seg === 'object') // Filter out null/undefined segments
+    .map(seg => seg.brand || seg.label || "sponsored")
+    .filter(Boolean))];
   
   const brandsHtml = brands.map(brand => 
     `<li class="brand-item">${brand}</li>`
@@ -312,6 +155,34 @@ function showNoTranscript(data, videoId) {
       </div>
     </div>
   `;
+}
+
+/**
+ * Displays a "video is being processed" message in the popup
+ * @param {Object} data - Response data containing processing info
+ * @param {string} videoId - Video ID
+ * 
+ * Shows a specific message when a video is currently being processed by the server.
+ */
+function showProcessing(data, videoId) {
+  const content = document.getElementById('content');
+  
+  content.innerHTML = `
+    <div class="processing">
+      <div class="loading-spinner"></div>
+      <div class="processing-message">Video is being analyzed...</div>
+      <div class="processing-explanation">
+        This video is currently being processed for sponsored content. This may take a few minutes.
+      </div>
+      <button class="refresh-btn" id="refresh-btn">Check Again</button>
+    </div>
+  `;
+  
+  // Add event listener for refresh button
+  const refreshBtn = document.getElementById('refresh-btn');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', refreshData);
+  }
 }
 
 /**
@@ -394,10 +265,10 @@ async function retryFailedVideo(videoId) {
   
   try {
     showLoading('fetching', true);
-    const videoTitle = await getVideoTitle();
+    const videoTitle = await Utils.getVideoTitle();
     
     showLoading('processing', true);
-    const data = await retryVideo(videoId);
+    const data = await Utils.retryVideo(videoId);
     
     showLoading('finalizing', true);
     // Small delay to show finalizing stage
@@ -432,15 +303,15 @@ async function loadData() {
   
   try {
     showLoading('fetching');
-    const videoId = await getCurrentVideoId();
+    const videoId = await Utils.getCurrentVideoId();
     
     if (!videoId) {
       showError('Please navigate to a YouTube video to detect ads');
       return;
     }
     
-    const videoTitle = await getVideoTitle();
-    const isEnabled = await getAdDetectionEnabled();
+    const videoTitle = await Utils.getVideoTitle();
+    const isEnabled = await Utils.getAdDetectionEnabled();
     
     // If detection is disabled, show disabled message
     if (!isEnabled) {
@@ -449,19 +320,27 @@ async function loadData() {
     }
 
     showLoading('processing');
-    const data = await fetchAdSegments(videoId);
+    const data = await Utils.fetchAdSegments(videoId);
     
     showLoading('finalizing');
     // Small delay to show finalizing stage
     await new Promise(resolve => setTimeout(resolve, 300));
     
+    // Check if data indicates a failed processing state
+    if (data && data.error && data.message && data.message.includes('Previous processing failed')) {
+      showError(data.message, videoId);
+      return;
+    }
+    
     renderContent(data, videoId, videoTitle, true);
   } catch (error) {
-    const videoId = await getCurrentVideoId();
+    const videoId = await Utils.getCurrentVideoId();
     
     // Handle no transcript case specially
     if (error.message === 'NO_TRANSCRIPT') {
       showNoTranscript(error.data, videoId);
+    } else if (error.message === 'PROCESSING') {
+      showProcessing(error.data, videoId);
     } else {
       showError(error.message || 'Failed to detect ads. Make sure the server is running.', videoId);
     }

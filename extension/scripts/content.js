@@ -12,16 +12,8 @@
  * - Implements caching with ETag support for efficient data fetching
  */
 (function () {
-  /** Default API base URL for the ad detection server */
-  const DEFAULT_API_BASE = "http://localhost:5050";
-  
-  /** Storage key generators for Chrome extension storage */
-  const STORAGE_KEYS = {
-    apiBase: "apiBaseUrl",
-    cache: (videoId) => `cache:${videoId}`,
-    etag: (videoId) => `etag:${videoId}`,
-    adDetection: "adDetectionEnabled",
-  };
+  // Import shared utilities
+  const Utils = window.AdDetectorUtils;
 
   /** Configuration constants */
   const MARKER_MIN_WIDTH_SECONDS = 0.25;
@@ -39,190 +31,6 @@
   /** Request ID counter for handling race conditions */
   let currentRequestId = 0;
 
-  // ============================================================================
-  // URL & Navigation Utilities
-  // ============================================================================
-
-  /**
-   * Extracts YouTube video ID from various URL formats
-   * @param {string} url - The URL to parse
-   * @returns {string|null} The video ID if found, null otherwise
-   * 
-   * Supported formats:
-   * - /watch?v=VIDEO_ID (standard videos)
-   * - /shorts/VIDEO_ID (YouTube Shorts - currently disabled)
-   */
-  function getVideoIdFromUrl(url) {
-    try {
-      const u = new URL(url);
-      if (u.hostname.endsWith("youtube.com")) {
-        if (u.pathname.startsWith("/watch")) {
-          return u.searchParams.get("v");
-        }
-      }
-      return null;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  /**
-   * Debounces a function to prevent excessive calls
-   * @param {Function} fn - The function to debounce
-   * @param {number} ms - Delay in milliseconds
-   * @returns {Function} Debounced function
-   * 
-   * Used to prevent excessive API calls during rapid navigation or user interactions.
-   * The function will only execute after the specified delay has passed without new calls.
-   */
-  function debounce(fn, ms) {
-    let t;
-    return (...args) => {
-      clearTimeout(t);
-      t = setTimeout(() => fn(...args), ms);
-    };
-  }
-
-  // ============================================================================
-  // Storage & API Functions
-  // ============================================================================
-
-  /**
-   * Reads data from Chrome extension sync storage (for user settings)
-   * @param {string|string[]} keys - Storage keys to read
-   * @returns {Promise<Object>} Promise resolving to storage data
-   */
-  function readSyncStorage(keys) {
-    return new Promise((resolve) => {
-      chrome.storage.sync.get(keys, (items) => resolve(items || {}));
-    });
-  }
-
-  /**
-   * Writes data to Chrome extension sync storage (for user settings)
-   * @param {Object} obj - Object containing key-value pairs to store
-   * @returns {Promise<void>} Promise that resolves when storage is complete
-   */
-  function writeSyncStorage(obj) {
-    return new Promise((resolve) => {
-      chrome.storage.sync.set(obj, () => resolve());
-    });
-  }
-
-  /**
-   * Reads data from Chrome extension local storage (for toggle state)
-   * @param {string|string[]} keys - Storage keys to read
-   * @returns {Promise<Object>} Promise resolving to storage data
-   */
-  function readLocalStorage(keys) {
-    return new Promise((resolve) => {
-      chrome.storage.local.get(keys, (items) => resolve(items || {}));
-    });
-  }
-
-  /**
-   * Writes data to Chrome extension local storage (for toggle state)
-   * @param {Object} obj - Object containing key-value pairs to store
-   * @returns {Promise<void>} Promise that resolves when storage is complete
-   */
-  function writeLocalStorage(obj) {
-    return new Promise((resolve) => {
-      chrome.storage.local.set(obj, () => resolve());
-    });
-  }
-
-  /**
-   * Gets the API base URL from storage or returns default
-   * @param {Object} items - Storage items object
-   * @returns {string} API base URL
-   */
-  function getApiBase(items) {
-    return (items && items[STORAGE_KEYS.apiBase]) || DEFAULT_API_BASE;
-  }
-
-  /**
-   * Checks if ad detection is enabled
-   * @param {Object} items - Storage items object
-   * @returns {boolean} True if enabled, false if disabled, defaults to true
-   */
-  function isAdDetectionEnabled(items) {
-    return items && items[STORAGE_KEYS.adDetection] !== false;
-  }
-
-  /**
-   * Fetches sponsored segment data for a video with caching support
-   * @param {string} videoId - YouTube video ID
-   * @returns {Promise<{data: Object, fromCache: boolean}>} Segment data and cache status
-   * 
-   * Implements HTTP caching with ETag support:
-   * - Uses If-None-Match header for conditional requests
-   * - Falls back to cached data on network errors or 304 responses
-   * - Updates cache and ETag on successful responses
-   * - Returns both data and whether it came from cache
-   * - Includes security headers for API authentication
-   */
-  async function fetchSegments(videoId) {
-    const syncItems = await readSyncStorage([STORAGE_KEYS.apiBase]);
-    const localItems = await readLocalStorage([STORAGE_KEYS.etag(videoId), STORAGE_KEYS.cache(videoId)]);
-    const items = { ...syncItems, ...localItems };
-
-    const apiBase = getApiBase(items);
-    const etag = items[STORAGE_KEYS.etag(videoId)];
-
-    const url = `${apiBase.replace(/\/$/, "")}/detect-ads/${videoId}/`;
-    const headers = {
-      'User-Agent': 'YouTubeAdDetector-Extension/1.0',
-      'X-Extension-ID': chrome.runtime.id,
-      'Content-Type': 'application/json'
-    };
-    if (etag) headers["If-None-Match"] = etag;
-
-    let resp;
-    try {
-      resp = await fetch(url, { 
-        headers, 
-        cache: "no-store",
-        credentials: 'omit'  // Don't send cookies
-      });
-    } catch (e) {
-      const cached = items[STORAGE_KEYS.cache(videoId)];
-      if (cached) return { data: cached, fromCache: true };
-      throw e;
-    }
-
-    if (resp.status === 304) {
-      const cached = items[STORAGE_KEYS.cache(videoId)];
-      if (cached) return { data: cached, fromCache: true };
-    }
-
-    if (!resp.ok) {
-      const cached = items[STORAGE_KEYS.cache(videoId)];
-      if (cached) return { data: cached, fromCache: true };
-      
-      // Try to get error details from response
-      let errorMessage = `Server error ${resp.status}`;
-      try {
-        const errorData = await resp.json();
-        if (errorData.message) {
-          errorMessage = errorData.message;
-        }
-      } catch (_) {
-        // Ignore JSON parsing errors
-      }
-      
-      const error = new Error(errorMessage);
-      error.status = resp.status;
-      throw error;
-    }
-
-    const data = await resp.json();
-    const newEtag = resp.headers.get("ETag");
-    await writeLocalStorage({
-      [STORAGE_KEYS.cache(videoId)]: data,
-      ...(newEtag ? { [STORAGE_KEYS.etag(videoId)]: newEtag } : {}),
-    });
-    return { data, fromCache: false };
-  }
 
   // ============================================================================
   // DOM & UI Management
@@ -258,11 +66,7 @@
     container.appendChild(header);
     container.appendChild(list);
 
-    const style = document.createElement("link");
-    style.rel = "stylesheet";
-    style.href = chrome.runtime.getURL("popup/styles.css");
-
-    shadow.appendChild(style);
+    // CSS is already injected by the manifest, no need to load it dynamically
     shadow.appendChild(container);
 
     document.body.appendChild(overlayRoot);
@@ -279,22 +83,7 @@
     overlayRoot = null;
   }
 
-  /**
-   * Formats seconds into MM:SS time format
-   * @param {number} seconds - Time in seconds
-   * @returns {string} Formatted time string (e.g., "2:05")
-   * 
-   * Handles edge cases:
-   * - Negative values are clamped to 0
-   * - Seconds are zero-padded to 2 digits
-   * - Minutes can be any length
-   */
-  function fmtTime(seconds) {
-    const s = Math.max(0, Math.floor(seconds));
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return `${m}:${r.toString().padStart(2, "0")}`;
-  }
+  // fmtTime is now provided by Utils.formatTime
 
   /**
    * Finds the YouTube video player element
@@ -565,7 +354,7 @@
       const times = document.createElement("div");
       times.className = "row-times";
 
-      times.textContent = `${fmtTime(start)}–${fmtTime(end)}`;
+      times.textContent = `${Utils.formatTime(start)}–${Utils.formatTime(end)}`;
 
       row.appendChild(title);
       row.appendChild(times);
@@ -637,16 +426,16 @@
     renderLoading('initializing', true);
     
     try {
-      const items = await readSyncStorage([STORAGE_KEYS.apiBase]);
-      const apiBase = getApiBase(items);
+      const items = await Utils.readSyncStorage([Utils.STORAGE_KEYS.apiBase]);
+      const apiBase = Utils.getApiBase(items);
       const url = `${apiBase.replace(/\/$/, "")}/retry/${videoId}/`;
       
       const response = await fetch(url, {
         method: 'POST',
         headers: {
           'User-Agent': 'YouTubeAdDetector-Extension/1.0',
-          'X-Extension-ID': chrome.runtime.id,
-          'Content-Type': 'application/json'
+          'X-Extension-Id': chrome.runtime.id || 'unknown',
+          'Content-Type': 'application/json',
         },
         credentials: 'omit'
       });
@@ -659,8 +448,8 @@
       const data = await response.json();
       
       // Update cache with new data
-      await writeLocalStorage({
-        [STORAGE_KEYS.cache(videoId)]: data,
+      await Utils.writeLocalStorage({
+        [Utils.STORAGE_KEYS.cache(videoId)]: data,
       });
       
       if (requestId !== currentRequestId) return;
@@ -681,8 +470,8 @@
   async function loadAndRenderSegments(videoId, requestId) {
     // Check if ad detection is still enabled before showing results
     // Mid-process exception: if disabled during processing, complete the request but don't show results
-    const items = await readLocalStorage([STORAGE_KEYS.adDetection]);
-    if (!isAdDetectionEnabled(items)) {
+    const items = await Utils.readLocalStorage([Utils.STORAGE_KEYS.adDetection]);
+    if (!Utils.isAdDetectionEnabled(items)) {
       // Detection was disabled during processing, clear UI and don't show results
       clearCurrentVideo();
       return;
@@ -700,7 +489,7 @@
         renderLoading('fetching');
       }
       
-      const { data } = await fetchSegments(videoId);
+      const { data } = await Utils.fetchSegments(videoId);
       if (requestId !== currentRequestId) return;
       
       // Update loading stage
@@ -746,8 +535,8 @@
    * - Error handling with fallback messages
    * - Rendering both overlay and progress bar markers
    */
-  const handleNav = debounce(async () => {
-    const vid = getVideoIdFromUrl(location.href);
+  let handleNav = Utils.debounce(async () => {
+    const vid = Utils.extractVideoId(location.href);
     if (!vid) {
       clearCurrentVideo();
       return;
@@ -755,8 +544,8 @@
     if (vid === currentVideoId) return;
 
     // Check if ad detection is enabled
-    const items = await readLocalStorage([STORAGE_KEYS.adDetection]);
-    if (!isAdDetectionEnabled(items)) {
+    const items = await Utils.readLocalStorage([Utils.STORAGE_KEYS.adDetection]);
+    if (!Utils.isAdDetectionEnabled(items)) {
       clearCurrentVideo();
       return;
     }
@@ -774,8 +563,8 @@
    */
   document.addEventListener('loadedmetadata', () => {
     if (currentVideoId) {
-      readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
-        const cached = items[STORAGE_KEYS.cache(currentVideoId)];
+      Utils.readLocalStorage([Utils.STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+        const cached = items[Utils.STORAGE_KEYS.cache(currentVideoId)];
         if (cached) {
           renderMarkers(cached);
         }
@@ -788,8 +577,8 @@
    */
   document.addEventListener('canplay', () => {
     if (currentVideoId) {
-      readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
-        const cached = items[STORAGE_KEYS.cache(currentVideoId)];
+      Utils.readLocalStorage([Utils.STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+        const cached = items[Utils.STORAGE_KEYS.cache(currentVideoId)];
         if (cached) {
           renderMarkers(cached);
         }
@@ -802,8 +591,8 @@
    */
   document.addEventListener('durationchange', () => {
     if (currentVideoId) {
-      readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
-        const cached = items[STORAGE_KEYS.cache(currentVideoId)];
+      Utils.readLocalStorage([Utils.STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+        const cached = items[Utils.STORAGE_KEYS.cache(currentVideoId)];
         if (cached) {
           renderMarkers(cached);
         }
@@ -815,10 +604,10 @@
    * Re-render markers on window resize to maintain proper positioning
    * as the progress bar width changes
    */
-  window.addEventListener('resize', debounce(() => {
+  window.addEventListener('resize', Utils.debounce(() => {
     if (currentVideoId) {
-      readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
-        const cached = items[STORAGE_KEYS.cache(currentVideoId)];
+      Utils.readLocalStorage([Utils.STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+        const cached = items[Utils.STORAGE_KEYS.cache(currentVideoId)];
         if (cached) renderMarkers(cached);
       });
     }
@@ -831,8 +620,8 @@
     const observer = new MutationObserver((mutations) => {
       const progressBar = findProgressBar();
       if (progressBar && currentVideoId) {
-        readLocalStorage([STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
-          const cached = items[STORAGE_KEYS.cache(currentVideoId)];
+        Utils.readLocalStorage([Utils.STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
+          const cached = items[Utils.STORAGE_KEYS.cache(currentVideoId)];
           if (cached) {
             renderMarkers(cached);
             // Stop observing once we've rendered markers
@@ -855,7 +644,7 @@
 
   // Start watching for progress bar when navigation happens
   const originalHandleNav = handleNav;
-  handleNav = debounce(async () => {
+  handleNav = Utils.debounce(async () => {
     await originalHandleNav();
     // Start watching for progress bar after navigation
     setTimeout(watchForProgressBar, 100);
@@ -900,8 +689,8 @@
    * Listen for storage changes to handle toggle state changes
    */
   chrome.storage.onChanged.addListener((changes, namespace) => {
-    if (namespace === 'local' && changes[STORAGE_KEYS.adDetection]) {
-      const enabled = changes[STORAGE_KEYS.adDetection].newValue;
+    if (namespace === 'local' && changes[Utils.STORAGE_KEYS.adDetection]) {
+      const enabled = changes[Utils.STORAGE_KEYS.adDetection].newValue;
       
       if (!enabled) {
         // Clear all UI elements when disabled
