@@ -30,7 +30,11 @@ class Video(db.Model):
     # Processing status
     processing_status = db.Column(db.Enum(ProcessingStatus), default=ProcessingStatus.PENDING, nullable=False)
     processing_error = db.Column(db.Text)  # Error message if processing failed
+    processing_started_at = db.Column(db.DateTime)  # When processing started
     processing_completed_at = db.Column(db.DateTime)  # When processing finished
+    
+    # Celery task tracking
+    celery_task_id = db.Column(db.String(255))  # Celery task ID for tracking
     
     # Retry tracking
     retry_count = db.Column(db.Integer, default=0, nullable=False)  # Number of retry attempts

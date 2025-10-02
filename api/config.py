@@ -76,6 +76,7 @@ class Config:
             'worker_disable_rate_limits': True,
             'task_reject_on_worker_lost': True,
             'result_expires': 3600,  # Results expire after 1 hour
+            'include': ['web.tasks'],  # Tell Celery where to find tasks
             'task_routes': {
                 'process_video_task': {'queue': 'video_processing'},
                 'retry_video_task': {'queue': 'video_retry'},
