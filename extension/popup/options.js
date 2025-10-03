@@ -12,7 +12,7 @@
 
   async function init(){
     const data = await read([KEY]);
-    input().value = data[KEY] || "http://localhost:5050";
+    input().value = data[KEY];
     saveBtn().addEventListener("click", async ()=>{
       const v = input().value.trim().replace(/\/$/, "");
       await write({[KEY]: v});

@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "description": "Detects sponsored segments in YouTube videos and overlays markers.",
   "icons": {
-    "16": "images/icon-16.png"
+    "16": "images/icon_16x16.png",
+    "48": "images/icon_48x48.png",
+    "128": "images/icon_128x128.png"
   },
   "action": {
     "default_popup": "popup/popup.html",
@@ -17,7 +19,6 @@
   ],
   "host_permissions": [
     "https://api.youtubeaddetector.com/*",
-    "http://localhost:5050/*",
     "https://www.youtube.com/*"
   ],
   "content_scripts": [
@@ -29,7 +30,7 @@
     }
   ],
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.youtubeaddetector.com http://localhost:5050"
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.youtubeaddetector.com"
   }
 }
 
