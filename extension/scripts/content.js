@@ -298,8 +298,8 @@
     
     const stageTexts = {
       'initializing': 'Initializing detection...',
-      'fetching': 'Fetching video data...',
-      'processing': 'Analyzing content...',
+      'fetching': 'Queuing video for processing...',
+      'processing': 'Analyzing video content...',
       'finalizing': 'Finalizing results...'
     };
     
@@ -418,7 +418,7 @@
   }
 
   /**
-   * Retries processing a failed video
+   * Retries processing a failed video using async processing
    * @param {string} videoId - The video ID to retry
    */
   async function retryVideo(videoId) {
@@ -447,11 +447,17 @@
       
       const data = await response.json();
       
-      // Update cache with new data
-      await Utils.writeLocalStorage({
-        [Utils.STORAGE_KEYS.cache(videoId)]: data,
-      });
+      // Check if retry was queued (202 response)
+      if (response.status === 202) {
+        if (requestId !== currentRequestId) return;
+        renderLoading('fetching', true);
+        
+        // Start polling for the retry
+        await pollVideoStatus(videoId, requestId);
+        return;
+      }
       
+      // If we get here, we have immediate results (shouldn't happen with async)
       if (requestId !== currentRequestId) return;
       renderSegments(data);
       renderMarkers(data);
@@ -463,52 +469,67 @@
   }
 
   /**
-   * Loads segment data and renders UI components
+   * Loads segment data and renders UI components using async polling
    * @param {string} videoId - The video ID to fetch data for
    * @param {number} requestId - Request ID for race condition handling
    */
   async function loadAndRenderSegments(videoId, requestId) {
     // Check if ad detection is still enabled before showing results
-    // Mid-process exception: if disabled during processing, complete the request but don't show results
     const items = await Utils.readLocalStorage([Utils.STORAGE_KEYS.adDetection]);
     if (!Utils.isAdDetectionEnabled(items)) {
-      // Detection was disabled during processing, clear UI and don't show results
       clearCurrentVideo();
       return;
     }
-    // Set up timeout
+    
+    // Set up timeout for the entire process
     const timeoutId = setTimeout(() => {
       if (requestId === currentRequestId) {
-        renderError('Request timed out. Please try again.');
+        renderError('Processing timed out. Please try again.');
       }
-    }, 30000); // 30 second timeout
+    }, 300000); // 5 minute timeout for async processing
     
     try {
-      // Update loading stage
+      // Step 1: Try to get segments (this will either return cached data or queue processing)
       if (requestId === currentRequestId) {
         renderLoading('fetching');
       }
       
-      const { data } = await Utils.fetchSegments(videoId);
+      let data;
+      try {
+        const result = await Utils.fetchSegments(videoId);
+        data = result.data;
+        
+        // If we got cached data, render it immediately
+        if (result.fromCache) {
+          if (requestId !== currentRequestId) return;
+          renderSegments(data);
+          renderMarkers(data);
+          return;
+        }
+      } catch (e) {
+        // Check if this is a processing error (202 response)
+        if (e.message === 'PROCESSING' && e.status === 202) {
+          // Video is being processed, start polling
+          await pollVideoStatus(videoId, requestId);
+          return;
+        }
+        
+        // Check if this is a "no transcript" response
+        if (e.message === 'NO_TRANSCRIPT') {
+          if (requestId !== currentRequestId) return;
+          renderError('This video has no transcript available for analysis.');
+          return;
+        }
+        
+        // Other errors
+        throw e;
+      }
+      
+      // If we reach here, we have fresh data
       if (requestId !== currentRequestId) return;
-      
-      // Update loading stage
-      renderLoading('processing');
-      
-      // Small delay to show processing stage
-      await new Promise(resolve => setTimeout(resolve, 500));
-      
-      if (requestId !== currentRequestId) return;
-      
-      renderLoading('finalizing');
-      
-      // Small delay to show finalizing stage
-      await new Promise(resolve => setTimeout(resolve, 300));
-      
-      if (requestId !== currentRequestId) return;
-
       renderSegments(data);
       renderMarkers(data);
+      
     } catch (e) {
       if (requestId !== currentRequestId) return;
       
@@ -521,6 +542,69 @@
     } finally {
       clearTimeout(timeoutId);
     }
+  }
+
+  /**
+   * Polls video status until processing is complete
+   * @param {string} videoId - The video ID to poll status for
+   * @param {number} requestId - Request ID for race condition handling
+   */
+  async function pollVideoStatus(videoId, requestId) {
+    const pollInterval = 3000; // Poll every 3 seconds
+    const maxPolls = 100; // Maximum 100 polls (5 minutes)
+    let pollCount = 0;
+    
+    const poll = async () => {
+      if (requestId !== currentRequestId) return;
+      
+      try {
+        const status = await Utils.fetchVideoStatus(videoId);
+        
+        // Update loading stage based on status
+        if (requestId === currentRequestId) {
+          switch (status.status) {
+            case 'PENDING':
+              renderLoading('fetching');
+              break;
+            case 'IN_PROGRESS':
+              renderLoading('processing');
+              break;
+            case 'SUCCESS':
+              // Processing complete, render results
+              if (status.segments) {
+                renderSegments(status);
+                renderMarkers(status);
+              } else {
+                renderError('No segments found in results.');
+              }
+              return; // Stop polling
+            case 'FAILED':
+              renderError(status.error || 'Video processing failed.');
+              return; // Stop polling
+            case 'NO_TRANSCRIPT':
+              renderError('This video has no transcript available for analysis.');
+              return; // Stop polling
+            default:
+              renderLoading('processing');
+          }
+        }
+        
+        // Continue polling if not complete
+        pollCount++;
+        if (pollCount < maxPolls && requestId === currentRequestId) {
+          setTimeout(poll, pollInterval);
+        } else if (pollCount >= maxPolls) {
+          renderError('Processing is taking longer than expected. Please try again later.');
+        }
+        
+      } catch (e) {
+        if (requestId !== currentRequestId) return;
+        renderError('Failed to check processing status. Please try again.');
+      }
+    };
+    
+    // Start polling
+    poll();
   }
 
   /**

@@ -174,14 +174,14 @@ function showProcessing(data, videoId) {
       <div class="processing-explanation">
         This video is currently being processed for sponsored content. This may take a few minutes.
       </div>
-      <button class="refresh-btn" id="refresh-btn">Check Again</button>
+      <button class="refresh-btn" id="check-status-btn">Check Status</button>
     </div>
   `;
   
-  // Add event listener for refresh button
-  const refreshBtn = document.getElementById('refresh-btn');
-  if (refreshBtn) {
-    refreshBtn.addEventListener('click', refreshData);
+  // Add event listener for check status button
+  const checkBtn = document.getElementById('check-status-btn');
+  if (checkBtn) {
+    checkBtn.addEventListener('click', () => checkVideoStatus(videoId));
   }
 }
 
@@ -240,8 +240,8 @@ function showLoading(stage = 'initializing', isRetry = false) {
   
   const stageTexts = {
     'initializing': 'Initializing detection...',
-    'fetching': 'Fetching video data...',
-    'processing': 'Analyzing content...',
+    'fetching': 'Queuing video for processing...',
+    'processing': 'Analyzing video content with AI...',
     'finalizing': 'Finalizing results...'
   };
   
@@ -254,6 +254,46 @@ function showLoading(stage = 'initializing', isRetry = false) {
       <div class="loading-text">${stageText}</div>
     </div>
   `;
+}
+
+/**
+ * Checks video processing status and updates the popup accordingly
+ * @param {string} videoId - Video ID to check status for
+ */
+async function checkVideoStatus(videoId) {
+  showLoading('processing');
+  
+  try {
+    const videoTitle = await Utils.getVideoTitle();
+    const status = await Utils.fetchVideoStatus(videoId);
+    
+    switch (status.status) {
+      case 'PENDING':
+        showProcessing(status, videoId);
+        break;
+      case 'IN_PROGRESS':
+        showProcessing(status, videoId);
+        break;
+      case 'SUCCESS':
+        // Processing complete, render results
+        if (status.segments) {
+          renderContent(status, videoId, videoTitle, true);
+        } else {
+          showError('No segments found in results.', videoId);
+        }
+        break;
+      case 'FAILED':
+        showError(status.error || 'Video processing failed.', videoId);
+        break;
+      case 'NO_TRANSCRIPT':
+        showNoTranscript(status, videoId);
+        break;
+      default:
+        showProcessing(status, videoId);
+    }
+  } catch (error) {
+    showError('Failed to check processing status. Please try again.', videoId);
+  }
 }
 
 /**
@@ -296,10 +336,10 @@ async function retryFailedVideo(videoId) {
 async function loadData() {
   showLoading('initializing');
   
-  // Set up timeout
+  // Set up timeout for async processing
   const timeoutId = setTimeout(() => {
     showError('Request timed out. Please try again.');
-  }, 30000); // 30 second timeout
+  }, 300000); // 5 minute timeout for async processing
   
   try {
     showLoading('fetching');
@@ -320,19 +360,31 @@ async function loadData() {
     }
 
     showLoading('processing');
-    const data = await Utils.fetchAdSegments(videoId);
     
-    showLoading('finalizing');
-    // Small delay to show finalizing stage
-    await new Promise(resolve => setTimeout(resolve, 300));
-    
-    // Check if data indicates a failed processing state
-    if (data && data.error && data.message && data.message.includes('Previous processing failed')) {
-      showError(data.message, videoId);
-      return;
+    try {
+      const data = await Utils.fetchAdSegments(videoId);
+      
+      showLoading('finalizing');
+      // Small delay to show finalizing stage
+      await new Promise(resolve => setTimeout(resolve, 300));
+      
+      // Check if data indicates a failed processing state
+      if (data && data.error && data.message && data.message.includes('Previous processing failed')) {
+        showError(data.message, videoId);
+        return;
+      }
+      
+      renderContent(data, videoId, videoTitle, true);
+    } catch (fetchError) {
+      // Handle async processing (202 response)
+      if (fetchError.message === 'PROCESSING' && fetchError.status === 202) {
+        showProcessing(fetchError.data, videoId);
+        return;
+      }
+      
+      // Re-throw other errors to be handled by the outer catch
+      throw fetchError;
     }
-    
-    renderContent(data, videoId, videoTitle, true);
   } catch (error) {
     const videoId = await Utils.getCurrentVideoId();
     
@@ -380,3 +432,4 @@ document.addEventListener('DOMContentLoaded', async () => {
 // Make functions globally accessible for debugging
 window.refreshData = refreshData;
 window.retryFailedVideo = retryFailedVideo;
+window.checkVideoStatus = checkVideoStatus;

@@ -224,6 +224,15 @@ async function fetchSegments(videoId) {
     if (cached) return { data: cached, fromCache: true };
   }
 
+  // Handle 202 status (video is being processed asynchronously)
+  if (resp.status === 202) {
+    const processingData = await resp.json();
+    const processingError = new Error('PROCESSING');
+    processingError.data = processingData;
+    processingError.status = 202;
+    throw processingError;
+  }
+
   if (!resp.ok) {
     const cached = items[STORAGE_KEYS.cache(videoId)];
     if (cached) return { data: cached, fromCache: true };
@@ -259,6 +268,49 @@ async function fetchSegments(videoId) {
     ...(newEtag ? { [STORAGE_KEYS.etag(videoId)]: newEtag } : {}),
   });
   return { data, fromCache: false };
+}
+
+/**
+ * Fetches video processing status and results
+ * @param {string} videoId - YouTube video ID to check status for
+ * @returns {Promise<Object>} Status data with processing state and results
+ * @throws {Error} When API request fails or server returns error
+ */
+async function fetchVideoStatus(videoId) {
+  try {
+    const apiBase = await getApiBaseAsync();
+    const url = `${apiBase.replace(/\/$/, "")}/status/${videoId}/`;
+    
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'YouTubeAdDetector-Extension/1.0',
+        'X-Extension-Id': chrome.runtime.id || 'unknown',
+      },
+      credentials: 'omit'
+    });
+    
+    if (!response.ok) {
+      let errorMessage = `Server error: ${response.status}`;
+      try {
+        const errorData = await response.json();
+        if (errorData.message) {
+          errorMessage = errorData.message;
+        }
+      } catch (_) {
+        // Ignore JSON parsing errors
+      }
+      throw new Error(errorMessage);
+    }
+    
+    const data = await response.json();
+    return data;
+    
+  } catch (error) {
+    console.error('Error fetching video status:', error);
+    throw error;
+  }
 }
 
 /**
@@ -429,6 +481,7 @@ if (typeof module !== 'undefined' && module.exports) {
     getAdDetectionEnabled,
     setAdDetectionEnabled,
     fetchSegments,
+    fetchVideoStatus,
     fetchAdSegments,
     retryVideo,
     formatTime,
@@ -452,6 +505,7 @@ if (typeof module !== 'undefined' && module.exports) {
     getAdDetectionEnabled,
     setAdDetectionEnabled,
     fetchSegments,
+    fetchVideoStatus,
     fetchAdSegments,
     retryVideo,
     formatTime,
