@@ -8,6 +8,7 @@ import re
 import yt_dlp
 from youtube_transcript_api import YouTubeTranscriptApi, NoTranscriptFound, TranscriptsDisabled, VideoUnavailable
 from youtube_transcript_api.proxies import WebshareProxyConfig
+from sqlalchemy.exc import IntegrityError
 
 from studio.agent import graph
 from studio.types import InputState
@@ -101,7 +102,17 @@ def get_or_create_video(video_id: str) -> Video:
             processing_status=ProcessingStatus.PENDING
         )
         db.session.add(video)
-        db.session.commit()
+        
+        try:
+            db.session.commit()
+        except IntegrityError:
+            # Handle race condition - another request may have created the video
+            db.session.rollback()
+            # Try to get the existing video
+            video = Video.query.get(video_id)
+            if not video:
+                # If still not found, this is unexpected - re-raise
+                raise
     return video
 
 
