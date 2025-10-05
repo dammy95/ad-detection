@@ -1,11 +1,12 @@
 
 import json
 import logging
+import re
 from datetime import datetime, timezone
 from typing import Any, Optional
 from flask import jsonify, make_response
-import re
-import yt_dlp
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 from youtube_transcript_api import YouTubeTranscriptApi, NoTranscriptFound, TranscriptsDisabled, VideoUnavailable
 from youtube_transcript_api.proxies import WebshareProxyConfig
 from sqlalchemy.exc import IntegrityError
@@ -16,6 +17,35 @@ from web.models import db, Video, AdSegment, ProcessingStatus
 from config import Config
 
 logger = logging.getLogger(__name__)
+
+
+def parse_youtube_duration(duration: str) -> int:
+    """Parse YouTube API duration (ISO 8601 format) to seconds"""
+    if not duration:
+        return 0
+    
+    # Remove PT prefix and parse components
+    duration = duration.replace('PT', '')
+    total_seconds = 0
+    
+    # Parse hours
+    if 'H' in duration:
+        hours = int(duration.split('H')[0])
+        total_seconds += hours * 3600
+        duration = duration.split('H')[1]
+    
+    # Parse minutes
+    if 'M' in duration:
+        minutes = int(duration.split('M')[0])
+        total_seconds += minutes * 60
+        duration = duration.split('M')[1]
+    
+    # Parse seconds
+    if 'S' in duration:
+        seconds = int(duration.split('S')[0])
+        total_seconds += seconds
+    
+    return total_seconds
 
 
 def get_ytt_api():
@@ -36,29 +66,50 @@ def get_ytt_api():
 
 
 def get_video_metadata(video_id: str) -> dict[str, Any]:
-    """Get video metadata including title and description"""
+    """Get video metadata including title and description using YouTube Data API v3"""
 
     try:
-        ydl_opts = {
-            'quiet': True,
-            'no_warnings': True,
-            'extract_flat': False,
-            'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-            'referer': 'https://www.youtube.com/',
-            'sleep_interval': 1,
-            'max_sleep_interval': 3,
+        if not Config.YOUTUBE_API_KEY:
+            raise ValueError("YouTube API key not configured")
+        
+        # Build YouTube API service
+        youtube = build("youtube", "v3", developerKey=Config.YOUTUBE_API_KEY)
+        
+        # Get video details
+        response = youtube.videos().list(
+            part="snippet,contentDetails",
+            id=video_id
+        ).execute()
+        
+        items = response.get("items", [])
+        if not items:
+            raise ValueError("Video not found or inaccessible")
+        
+        video = items[0]
+        snippet = video.get("snippet", {})
+        content_details = video.get("contentDetails", {})
+        
+        # Parse duration from ISO 8601 format
+        duration_str = content_details.get("duration", "")
+        duration = parse_youtube_duration(duration_str)
+        
+        return {
+            'title': snippet.get('title', ''),
+            'description': snippet.get('description', ''),
+            'duration': duration
         }
         
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=False)
-            return {
-                'title': info.get('title', ''),
-                'description': info.get('description', ''),
-                'duration': info.get('duration', 0)
-            }
+    except HttpError as e:
+        if e.resp.status == 403:
+            logger.error(f"YouTube API quota exceeded or API key invalid for video {video_id}")
+        elif e.resp.status == 404:
+            logger.error(f"Video not found: {video_id}")
+        else:
+            logger.error(f"YouTube API error for video {video_id}: {e}")
+        return {}
     except Exception as e:
         logger.error(f"Error getting metadata for video {video_id}: {e}")
-        return {'title': '', 'description': '', 'duration': 0}
+        return {}
 
 
 def get_transcript(video_id: str) -> tuple[list, Optional[str]]:
@@ -103,14 +154,20 @@ def get_or_create_video(video_id: str) -> Video:
     video = Video.query.get(video_id)
     if not video:
         metadata = get_video_metadata(video_id)
-
+        
         video = Video(
             id=video_id,
             title=metadata.get('title', ''),
             description=metadata.get('description', ''),
             duration=metadata.get('duration', 0),
-            processing_status=ProcessingStatus.PENDING
         )
+
+        if not metadata:
+            video.processing_status = ProcessingStatus.FAILED
+            video.processing_error = "Could not retrieve video metadata"
+        else:
+            video.processing_status = ProcessingStatus.PENDING
+        
         db.session.add(video)
         
         try:

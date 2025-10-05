@@ -20,6 +20,9 @@ class Config:
     OPENAI_MODEL = os.getenv('OPENAI_MODEL', 'gpt-5-mini')
     OPENAI_TEMPERATURE = float(os.getenv('OPENAI_TEMPERATURE', '0.0'))
     
+    # YouTube Data API Configuration
+    YOUTUBE_API_KEY = os.getenv('YOUTUBE_API_KEY', '')
+    
     # Security Configuration
     ALLOWED_ORIGINS = os.getenv('ALLOWED_ORIGINS', '').split(',')
     
