@@ -1,20 +1,17 @@
 [build]
 builder = "dockerfile"
 
-[deploy]
-healthcheckPath = "/health"
-healthcheckTimeout = 300
-restartPolicyType = "on_failure"
-restartPolicyMaxRetries = 10
-
 [[services]]
 name = "api"
-source = "."
-dockerfilePath = "Dockerfile"
+predeploy = "cd migrations && alembic upgrade head"
 startCommand = "gunicorn web.server:app"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
+healthcheckPath = "/health"
+healthcheckTimeout = 300
 
 [[services]]
 name = "celery-worker"
-source = "."
-dockerfilePath = "Dockerfile"
 startCommand = "celery -A make_celery.celery_app worker --loglevel=info --concurrency=1 --queues=video_processing,video_retry"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
