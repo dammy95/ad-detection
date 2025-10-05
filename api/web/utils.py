@@ -39,7 +39,17 @@ def get_video_metadata(video_id: str) -> dict[str, Any]:
     """Get video metadata including title and description"""
 
     try:
-        with yt_dlp.YoutubeDL() as ydl:
+        ydl_opts = {
+            'quiet': True,
+            'no_warnings': True,
+            'extract_flat': False,
+            'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+            'referer': 'https://www.youtube.com/',
+            'sleep_interval': 1,
+            'max_sleep_interval': 3,
+        }
+        
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=False)
             return {
                 'title': info.get('title', ''),
