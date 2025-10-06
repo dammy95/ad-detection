@@ -67,10 +67,8 @@ services:
       - /app/__pycache__
     command: >
       sh -c "
-        flask db init 2>/dev/null || true &&
-        flask db migrate -m 'Initial migration' 2>/dev/null || true &&
-        flask db upgrade &&
-        python web/server.py
+        cd migrations && alembic upgrade head && cd .. &&
+        gunicorn --bind 0.0.0.0:5050 --workers 2 --timeout 120 web.server:app
       "
 
   celery-worker:
