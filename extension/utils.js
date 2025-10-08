@@ -17,7 +17,6 @@ const DEFAULT_API_BASE = "https://api.youtubeaddetector.com";
 
 /** Storage key constants for Chrome extension storage */
 const STORAGE_KEYS = {
-  apiBase: "apiBaseUrl",
   adDetection: "adDetectionEnabled",
   cache: (videoId) => `cache:${videoId}`,
   etag: (videoId) => `etag:${videoId}`,
@@ -77,27 +76,6 @@ async function getVideoTitle() {
   }
 }
 
-/**
- * Reads data from Chrome extension sync storage (for user settings)
- * @param {string|string[]} keys - Storage keys to read
- * @returns {Promise<Object>} Promise resolving to storage data
- */
-function readSyncStorage(keys) {
-  return new Promise((resolve) => {
-    chrome.storage.sync.get(keys, (items) => resolve(items || {}));
-  });
-}
-
-/**
- * Writes data to Chrome extension sync storage (for user settings)
- * @param {Object} obj - Object containing key-value pairs to store
- * @returns {Promise<void>} Promise that resolves when storage is complete
- */
-function writeSyncStorage(obj) {
-  return new Promise((resolve) => {
-    chrome.storage.sync.set(obj, () => resolve());
-  });
-}
 
 /**
  * Reads data from Chrome extension local storage (for toggle state)
@@ -122,25 +100,19 @@ function writeLocalStorage(obj) {
 }
 
 /**
- * Gets the API base URL from storage or returns default
- * @param {Object} items - Storage items object
+ * Gets the API base URL (always returns the default)
  * @returns {string} API base URL
  */
-function getApiBase(items) {
-  return (items && items[STORAGE_KEYS.apiBase]) || DEFAULT_API_BASE;
+function getApiBase() {
+  return DEFAULT_API_BASE;
 }
 
 /**
- * Gets the API base URL from storage (async version for popup)
+ * Gets the API base URL (async version for popup)
  * @returns {Promise<string>} API base URL
  */
 async function getApiBaseAsync() {
-  try {
-    const result = await readSyncStorage([STORAGE_KEYS.apiBase]);
-    return result[STORAGE_KEYS.apiBase] || DEFAULT_API_BASE;
-  } catch (error) {
-    return DEFAULT_API_BASE;
-  }
+  return DEFAULT_API_BASE;
 }
 
 /**
@@ -190,12 +162,10 @@ async function setAdDetectionEnabled(enabled) {
  * - Includes security headers for API authentication
  */
 async function fetchSegments(videoId) {
-  const syncItems = await readSyncStorage([STORAGE_KEYS.apiBase]);
   const localItems = await readLocalStorage([STORAGE_KEYS.etag(videoId), STORAGE_KEYS.cache(videoId)]);
-  const items = { ...syncItems, ...localItems };
 
-  const apiBase = getApiBase(items);
-  const etag = items[STORAGE_KEYS.etag(videoId)];
+  const apiBase = getApiBase();
+  const etag = localItems[STORAGE_KEYS.etag(videoId)];
 
   const url = `${apiBase.replace(/\/$/, "")}/detect-ads/${videoId}/`;
   const headers = {
@@ -214,13 +184,13 @@ async function fetchSegments(videoId) {
       credentials: 'omit'  // Don't send cookies
     });
   } catch (e) {
-    const cached = items[STORAGE_KEYS.cache(videoId)];
+    const cached = localItems[STORAGE_KEYS.cache(videoId)];
     if (cached) return { data: cached, fromCache: true };
     throw e;
   }
 
   if (resp.status === 304) {
-    const cached = items[STORAGE_KEYS.cache(videoId)];
+    const cached = localItems[STORAGE_KEYS.cache(videoId)];
     if (cached) return { data: cached, fromCache: true };
   }
 
@@ -234,7 +204,7 @@ async function fetchSegments(videoId) {
   }
 
   if (!resp.ok) {
-    const cached = items[STORAGE_KEYS.cache(videoId)];
+    const cached = localItems[STORAGE_KEYS.cache(videoId)];
     if (cached) return { data: cached, fromCache: true };
     
     // Try to get error details from response
@@ -471,8 +441,6 @@ if (typeof module !== 'undefined' && module.exports) {
     extractVideoId,
     getCurrentVideoId,
     getVideoTitle,
-    readSyncStorage,
-    writeSyncStorage,
     readLocalStorage,
     writeLocalStorage,
     getApiBase,
@@ -495,8 +463,6 @@ if (typeof module !== 'undefined' && module.exports) {
     extractVideoId,
     getCurrentVideoId,
     getVideoTitle,
-    readSyncStorage,
-    writeSyncStorage,
     readLocalStorage,
     writeLocalStorage,
     getApiBase,

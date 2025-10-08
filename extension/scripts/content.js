@@ -426,8 +426,7 @@
     renderLoading('initializing', true);
     
     try {
-      const items = await Utils.readSyncStorage([Utils.STORAGE_KEYS.apiBase]);
-      const apiBase = Utils.getApiBase(items);
+      const apiBase = Utils.getApiBase();
       const url = `${apiBase.replace(/\/$/, "")}/retry/${videoId}/`;
       
       const response = await fetch(url, {
