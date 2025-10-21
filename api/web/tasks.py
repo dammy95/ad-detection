@@ -59,7 +59,8 @@ def process_video_async(self, video_id: str):
         # Run AI processing
         input_state: InputState = {
             'transcript': transcript,
-            'description': video.description
+            'description': video.description,
+            'youtube_link': f"https://www.youtube.com/watch?v={video_id}"
         }
         
         result = graph.invoke(input_state)

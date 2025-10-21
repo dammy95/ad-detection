@@ -24,6 +24,7 @@ class SponsoredAds(TypedDict):
 class InputState(TypedDict):
     transcript: list[Transcript]
     description: str
+    youtube_link: str
 
 
 class OutputState(TypedDict):
