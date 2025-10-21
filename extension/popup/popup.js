@@ -421,6 +421,12 @@ async function refreshData() {
  */
 document.addEventListener('DOMContentLoaded', async () => {
   try {
+    // Add development mode indicator
+    if (Utils.IS_DEVELOPMENT) {
+      const devIndicator = document.querySelector('.dev-indicator');
+      devIndicator.style.display = 'block';
+    }
+    
     await initializeToggle();
     await loadData();
   } catch (error) {
