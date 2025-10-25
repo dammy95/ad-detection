@@ -65,7 +65,7 @@ class Config:
         return {
             'broker_url': cls.REDIS_URL,
             'result_backend': cls.REDIS_URL,
-            'task_ignore_result': True,  # Ignore results by default for performance
+            'task_ignore_result': False,  # Enable result tracking for progress monitoring
             'task_serializer': 'json',
             'accept_content': ['json'],
             'result_serializer': 'json',
@@ -78,7 +78,7 @@ class Config:
             'task_acks_late': True,  # Acknowledge tasks after completion
             'worker_disable_rate_limits': True,
             'task_reject_on_worker_lost': True,
-            'result_expires': 3600,  # Results expire after 1 hour
+            'result_expires': 7200,  # Results expire after 2 hours
             'include': ['web.tasks'],  # Tell Celery where to find tasks
             'task_routes': {
                 'process_video_task': {'queue': 'video_processing'},

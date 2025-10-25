@@ -1,17 +1,17 @@
 import os
-import json
 import logging
-from datetime import datetime, timezone
-from flask import Flask, jsonify, make_response, request
+from flask import Flask, jsonify, make_response, request, status
 from flask_cors import CORS
 from flask_migrate import Migrate
+from celery.result import AsyncResult
 
 from config import Config
+from web.serializers import DetectAdsResponse, ErrorResponse, VideoStatusResponse
 from web.models import db, Video, ProcessingStatus
 from web.security import security_middleware, log_security_event
 from celery_app import celery_init_app
 
-from web.utils import get_or_create_video, return_cached_results, validate_video_id
+from web.utils import get_or_create_video, get_video_segments, return_cached_results, validate_video_id
 from web.tasks import process_video_async, retry_video_async
 
 # Configure logging
@@ -72,71 +72,52 @@ def add_security_headers(response):
 @app.route('/health', methods=['GET'])
 def health_check():
     """Health check endpoint"""
-    return jsonify({'status': 'healthy'})
+    return {'status': 'healthy'}, status.HTTP_200_OK
 
 
 @app.route('/status/<video_id>/', methods=['GET'])
-def get_video_status(video_id: str):
+def get_video_status(video_id: str) -> tuple[VideoStatusResponse | ErrorResponse, int]:
     """Get processing status for a video"""
     logger.info(f"Status check for video: {video_id}")
-    
+
     # Log successful security validation
     log_security_event("API_ACCESS", {"video_id": video_id, "endpoint": "get_video_status"})
-    
-    try:
-        # Validate video ID format
-        if not validate_video_id(video_id):
-            logger.warning(f"Invalid video ID format: {video_id}")
-            return make_response(jsonify({'message': 'Invalid video ID format'}), 400)
 
+    try:
         video = Video.query.get(video_id)
+
         if not video:
-            return make_response(jsonify({'message': 'Video not found'}), 404)
-        
-        # Build status response
+            logger.error(f"Video {video_id} not found")
+            return ErrorResponse(error=f'Video {video_id} not found'), status.HTTP_404_NOT_FOUND
+
         status_response = {
             'video_id': video_id,
-            'status': video.processing_status.value,
-            'created_at': video.created_at.isoformat(),
-            'updated_at': video.updated_at.isoformat(),
         }
-        
-        # Add processing-specific fields
-        if video.processing_started_at:
-            status_response['processing_started_at'] = video.processing_started_at.isoformat()
-        
-        if video.processing_completed_at:
-            status_response['processing_completed_at'] = video.processing_completed_at.isoformat()
-        
-        if video.celery_task_id:
-            status_response['task_id'] = video.celery_task_id
-        
-        # Add retry information
-        if video.retry_count > 0:
-            status_response['retry_count'] = video.retry_count
-            if video.last_retry_at:
-                status_response['last_retry_at'] = video.last_retry_at.isoformat()
-        
-        # Add error information if failed
+
+        if video.celery_task_id and video.processing_status == ProcessingStatus.IN_PROGRESS:
+            try:
+                task_result = AsyncResult(video.celery_task_id, app=celery_app)
+
+                if task_result.state == ProcessingStatus.IN_PROGRESS.value:
+                    status_response['processed_chunks'] = task_result.info.get('processed_chunks', 0)
+                    status_response['total_chunks'] = task_result.info.get('total_chunks', 0)
+            except Exception as e:
+                logger.warning(f"Could not fetch progress for task {video.celery_task_id}: {e}")
+              
         if video.processing_status == ProcessingStatus.FAILED and video.processing_error:
             status_response['error'] = video.processing_error
-        
-        # Add results if successful
-        if video.processing_status == ProcessingStatus.SUCCESS:
-            from web.utils import get_video_segments
-            segments = get_video_segments(video_id)
-            status_response['segments'] = segments
-            status_response['description'] = video.description
-        
-        return jsonify(status_response)
-        
+
+        status_response['processing_status'] = video.processing_status
+
+        return VideoStatusResponse(**status_response), status.HTTP_200_OK
+
     except Exception as e:
         logger.error(f"Error in get_video_status for video {video_id}: {e}", exc_info=True)
-        return make_response(jsonify({'message': 'Internal server error'}), 500)
+        return ErrorResponse(error='Internal server error'), status.HTTP_500_INTERNAL_SERVER_ERROR
 
 
 @app.route('/detect-ads/<video_id>/', methods=['GET'])
-def detect_ads(video_id: str):
+def detect_ads(video_id: str) -> tuple[DetectAdsResponse | ErrorResponse, int]:
     """Detect sponsored ads for a given YouTube video ID"""
     logger.info(f"Processing request for video: {video_id}")
     
@@ -144,41 +125,28 @@ def detect_ads(video_id: str):
     log_security_event("API_ACCESS", {"video_id": video_id, "endpoint": "detect_ads"})
     
     try:
-        # Validate video ID format
         if not validate_video_id(video_id):
             logger.warning(f"Invalid video ID format: {video_id}")
-            return make_response(jsonify({'message': 'Invalid video ID format'}), 400)
+            return ErrorResponse(error='Invalid video ID format'), status.HTTP_400_BAD_REQUEST
 
         video = get_or_create_video(video_id)
-        
-        # Check processing status and return appropriate response
-        if video.processing_status == ProcessingStatus.SUCCESS:
-            logger.info(f"Returning cached results for video: {video_id}")
-            return return_cached_results(video)
-        
-        if video.processing_status == ProcessingStatus.IN_PROGRESS:
-            logger.info(f"Video {video_id} is currently being processed")
-            return make_response(jsonify({'message': 'Video is currently being processed'}), 202)
-        
-        if video.processing_status == ProcessingStatus.NO_TRANSCRIPT:
-            logger.info(f"Video {video_id} has no transcript available")
-            return make_response(jsonify({
-                'status': 'no_transcript',
-                'message': 'This video has no transcript available',
-                'video_id': video_id
-            }), 200)
-        
-        if video.processing_status == ProcessingStatus.FAILED:
-            logger.warning(f"Previous processing failed for video {video_id}: {video.processing_error}")
-            return make_response(jsonify({
-                'message': f'Previous processing failed: {video.processing_error}',
-                'error': video.processing_error,
-                'retry_count': video.retry_count,
-                'last_retry_at': video.last_retry_at.isoformat() if video.last_retry_at else None
-            }), 500)
-        
+
+        match video.processing_status:
+            case ProcessingStatus.SUCCESS:
+                segments = get_video_segments(video_id)
+                return DetectAdsResponse(video_id=video_id, segments=segments, processing_status=video.processing_status), status.HTTP_200_OK
+
+            case ProcessingStatus.IN_PROGRESS:
+                return DetectAdsResponse(video_id=video_id, processing_status=video.processing_status), status.HTTP_202_ACCEPTED
+
+            case ProcessingStatus.NO_TRANSCRIPT:
+                return DetectAdsResponse(video_id=video_id, processing_status=video.processing_status), status.HTTP_200_OK
+
+            case ProcessingStatus.FAILED:
+                return DetectAdsResponse(video_id=video_id, processing_status=video.processing_status, error=f'Previous processing failed: {video.processing_error}'), status.HTTP_500_INTERNAL_SERVER_ERROR
+       
         # Queue async processing task
-        task = process_video_async.delay(video_id)
+        task = process_video_async.delay(video.id)
         
         # Store task ID in database
         video.celery_task_id = task.id
@@ -187,16 +155,11 @@ def detect_ads(video_id: str):
         
         logger.info(f"Queued video processing task {task.id} for video: {video_id}")
         
-        return make_response(jsonify({
-            'status': 'processing',
-            'message': 'Video processing has been queued',
-            'video_id': video_id,
-            'task_id': task.id
-        }), 202)
+        return DetectAdsResponse(video_id=video_id, processing_status=video.processing_status), status.HTTP_202_ACCEPTED
         
     except Exception as e:
         logger.error(f"Error in detect_ads for video {video_id}: {e}", exc_info=True)
-        return make_response(jsonify({'message': 'Internal server error'}), 500)
+        return ErrorResponse(error='Internal server error'), status.HTTP_500_INTERNAL_SERVER_ERROR
 
 
 @app.route('/retry/<video_id>/', methods=['POST'])
@@ -267,10 +230,9 @@ def retry_video(video_id: str):
 
 
 if __name__ == '__main__':
-    # Railway provides PORT environment variable
     port = int(os.getenv('PORT', Config.API_PORT))
     app.run(
         debug=Config.DEBUG,
-        host='0.0.0.0',  # Railway requires 0.0.0.0
+        host='0.0.0.0',
         port=port
     )

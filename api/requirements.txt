@@ -16,3 +16,4 @@ psycopg2-binary>=2.9.0
 gunicorn>=21.2.0
 celery>=5.5.3
 redis>=7.0.0
+pydantic>=2.12.3

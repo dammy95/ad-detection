@@ -3,6 +3,7 @@ Celery tasks for async video processing
 """
 import logging
 from datetime import datetime, timezone
+from api.web.types import YoutubeTranscriptError
 from celery import shared_task
 from flask import current_app
 
@@ -16,51 +17,57 @@ logger = logging.getLogger(__name__)
 
 @shared_task(bind=True, name='process_video_task', ignore_result=False)
 def process_video_async(self, video_id: str):
-    """
-    Async video processing task - moves all current process_video() logic here
-    
-    Args:
-        video_id: YouTube video ID to process
-        
-    Returns:
-        dict: Processing result with status and data
-    """
+    """Process video asynchronously"""
+
     logger.info(f"Starting async processing for video: {video_id}")
     
+    task = self
+
     try:
         # Get video from database
         video = Video.query.get(video_id)
+
         if not video:
             logger.error(f"Video {video_id} not found in database")
-            return {'status': 'error', 'message': 'Video not found'}
+            raise Exception(f"Video {video_id} not found in database")
         
         # Update status to IN_PROGRESS
         video.processing_status = ProcessingStatus.IN_PROGRESS
         video.processing_started_at = datetime.now(timezone.utc)
         db.session.commit()
-        
+
+        task.update_state(state=ProcessingStatus.IN_PROGRESS.value, meta={'progress': 0})
+
         # Get transcript
         transcript, error_type = get_transcript(video_id)
-        
-        if not transcript and error_type == "no_transcript":
-            video.processing_status = ProcessingStatus.NO_TRANSCRIPT
-            video.processing_error = "No transcript available for this video"
-            video.processing_completed_at = datetime.now(timezone.utc)
+
+        if not transcript:
+            match error_type:
+                case YoutubeTranscriptError.NO_TRANSCRIPT:
+                    video.processing_status = ProcessingStatus.NO_TRANSCRIPT
+                    video.processing_error = "No transcript available for this video"
+                    video.processing_completed_at = datetime.now(timezone.utc)
+                    task.update_state(state=ProcessingStatus.NO_TRANSCRIPT.value, meta={'progress': 0})
+                case YoutubeTranscriptError.ERROR:
+                    video.processing_status = ProcessingStatus.FAILED
+                    video.processing_error = "Could not retrieve transcript"
+                    video.processing_completed_at = datetime.now(timezone.utc)
+                    task.update_state(state=ProcessingStatus.FAILED.value, meta={'progress': 0})
+                case YoutubeTranscriptError.VIDEO_NOT_FOUND:
+                    video.processing_status = ProcessingStatus.FAILED
+                    video.processing_error = "Video not found"
+                    video.processing_completed_at = datetime.now(timezone.utc)
+
             db.session.commit()
-            return {'status': 'no_transcript', 'message': 'No transcript available'}
-        
-        if not transcript and error_type == "error":
-            video.processing_status = ProcessingStatus.FAILED
-            video.processing_error = "Could not retrieve transcript"
-            video.processing_completed_at = datetime.now(timezone.utc)
-            db.session.commit()
-            return {'status': 'error', 'message': 'Could not retrieve transcript'}
+
+            return 
         
         # Run AI processing
         input_state: InputState = {
             'transcript': transcript,
             'description': video.description,
-            'youtube_link': f"https://www.youtube.com/watch?v={video_id}"
+            'youtube_link': f"https://www.youtube.com/watch?v={video_id}",
+            'task': task
         }
         
         result = graph.invoke(input_state)
@@ -72,14 +79,10 @@ def process_video_async(self, video_id: str):
         video.processing_status = ProcessingStatus.SUCCESS
         video.processing_completed_at = datetime.now(timezone.utc)
         db.session.commit()
+
+        task.update_state(state=ProcessingStatus.SUCCESS.value, meta={'progress': 100})
         
         logger.info(f"Successfully processed video: {video_id}")
-        return {
-            'status': 'success',
-            'video_id': video_id,
-            'segments': result['segments'],
-            'description': video.description
-        }
             
     except Exception as e:
         logger.error(f"Error processing video {video_id}: {e}", exc_info=True)
@@ -96,8 +99,6 @@ def process_video_async(self, video_id: str):
         if self.request.retries < 3:
             logger.info(f"Retrying video processing for {video_id}, attempt {self.request.retries + 1}")
             raise self.retry(countdown=60, max_retries=3)
-        
-        return {'status': 'error', 'message': f'Processing failed: {str(e)}'}
 
 
 @shared_task(bind=True, name='retry_video_task', ignore_result=False)
