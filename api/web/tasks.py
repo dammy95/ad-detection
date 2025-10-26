@@ -3,10 +3,10 @@ Celery tasks for async video processing
 """
 import logging
 from datetime import datetime, timezone
-from api.web.types import YoutubeTranscriptError
 from celery import shared_task
 from flask import current_app
 
+from web.types import YoutubeTranscriptError
 from web.models import db, Video, ProcessingStatus
 from web.utils import get_transcript, save_video_segments
 from studio.agent import graph
@@ -43,16 +43,19 @@ def process_video_async(self, video_id: str):
 
         if not transcript:
             match error_type:
+
                 case YoutubeTranscriptError.NO_TRANSCRIPT:
                     video.processing_status = ProcessingStatus.NO_TRANSCRIPT
                     video.processing_error = "No transcript available for this video"
                     video.processing_completed_at = datetime.now(timezone.utc)
                     task.update_state(state=ProcessingStatus.NO_TRANSCRIPT.value, meta={'progress': 0})
+
                 case YoutubeTranscriptError.ERROR:
                     video.processing_status = ProcessingStatus.FAILED
                     video.processing_error = "Could not retrieve transcript"
                     video.processing_completed_at = datetime.now(timezone.utc)
                     task.update_state(state=ProcessingStatus.FAILED.value, meta={'progress': 0})
+                    
                 case YoutubeTranscriptError.VIDEO_NOT_FOUND:
                     video.processing_status = ProcessingStatus.FAILED
                     video.processing_error = "Video not found"

@@ -1,6 +1,6 @@
 import os
 import logging
-from flask import Flask, jsonify, make_response, request, status
+from flask import Flask, jsonify, make_response, request
 from flask_cors import CORS
 from flask_migrate import Migrate
 from celery.result import AsyncResult
@@ -72,7 +72,7 @@ def add_security_headers(response):
 @app.route('/health', methods=['GET'])
 def health_check():
     """Health check endpoint"""
-    return {'status': 'healthy'}, status.HTTP_200_OK
+    return {'status': 'healthy'}, 200
 
 
 @app.route('/status/<video_id>/', methods=['GET'])
@@ -88,7 +88,7 @@ def get_video_status(video_id: str) -> tuple[VideoStatusResponse | ErrorResponse
 
         if not video:
             logger.error(f"Video {video_id} not found")
-            return ErrorResponse(error=f'Video {video_id} not found'), status.HTTP_404_NOT_FOUND
+            return ErrorResponse(error=f'Video {video_id} not found').model_dump(), 404
 
         status_response = {
             'video_id': video_id,
@@ -107,13 +107,13 @@ def get_video_status(video_id: str) -> tuple[VideoStatusResponse | ErrorResponse
         if video.processing_status == ProcessingStatus.FAILED and video.processing_error:
             status_response['error'] = video.processing_error
 
-        status_response['processing_status'] = video.processing_status
+        status_response['processing_status'] = video.processing_status.value
 
-        return VideoStatusResponse(**status_response), status.HTTP_200_OK
+        return VideoStatusResponse(**status_response).model_dump(), 200
 
     except Exception as e:
         logger.error(f"Error in get_video_status for video {video_id}: {e}", exc_info=True)
-        return ErrorResponse(error='Internal server error'), status.HTTP_500_INTERNAL_SERVER_ERROR
+        return ErrorResponse(error='Internal server error').model_dump(), 500
 
 
 @app.route('/detect-ads/<video_id>/', methods=['GET'])
@@ -127,23 +127,23 @@ def detect_ads(video_id: str) -> tuple[DetectAdsResponse | ErrorResponse, int]:
     try:
         if not validate_video_id(video_id):
             logger.warning(f"Invalid video ID format: {video_id}")
-            return ErrorResponse(error='Invalid video ID format'), status.HTTP_400_BAD_REQUEST
+            return ErrorResponse(error='Invalid video ID format').model_dump(), 400
 
         video = get_or_create_video(video_id)
 
         match video.processing_status:
             case ProcessingStatus.SUCCESS:
                 segments = get_video_segments(video_id)
-                return DetectAdsResponse(video_id=video_id, segments=segments, processing_status=video.processing_status), status.HTTP_200_OK
+                return DetectAdsResponse(video_id=video_id, segments=segments, processing_status=video.processing_status.value).model_dump(), 200
 
             case ProcessingStatus.IN_PROGRESS:
-                return DetectAdsResponse(video_id=video_id, processing_status=video.processing_status), status.HTTP_202_ACCEPTED
+                return DetectAdsResponse(video_id=video_id, processing_status=video.processing_status.value).model_dump(), 202
 
             case ProcessingStatus.NO_TRANSCRIPT:
-                return DetectAdsResponse(video_id=video_id, processing_status=video.processing_status), status.HTTP_200_OK
+                return DetectAdsResponse(video_id=video_id, processing_status=video.processing_status.value).model_dump(), 200
 
             case ProcessingStatus.FAILED:
-                return DetectAdsResponse(video_id=video_id, processing_status=video.processing_status, error=f'Previous processing failed: {video.processing_error}'), status.HTTP_500_INTERNAL_SERVER_ERROR
+                return DetectAdsResponse(video_id=video_id, processing_status=video.processing_status.value, error=f'Previous processing failed: {video.processing_error}').model_dump(), 500
        
         # Queue async processing task
         task = process_video_async.delay(video.id)
@@ -155,11 +155,11 @@ def detect_ads(video_id: str) -> tuple[DetectAdsResponse | ErrorResponse, int]:
         
         logger.info(f"Queued video processing task {task.id} for video: {video_id}")
         
-        return DetectAdsResponse(video_id=video_id, processing_status=video.processing_status), status.HTTP_202_ACCEPTED
+        return DetectAdsResponse(video_id=video_id, processing_status=video.processing_status.value).model_dump(), 202
         
     except Exception as e:
         logger.error(f"Error in detect_ads for video {video_id}: {e}", exc_info=True)
-        return ErrorResponse(error='Internal server error'), status.HTTP_500_INTERNAL_SERVER_ERROR
+        return ErrorResponse(error='Internal server error').model_dump(), 500
 
 
 @app.route('/retry/<video_id>/', methods=['POST'])

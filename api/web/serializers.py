@@ -14,7 +14,7 @@ class VideoStatusResponse(BaseModel):
     processed_chunks: int | None = None
     total_chunks: int | None = None
     error: str | None = None
-    processing_status: ProcessingStatus
+    processing_status: str
 
 
 class AdSegment(BaseModel):
@@ -28,6 +28,6 @@ class AdSegment(BaseModel):
 
 class DetectAdsResponse(BaseModel):
     video_id: str
-    segments: list[AdSegment] | None = None
-    processing_status: ProcessingStatus
+    segments: list[AdSegment] = []
+    processing_status: str
     error: str | None = None

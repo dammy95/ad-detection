@@ -30,6 +30,10 @@ def thinking_node(state: InputState) -> OutputState:
 
     progress = 0
     total_chunks = len(chunks)
+    task.update_state(
+        state=ProcessingStatus.IN_PROGRESS.value,
+        meta={'processed_chunks': progress, 'total_chunks': total_chunks}
+    )
 
     for chunk in chunks:
         duration = chunk['end_time'] - chunk['start_time']
