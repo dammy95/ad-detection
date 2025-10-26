@@ -276,44 +276,6 @@
   }
 
   /**
-   * Shows loading state in the overlay while fetching segment data
-   * @param {string} stage - Current loading stage (optional)
-   * @param {boolean} isRetry - Whether this is a retry attempt
-   */
-  function renderLoading(stage = 'initializing', isRetry = false) {
-    const root = ensureOverlay();
-    const list = root.shadowRoot.querySelector('.overlay-list');
-    list.innerHTML = '';
-    
-    const loading = document.createElement('div');
-    loading.className = 'overlay-loading';
-    
-    // Create spinner
-    const spinner = document.createElement('div');
-    spinner.className = 'loading-spinner';
-    
-    // Create loading text
-    const text = document.createElement('div');
-    text.className = 'loading-text';
-    
-    const stageTexts = {
-      'initializing': 'Initializing detection...',
-      'fetching': 'Queuing video for processing...',
-      'processing': 'Analyzing video content...',
-      'finalizing': 'Finalizing results...'
-    };
-    
-    const baseText = isRetry ? 'Retrying detection...' : 'Detecting sponsored segments...';
-    const stageText = stageTexts[stage] || baseText;
-    
-    text.textContent = stageText;
-    
-    loading.appendChild(spinner);
-    loading.appendChild(text);
-    list.appendChild(loading);
-  }
-
-  /**
    * Renders the list of sponsored segments in the overlay
    * @param {Object} data - Segment data containing array of segments
    * 
@@ -329,11 +291,8 @@
     list.innerHTML = "";
 
     const segs = (data && data.segments) || [];
+    
     if (!segs.length) {
-      const empty = document.createElement("div");
-      empty.className = "overlay-empty";
-      empty.textContent = "No sponsored segments detected";
-      list.appendChild(empty);
       return;
     }
 
@@ -388,83 +347,7 @@
     currentVideoId = videoId;
     const requestId = ++currentRequestId;
     clearMarkers();
-    renderLoading('initializing');
     return requestId;
-  }
-
-  /**
-   * Renders error state in the overlay with retry button
-   */
-  function renderError(errorMessage = "Ad detector: failed to load") {
-    const root = ensureOverlay();
-    const list = root.shadowRoot.querySelector(".overlay-list");
-    list.innerHTML = "";
-    
-    const err = document.createElement("div");
-    err.className = "overlay-error";
-    err.textContent = errorMessage;
-    list.appendChild(err);
-    
-    // Add retry button
-    const retryBtn = document.createElement("button");
-    retryBtn.className = "retry-btn";
-    retryBtn.textContent = "Try Again";
-    retryBtn.addEventListener("click", () => {
-      if (currentVideoId) {
-        retryVideo(currentVideoId);
-      }
-    });
-    list.appendChild(retryBtn);
-  }
-
-  /**
-   * Retries processing a failed video using async processing
-   * @param {string} videoId - The video ID to retry
-   */
-  async function retryVideo(videoId) {
-    const requestId = ++currentRequestId;
-    renderLoading('initializing', true);
-    
-    try {
-      const apiBase = Utils.getApiBase();
-      const url = `${apiBase.replace(/\/$/, "")}/retry/${videoId}/`;
-      
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'User-Agent': 'YouTubeAdDetector-Extension/1.0',
-          'X-Extension-Id': chrome.runtime.id || 'unknown',
-          'Content-Type': 'application/json',
-        },
-        credentials: 'omit'
-      });
-      
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.message || `Server error ${response.status}`);
-      }
-      
-      const data = await response.json();
-      
-      // Check if retry was queued (202 response)
-      if (response.status === 202) {
-        if (requestId !== currentRequestId) return;
-        renderLoading('fetching', true);
-        
-        // Start polling for the retry
-        await pollVideoStatus(videoId, requestId);
-        return;
-      }
-      
-      // If we get here, we have immediate results (shouldn't happen with async)
-      if (requestId !== currentRequestId) return;
-      renderSegments(data);
-      renderMarkers(data);
-      
-    } catch (e) {
-      if (requestId !== currentRequestId) return;
-      renderError(e.message || "Retry failed");
-    }
   }
 
   /**
@@ -479,67 +362,26 @@
       clearCurrentVideo();
       return;
     }
-    
-    // Set up timeout for the entire process
-    const timeoutId = setTimeout(() => {
-      if (requestId === currentRequestId) {
-        renderError('Processing timed out. Please try again.');
-      }
-    }, 300000); // 5 minute timeout for async processing
-    
+
     try {
-      // Step 1: Try to get segments (this will either return cached data or queue processing)
-      if (requestId === currentRequestId) {
-        renderLoading('fetching');
+      const data = await Utils.fetchAdSegments(videoId);
+
+      if (data.processing_status === 'SUCCESS') {
+        renderSegments(data);
+        renderMarkers(data);
+        return;
       }
-      
-      let data;
-      try {
-        const result = await Utils.fetchSegments(videoId);
-        data = result.data;
-        
-        // If we got cached data, render it immediately
-        if (result.fromCache) {
-          if (requestId !== currentRequestId) return;
-          renderSegments(data);
-          renderMarkers(data);
-          return;
-        }
-      } catch (e) {
-        // Check if this is a processing error (202 response)
-        if (e.message === 'PROCESSING' && e.status === 202) {
-          // Video is being processed, start polling
-          await pollVideoStatus(videoId, requestId);
-          return;
-        }
-        
-        // Check if this is a "no transcript" response
-        if (e.message === 'NO_TRANSCRIPT') {
-          if (requestId !== currentRequestId) return;
-          renderError('This video has no transcript available for analysis.');
-          return;
-        }
-        
-        // Other errors
-        throw e;
+
+      if (data.processing_status === 'PENDING' || data.processing_status === 'IN_PROGRESS') {
+        pollVideoStatus(videoId);
+        return;
       }
       
       // If we reach here, we have fresh data
       if (requestId !== currentRequestId) return;
-      renderSegments(data);
-      renderMarkers(data);
       
     } catch (e) {
       if (requestId !== currentRequestId) return;
-      
-      // Check if this is a failed video response
-      if (e.message && e.message.includes('Previous processing failed')) {
-        renderError(e.message);
-      } else {
-        renderError();
-      }
-    } finally {
-      clearTimeout(timeoutId);
     }
   }
 
@@ -549,56 +391,41 @@
    * @param {number} requestId - Request ID for race condition handling
    */
   async function pollVideoStatus(videoId, requestId) {
-    const pollInterval = 3000; // Poll every 3 seconds
-    const maxPolls = 100; // Maximum 100 polls (5 minutes)
-    let pollCount = 0;
+    const pollInterval = Utils.DEFAULT_POLL_INTERVAL;
     
     const poll = async () => {
       if (requestId !== currentRequestId) return;
       
       try {
-        const status = await Utils.fetchVideoStatus(videoId);
+        const data = await Utils.fetchVideoStatus(videoId);
         
-        // Update loading stage based on status
         if (requestId === currentRequestId) {
-          switch (status.status) {
+          switch (data.processing_status) {
             case 'PENDING':
-              renderLoading('fetching');
-              break;
+              return;
             case 'IN_PROGRESS':
-              renderLoading('processing');
-              break;
+              return;
             case 'SUCCESS':
-              // Processing complete, render results
-              if (status.segments) {
-                renderSegments(status);
-                renderMarkers(status);
-              } else {
-                renderError('No segments found in results.');
+              if (data.segments) {
+                renderSegments(data);
+                renderMarkers(data);
               }
-              return; // Stop polling
+              return;
             case 'FAILED':
-              renderError(status.error || 'Video processing failed.');
-              return; // Stop polling
+              return;
             case 'NO_TRANSCRIPT':
-              renderError('This video has no transcript available for analysis.');
-              return; // Stop polling
+              return;
             default:
-              renderLoading('processing');
+              return;
           }
         }
         
-        // Continue polling if not complete
-        pollCount++;
-        if (pollCount < maxPolls && requestId === currentRequestId) {
+        if (requestId === currentRequestId) {
           setTimeout(poll, pollInterval);
-        } else if (pollCount >= maxPolls) {
-          renderError('Processing is taking longer than expected. Please try again later.');
         }
-        
+
       } catch (e) {
         if (requestId !== currentRequestId) return;
-        renderError('Failed to check processing status. Please try again.');
       }
     };
     

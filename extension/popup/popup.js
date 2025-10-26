@@ -261,7 +261,7 @@ function showLoading(stage = 'initializing', isRetry = false) {
  */
 async function pollVideoStatus(videoId) {
   showLoading('processing');
-  const pollInterval = 5000;
+  const pollInterval = Utils.DEFAULT_POLL_INTERVAL;
 
   const poll = async () => {
     
