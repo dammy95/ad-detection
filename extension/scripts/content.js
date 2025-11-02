@@ -373,7 +373,7 @@
       }
 
       if (data.processing_status === 'PENDING' || data.processing_status === 'IN_PROGRESS') {
-        pollVideoStatus(videoId);
+        pollVideoStatus(videoId, requestId);
         return;
       }
       
@@ -398,13 +398,13 @@
       
       try {
         const status = await Utils.fetchVideoStatus(videoId);
-        
+
         if (requestId === currentRequestId) {
           switch (status.processing_status) {
             case 'PENDING':
-              return;
+              break;
             case 'IN_PROGRESS':
-              return;
+              break;
             case 'SUCCESS':
               const data = await Utils.fetchAdSegments(videoId);
               renderSegments(data);
@@ -415,7 +415,7 @@
             case 'NO_TRANSCRIPT':
               return;
             default:
-              return;
+              break;
           }
         }
         

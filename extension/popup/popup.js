@@ -169,8 +169,6 @@ function showProcessing(data, videoId) {
   const processedChunks = data.processed_chunks;
   const totalChunks = data.total_chunks;
   const percentage = Math.round((processedChunks / totalChunks) * 100);
-
-  console.log('showProcessing', data, videoId);
   
   content.innerHTML = `
     <div class="processing">
