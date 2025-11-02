@@ -1,9 +1,7 @@
 
-import json
 import logging
 import re
-from datetime import datetime, timezone
-from typing import Any, Optional
+from typing import Optional
 from flask import jsonify, make_response
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
@@ -11,8 +9,7 @@ from youtube_transcript_api import YouTubeTranscriptApi, NoTranscriptFound, Tran
 from youtube_transcript_api.proxies import WebshareProxyConfig
 from sqlalchemy.exc import IntegrityError
 
-from studio.agent import graph
-from studio.types import InputState
+from web.types import VideoMetadata, YoutubeTranscriptError
 from web.models import db, Video, AdSegment, ProcessingStatus
 from config import Config
 
@@ -65,7 +62,7 @@ def get_ytt_api():
     return YouTubeTranscriptApi()
 
 
-def get_video_metadata(video_id: str) -> dict[str, Any]:
+def get_video_metadata(video_id: str) -> VideoMetadata | dict:
     """Get video metadata including title and description using YouTube Data API v3"""
 
     try:
@@ -112,14 +109,8 @@ def get_video_metadata(video_id: str) -> dict[str, Any]:
         return {}
 
 
-def get_transcript(video_id: str) -> tuple[list, Optional[str]]:
-    """Get transcript for YouTube video
-    
-    Returns:
-        tuple: (transcript_data, error_type)
-        - transcript_data: list of transcript segments if successful, empty list if no transcript
-        - error_type: None if successful, "no_transcript" if no transcript available, "error" for other issues
-    """
+def get_transcript(video_id: str) -> tuple[list[dict], YoutubeTranscriptError | None]:
+    """Get transcript for YouTube video"""
 
     try:
         ytt_api = get_ytt_api()
@@ -130,13 +121,13 @@ def get_transcript(video_id: str) -> tuple[list, Optional[str]]:
         return transcript, None
     except (NoTranscriptFound, TranscriptsDisabled) as e:
         logger.info(f"No transcript available for video {video_id}: {e}")
-        return [], "no_transcript"
+        return [], YoutubeTranscriptError.NO_TRANSCRIPT
     except VideoUnavailable as e:
         logger.warning(f"Video unavailable for transcript {video_id}: {e}")
-        return [], "error"
+        return [], YoutubeTranscriptError.VIDEO_NOT_FOUND
     except Exception as e:
         logger.error(f"Error getting transcript for video {video_id}: {e}")
-        return [], "error"
+        return [], YoutubeTranscriptError.ERROR
 
 
 def validate_video_id(video_id: str) -> bool:
@@ -152,6 +143,7 @@ def get_or_create_video(video_id: str) -> Video:
     """Get existing video or create new one"""
 
     video = Video.query.get(video_id)
+
     if not video:
         metadata = get_video_metadata(video_id)
         
@@ -180,13 +172,15 @@ def get_or_create_video(video_id: str) -> Video:
             if not video:
                 # If still not found, this is unexpected - re-raise
                 raise
+
     return video
 
 
-def get_video_segments(video_id: str) -> list:
+def get_video_segments(video_id: str) -> list[AdSegment]:
     """Get ad segments for a video from database"""
 
     segments = AdSegment.query.filter_by(video_id=video_id).all()
+
     return [
         {
             'start_s': segment.start_s,
@@ -203,10 +197,10 @@ def get_video_segments(video_id: str) -> list:
 def save_video_segments(video_id: str, segments: list) -> None:
     """Save ad segments to database"""
 
-    # Clear existing segments
+    # Clear all existing segments
     AdSegment.query.filter_by(video_id=video_id).delete()
     
-    # Add new segments
+    # Add new segments to database
     for segment_data in segments:
         segment = AdSegment(
             video_id=video_id,
@@ -230,67 +224,3 @@ def return_cached_results(video: Video) -> dict:
         'video_id': video.id,
         'segments': segments,
     }), 200)
-
-
-def process_video(video: Video) -> dict:
-    """Process video and return results"""
-
-    # Get transcript
-    transcript, error_type = get_transcript(video.id)
-
-    if not transcript and error_type == "no_transcript":
-        video.processing_status = ProcessingStatus.NO_TRANSCRIPT
-        video.processing_error = "No transcript available for this video"
-        db.session.commit()
-        return make_response(jsonify({
-            'status': 'no_transcript',
-            'message': 'This video has no transcript available',
-        }), 200)
-
-    if not transcript and error_type == "error":
-        video.processing_status = ProcessingStatus.FAILED
-        video.processing_error = "Could not retrieve transcript"
-        db.session.commit()
-        return make_response(jsonify({'error': 'Could not retrieve transcript'}), 400)
-    
-    # Mark as processing
-    video.processing_status = ProcessingStatus.IN_PROGRESS
-    db.session.commit()
-    
-    try:
-        # Run agent
-        input_state: InputState = {
-            'transcript': transcript,
-            'description': video.description
-        }
-        
-        result = graph.invoke(input_state)
-        
-        # Save segments to database
-        save_video_segments(video.id, result['segments'])
-        
-        # Mark as completed
-        video.processing_status = ProcessingStatus.SUCCESS
-        video.processing_completed_at = datetime.now(timezone.utc)
-        db.session.commit()
-        
-        # Return response
-        return make_response(jsonify({
-            'video_id': video.id,
-            'segments': result['segments'],
-            'description': video.description,
-        }), 200)
-        
-    except Exception as e:
-        # Mark as failed
-        video.processing_status = ProcessingStatus.FAILED
-        video.processing_error = str(e)
-        db.session.commit()
-        return make_response(jsonify({'error': 'Processing failed'}), 500)
-    except BaseException as e:
-        # Catch system-level exceptions like SystemExit, KeyboardInterrupt, etc.
-        logger.error(f"System-level exception in agent processing for video {video.id}: {e}")
-        video.processing_status = ProcessingStatus.FAILED
-        video.processing_error = f"System error: {str(e)}"
-        db.session.commit()
-        return make_response(jsonify({'error': 'System processing failed'}), 500)

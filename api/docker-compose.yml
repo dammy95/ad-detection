@@ -97,7 +97,9 @@ services:
     volumes:
       - .:/app
       - /app/__pycache__
-    command: celery -A make_celery.celery_app worker --loglevel=info --concurrency=1 --queues=celery,video_processing,video_retry
+    command: celery -A make_celery.celery_app worker --loglevel=info --concurrency=3 --queues=celery,video_processing,video_retry
+    deploy:
+      replicas: 3
 
   celery-flower:
     image: mher/flower:latest

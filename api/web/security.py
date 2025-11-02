@@ -5,12 +5,14 @@ import logging
 from typing import Optional
 from flask import request, jsonify, make_response
 
+from config import Config
+
+
 logger = logging.getLogger(__name__)
 
 # Extension configuration - will be loaded from config
 def _get_extension_config():
     """Get extension configuration from config"""
-    from config import Config
     return {
         'extension_id': Config.EXTENSION_ID,
         'user_agent': Config.EXTENSION_USER_AGENT,
@@ -165,6 +167,7 @@ def get_extension_id_from_request() -> Optional[str]:
         str: Extension ID if valid, None otherwise
     """
     origin = request.headers.get('Origin', '')
+
     if origin.startswith('chrome-extension://'):
         return origin.replace('chrome-extension://', '')
     return None

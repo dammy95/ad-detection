@@ -1,3 +1,4 @@
+from celery import Task
 from typing_extensions import TypedDict
 
 
@@ -24,6 +25,8 @@ class SponsoredAds(TypedDict):
 class InputState(TypedDict):
     transcript: list[Transcript]
     description: str
+    youtube_link: str
+    task: Task
 
 
 class OutputState(TypedDict):
