@@ -378,7 +378,7 @@
       }
       
       // If we reach here, we have fresh data
-      if (requestId !== currentRequestId) return;
+      // if (requestId !== currentRequestId) return;
       
     } catch (e) {
       if (requestId !== currentRequestId) return;
@@ -397,19 +397,18 @@
       if (requestId !== currentRequestId) return;
       
       try {
-        const data = await Utils.fetchVideoStatus(videoId);
+        const status = await Utils.fetchVideoStatus(videoId);
         
         if (requestId === currentRequestId) {
-          switch (data.processing_status) {
+          switch (status.processing_status) {
             case 'PENDING':
               return;
             case 'IN_PROGRESS':
               return;
             case 'SUCCESS':
-              if (data.segments) {
-                renderSegments(data);
-                renderMarkers(data);
-              }
+              const data = await Utils.fetchAdSegments(videoId);
+              renderSegments(data);
+              renderMarkers(data);
               return;
             case 'FAILED':
               return;
