@@ -15,6 +15,11 @@
 /** Default API base URL for the ad detection server */
 const DEFAULT_API_BASE = "https://api.youtubeaddetector.com";
 
+
+const IS_DEVELOPMENT = DEFAULT_API_BASE.includes('localhost') || DEFAULT_API_BASE.includes('127.0.0.1');
+
+const DEFAULT_POLL_INTERVAL = 5000;
+
 /** Storage key constants for Chrome extension storage */
 const STORAGE_KEYS = {
   adDetection: "adDetectionEnabled",
@@ -149,96 +154,6 @@ async function setAdDetectionEnabled(enabled) {
   }
 }
 
-/**
- * Fetches sponsored segment data for a video with caching support
- * @param {string} videoId - YouTube video ID
- * @returns {Promise<{data: Object, fromCache: boolean}>} Segment data and cache status
- * 
- * Implements HTTP caching with ETag support:
- * - Uses If-None-Match header for conditional requests
- * - Falls back to cached data on network errors or 304 responses
- * - Updates cache and ETag on successful responses
- * - Returns both data and whether it came from cache
- * - Includes security headers for API authentication
- */
-async function fetchSegments(videoId) {
-  const localItems = await readLocalStorage([STORAGE_KEYS.etag(videoId), STORAGE_KEYS.cache(videoId)]);
-
-  const apiBase = getApiBase();
-  const etag = localItems[STORAGE_KEYS.etag(videoId)];
-
-  const url = `${apiBase.replace(/\/$/, "")}/detect-ads/${videoId}/`;
-  const headers = {
-    'User-Agent': 'YouTubeAdDetector-Extension/1.0',
-    'X-Extension-Id': chrome.runtime.id || 'unknown',
-    'Content-Type': 'application/json'
-  };
-  if (etag) headers["If-None-Match"] = etag;
-  
-
-  let resp;
-  try {
-    resp = await fetch(url, { 
-      headers, 
-      cache: "no-store",
-      credentials: 'omit'  // Don't send cookies
-    });
-  } catch (e) {
-    const cached = localItems[STORAGE_KEYS.cache(videoId)];
-    if (cached) return { data: cached, fromCache: true };
-    throw e;
-  }
-
-  if (resp.status === 304) {
-    const cached = localItems[STORAGE_KEYS.cache(videoId)];
-    if (cached) return { data: cached, fromCache: true };
-  }
-
-  // Handle 202 status (video is being processed asynchronously)
-  if (resp.status === 202) {
-    const processingData = await resp.json();
-    const processingError = new Error('PROCESSING');
-    processingError.data = processingData;
-    processingError.status = 202;
-    throw processingError;
-  }
-
-  if (!resp.ok) {
-    const cached = localItems[STORAGE_KEYS.cache(videoId)];
-    if (cached) return { data: cached, fromCache: true };
-    
-    // Try to get error details from response
-    let errorMessage = `Server error ${resp.status}`;
-    try {
-      const errorData = await resp.json();
-      if (errorData.message) {
-        errorMessage = errorData.message;
-      }
-    } catch (_) {
-      // Ignore JSON parsing errors
-    }
-    
-    const error = new Error(errorMessage);
-    error.status = resp.status;
-    throw error;
-  }
-
-  const data = await resp.json();
-  
-  // Check if this is a "no transcript" response
-  if (data.status === 'no_transcript') {
-    const noTranscriptError = new Error('NO_TRANSCRIPT');
-    noTranscriptError.data = data;
-    throw noTranscriptError;
-  }
-  
-  const newEtag = resp.headers.get("ETag");
-  await writeLocalStorage({
-    [STORAGE_KEYS.cache(videoId)]: data,
-    ...(newEtag ? { [STORAGE_KEYS.etag(videoId)]: newEtag } : {}),
-  });
-  return { data, fromCache: false };
-}
 
 /**
  * Fetches video processing status and results
@@ -304,50 +219,23 @@ async function fetchAdSegments(videoId) {
       credentials: 'omit'  // Don't send cookies
     });
     
-    // Handle 202 status (video is being processed)
-    if (response.status === 202) {
-      const processingError = new Error('PROCESSING');
-      processingError.data = await response.json();
-      throw processingError;
-    }
-    
     if (!response.ok) {
       // Try to get error details from response
       let errorMessage = `Server error: ${response.status}`;
       try {
         const errorData = await response.json();
-        if (errorData.message) {
-          errorMessage = errorData.message;
+        if (errorData.error) {
+          errorMessage = errorData.error;
         }
       } catch (_) {
         // Ignore JSON parsing errors
       }
-      
       const error = new Error(errorMessage);
       error.status = response.status;
       throw error;
     }
     
     const data = await response.json();
-    
-    // Check if this is a "no transcript" response
-    if (data.status === 'no_transcript') {
-      const noTranscriptError = new Error('NO_TRANSCRIPT');
-      noTranscriptError.data = data;
-      throw noTranscriptError;
-    }
-    
-    // Validate that we have a proper response structure
-    if (!data || typeof data !== 'object') {
-      throw new Error('Invalid response format from server');
-    }
-    
-    // Ensure segments is an array (default to empty array if missing)
-    if (!data.segments) {
-      data.segments = [];
-    } else if (!Array.isArray(data.segments)) {
-      throw new Error('Invalid segments data format');
-    }
     
     return data;
   } catch (error) {
@@ -437,7 +325,9 @@ if (typeof module !== 'undefined' && module.exports) {
   // Node.js environment
   module.exports = {
     DEFAULT_API_BASE,
+    IS_DEVELOPMENT,
     STORAGE_KEYS,
+    DEFAULT_POLL_INTERVAL,
     extractVideoId,
     getCurrentVideoId,
     getVideoTitle,
@@ -448,7 +338,6 @@ if (typeof module !== 'undefined' && module.exports) {
     isAdDetectionEnabled,
     getAdDetectionEnabled,
     setAdDetectionEnabled,
-    fetchSegments,
     fetchVideoStatus,
     fetchAdSegments,
     retryVideo,
@@ -459,7 +348,9 @@ if (typeof module !== 'undefined' && module.exports) {
   // Browser environment - make functions globally available
   window.AdDetectorUtils = {
     DEFAULT_API_BASE,
+    IS_DEVELOPMENT,
     STORAGE_KEYS,
+    DEFAULT_POLL_INTERVAL,
     extractVideoId,
     getCurrentVideoId,
     getVideoTitle,
@@ -470,7 +361,6 @@ if (typeof module !== 'undefined' && module.exports) {
     isAdDetectionEnabled,
     getAdDetectionEnabled,
     setAdDetectionEnabled,
-    fetchSegments,
     fetchVideoStatus,
     fetchAdSegments,
     retryVideo,
