@@ -23,6 +23,7 @@ const DEFAULT_POLL_INTERVAL = 5000;
 /** Storage key constants for Chrome extension storage */
 const STORAGE_KEYS = {
   adDetection: "adDetectionEnabled",
+  autoSkip: "autoSkipEnabled",
   cache: (videoId) => `cache:${videoId}`,
   etag: (videoId) => `etag:${videoId}`,
 };
@@ -152,6 +153,40 @@ async function setAdDetectionEnabled(enabled) {
   } catch (error) {
     // Ignore storage errors
   }
+}
+
+/**
+ * Gets the auto-skip enabled state from storage (async version for popup)
+ * @returns {Promise<boolean>} True if enabled, false if disabled, defaults to false
+ */
+async function getAutoSkipEnabled() {
+  try {
+    const result = await readLocalStorage([STORAGE_KEYS.autoSkip]);
+    return result[STORAGE_KEYS.autoSkip] === true; // Default to false if not set
+  } catch (error) {
+    return false; // Default to disabled on error
+  }
+}
+
+/**
+ * Sets the auto-skip enabled state in storage
+ * @param {boolean} enabled - Whether to enable auto-skip
+ */
+async function setAutoSkipEnabled(enabled) {
+  try {
+    await writeLocalStorage({ [STORAGE_KEYS.autoSkip]: enabled });
+  } catch (error) {
+    // Ignore storage errors
+  }
+}
+
+/**
+ * Checks if auto-skip is enabled
+ * @param {Object} items - Storage items object
+ * @returns {boolean} True if enabled, false if disabled, defaults to false
+ */
+function isAutoSkipEnabled(items) {
+  return items && items[STORAGE_KEYS.autoSkip] === true;
 }
 
 
@@ -320,6 +355,37 @@ function debounce(fn, ms) {
   };
 }
 
+/**
+ * Converts a string to a hue value for consistent color generation
+ * @param {string} str - Input string to hash
+ * @returns {number} Hue value between 0-359
+ * 
+ * Uses a simple 31-bit hash algorithm to convert strings to hue values.
+ * This ensures the same string always produces the same color.
+ */
+function hashHue(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  }
+  return h % 360;
+}
+
+/**
+ * Gets the color for a brand name using consistent hash-based color generation
+ * @param {string} brand - Brand name to get color for
+ * @param {number} fallbackIndex - Optional fallback index if brand is empty
+ * @returns {string} HSL color string (e.g., "hsl(120, 85%, 50%)")
+ * 
+ * Generates consistent colors for brands using hash-based hue assignment.
+ * The same brand name will always produce the same color.
+ */
+function getBrandColor(brand, fallbackIndex = 0) {
+  const key = (brand || '').trim().toLowerCase();
+  const hue = hashHue(key || String(fallbackIndex));
+  return `hsl(${hue}, 85%, 50%)`;
+}
+
 // Export functions for use in other scripts
 if (typeof module !== 'undefined' && module.exports) {
   // Node.js environment
@@ -338,11 +404,16 @@ if (typeof module !== 'undefined' && module.exports) {
     isAdDetectionEnabled,
     getAdDetectionEnabled,
     setAdDetectionEnabled,
+    getAutoSkipEnabled,
+    setAutoSkipEnabled,
+    isAutoSkipEnabled,
     fetchVideoStatus,
     fetchAdSegments,
     retryVideo,
     formatTime,
-    debounce
+    debounce,
+    hashHue,
+    getBrandColor
   };
 } else {
   // Browser environment - make functions globally available
@@ -361,10 +432,15 @@ if (typeof module !== 'undefined' && module.exports) {
     isAdDetectionEnabled,
     getAdDetectionEnabled,
     setAdDetectionEnabled,
+    getAutoSkipEnabled,
+    setAutoSkipEnabled,
+    isAutoSkipEnabled,
     fetchVideoStatus,
     fetchAdSegments,
     retryVideo,
     formatTime,
-    debounce
+    debounce,
+    hashHue,
+    getBrandColor
   };
 }
