@@ -225,35 +225,22 @@ function showProcessing(data, videoId) {
  */
 function showError(message, videoId = null) {
   const content = document.getElementById('content');
+  const isFailedVideo = message && message.includes('Previous processing failed') && videoId;
   
-  // Check if this is a failed video error
-  const isFailedVideo = message && message.includes('Previous processing failed');
-  
-  if (isFailedVideo && videoId) {
+  if (isFailedVideo) {
     content.innerHTML = `
       <div class="error">${message}</div>
       <button class="refresh-btn" id="retry-btn">Retry Processing</button>
     `;
-    
-    // Add event listener for retry button
-    const retryBtn = document.getElementById('retry-btn');
-    if (retryBtn) {
-      retryBtn.addEventListener('click', () => {
-        retryFailedVideo(videoId);
-      });
-    } else {
-    }
+    document.getElementById('retry-btn').addEventListener('click', () => {
+      retryFailedVideo(videoId);
+    });
   } else {
     content.innerHTML = `
       <div class="error">${message}</div>
       <button class="refresh-btn" id="refresh-btn">Try Again</button>
     `;
-    
-    // Add event listener for refresh button
-    const refreshBtn = document.getElementById('refresh-btn');
-    if (refreshBtn) {
-      refreshBtn.addEventListener('click', refreshData);
-    }
+    document.getElementById('refresh-btn').addEventListener('click', refreshData);
   }
 }
 
