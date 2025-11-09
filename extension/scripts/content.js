@@ -30,14 +30,6 @@
   let markersLayer = null;
   /** Request ID counter for handling race conditions */
   let currentRequestId = 0;
-  /** Current segment data for auto-skip */
-  let currentSegments = [];
-  /** Auto-skip enabled state */
-  let autoSkipEnabled = false;
-  /** Timeupdate listener for auto-skip */
-  let timeupdateListener = null;
-  /** Last skipped segment end time to prevent re-entry */
-  let lastSkippedEndTime = -1;
 
 
   // ============================================================================
@@ -154,110 +146,6 @@
   }
 
   /**
-   * Checks if current time is within an ad segment and skips if needed
-   * @param {number} currentTime - Current video playback time
-   * @param {Array} segments - Array of segment objects with start_s and end_s
-   */
-  function checkAndSkipAds(currentTime, segments) {
-    if (!autoSkipEnabled || !segments || segments.length === 0) {
-      return;
-    }
-
-    // Find if current time is within any segment
-    for (const seg of segments) {
-      const start = Number(seg.start_s || 0);
-      const end = Number(seg.end_s || start);
-      
-      // Skip if we're within the segment (with 0.3s buffer to avoid re-entry)
-      // Only skip if we haven't already skipped past this segment
-      if (currentTime >= start - 0.3 && currentTime < end && end > lastSkippedEndTime) {
-        const player = findPlayer();
-        if (player && !player.paused) {
-          // Skip to the end of the segment
-          player.currentTime = end;
-          lastSkippedEndTime = end;
-          
-          // Visual feedback: briefly highlight the skip
-          const bar = findProgressBar();
-          if (bar) {
-            const highlight = document.createElement('div');
-            highlight.style.position = 'absolute';
-            highlight.style.left = '0';
-            highlight.style.right = '0';
-            highlight.style.top = '0';
-            highlight.style.bottom = '0';
-            highlight.style.background = 'rgba(25, 118, 210, 0.3)';
-            highlight.style.pointerEvents = 'none';
-            highlight.style.zIndex = '31';
-            highlight.style.transition = 'opacity 0.5s';
-            bar.appendChild(highlight);
-            setTimeout(() => {
-              highlight.style.opacity = '0';
-              setTimeout(() => highlight.remove(), 500);
-            }, 100);
-          }
-        }
-        break; // Only skip one segment at a time
-      }
-    }
-    
-    // Reset lastSkippedEndTime if we've moved past all segments
-    if (segments.length > 0) {
-      const maxEnd = Math.max(...segments.map(s => Number(s.end_s || s.start_s || 0)));
-      if (currentTime > maxEnd + 1) {
-        lastSkippedEndTime = -1;
-      }
-    }
-  }
-
-  /**
-   * Sets up the auto-skip timeupdate listener
-   */
-  function setupAutoSkipListener() {
-    removeAutoSkipListener(); // Remove existing listener if any
-    
-    if (!autoSkipEnabled || currentSegments.length === 0) {
-      return;
-    }
-
-    const player = findPlayer();
-    if (!player) {
-      return;
-    }
-
-    // Throttle the timeupdate listener to check every 100ms
-    let lastCheckTime = 0;
-    const CHECK_INTERVAL = 100; // ms
-
-    timeupdateListener = () => {
-      const now = Date.now();
-      if (now - lastCheckTime < CHECK_INTERVAL) {
-        return;
-      }
-      lastCheckTime = now;
-
-      if (player && !player.paused && currentSegments.length > 0) {
-        checkAndSkipAds(player.currentTime, currentSegments);
-      }
-    };
-
-    player.addEventListener('timeupdate', timeupdateListener);
-  }
-
-  /**
-   * Removes the auto-skip timeupdate listener
-   */
-  function removeAutoSkipListener() {
-    if (timeupdateListener) {
-      const player = findPlayer();
-      if (player) {
-        player.removeEventListener('timeupdate', timeupdateListener);
-      }
-      timeupdateListener = null;
-    }
-  }
-
-  /**
    * Renders colored markers on the progress bar for each sponsored segment
    * @param {Object} data - Segment data containing array of segments
    * @param {number} maxRetries - Maximum number of retry attempts (default: 5)
@@ -333,11 +221,6 @@
     });
   }
 
-  // ============================================================================
-  // Color & Visual Rendering
-  // ============================================================================
-  // Color generation functions are now in Utils (hashHue, getBrandColor)
-
   /**
    * Removes all markers from the progress bar
    */
@@ -407,11 +290,8 @@
    */
   function clearCurrentVideo() {
     currentVideoId = null;
-    currentSegments = [];
-    lastSkippedEndTime = -1;
     clearMarkers();
     removeOverlay();
-    removeAutoSkipListener();
   }
 
   /**
@@ -433,23 +313,18 @@
    */
   async function loadAndRenderSegments(videoId, requestId) {
     // Check if ad detection is still enabled before showing results
-    const items = await Utils.readLocalStorage([Utils.STORAGE_KEYS.adDetection, Utils.STORAGE_KEYS.autoSkip]);
+    const items = await Utils.readLocalStorage([Utils.STORAGE_KEYS.adDetection]);
     if (!Utils.isAdDetectionEnabled(items)) {
       clearCurrentVideo();
       return;
     }
 
-    // Update auto-skip state
-    autoSkipEnabled = Utils.isAutoSkipEnabled(items);
-
     try {
       const data = await Utils.fetchAdSegments(videoId);
 
       if (data.processing_status === 'SUCCESS') {
-        currentSegments = (data.segments || []).slice(); // Store segments for auto-skip
         renderSegments(data);
         renderMarkers(data);
-        setupAutoSkipListener();
         return;
       }
 
@@ -488,10 +363,8 @@
               break;
             case 'SUCCESS':
               const data = await Utils.fetchAdSegments(videoId);
-              currentSegments = (data.segments || []).slice(); // Store segments for auto-skip
               renderSegments(data);
               renderMarkers(data);
-              setupAutoSkipListener();
               return;
             case 'FAILED':
               return;
@@ -536,15 +409,11 @@
     if (vid === currentVideoId) return;
 
     // Check if ad detection is enabled
-    const items = await Utils.readLocalStorage([Utils.STORAGE_KEYS.adDetection, Utils.STORAGE_KEYS.autoSkip]);
+    const items = await Utils.readLocalStorage([Utils.STORAGE_KEYS.adDetection]);
     if (!Utils.isAdDetectionEnabled(items)) {
       clearCurrentVideo();
       return;
     }
-
-    // Update auto-skip state
-    autoSkipEnabled = Utils.isAutoSkipEnabled(items);
-    lastSkippedEndTime = -1; // Reset on new video
 
     const requestId = processNewVideo(vid);
     await loadAndRenderSegments(vid, requestId);
@@ -562,9 +431,7 @@
       Utils.readLocalStorage([Utils.STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
         const cached = items[Utils.STORAGE_KEYS.cache(currentVideoId)];
         if (cached) {
-          currentSegments = (cached.segments || []).slice();
           renderMarkers(cached);
-          setupAutoSkipListener();
         }
       });
     }
@@ -578,9 +445,7 @@
       Utils.readLocalStorage([Utils.STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
         const cached = items[Utils.STORAGE_KEYS.cache(currentVideoId)];
         if (cached) {
-          currentSegments = (cached.segments || []).slice();
           renderMarkers(cached);
-          setupAutoSkipListener();
         }
       });
     }
@@ -594,9 +459,7 @@
       Utils.readLocalStorage([Utils.STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
         const cached = items[Utils.STORAGE_KEYS.cache(currentVideoId)];
         if (cached) {
-          currentSegments = (cached.segments || []).slice();
           renderMarkers(cached);
-          setupAutoSkipListener();
         }
       });
     }
@@ -625,9 +488,7 @@
         Utils.readLocalStorage([Utils.STORAGE_KEYS.cache(currentVideoId)]).then((items) => {
           const cached = items[Utils.STORAGE_KEYS.cache(currentVideoId)];
           if (cached) {
-            currentSegments = (cached.segments || []).slice();
             renderMarkers(cached);
-            setupAutoSkipListener();
             // Stop observing once we've rendered markers
             observer.disconnect();
           }
@@ -686,18 +547,6 @@
         // Re-run navigation handler when enabled
         handleNav();
       }
-    } else if (message.type === 'AUTO_SKIP_STATE_CHANGED') {
-      const enabled = message.enabled;
-      autoSkipEnabled = enabled;
-      
-      if (enabled) {
-        // Setup listener if we have segments
-        setupAutoSkipListener();
-      } else {
-        // Remove listener when disabled
-        removeAutoSkipListener();
-        lastSkippedEndTime = -1;
-      }
     }
   });
 
@@ -705,31 +554,15 @@
    * Listen for storage changes to handle toggle state changes
    */
   chrome.storage.onChanged.addListener((changes, namespace) => {
-    if (namespace === 'local') {
-      if (changes[Utils.STORAGE_KEYS.adDetection]) {
-        const enabled = changes[Utils.STORAGE_KEYS.adDetection].newValue;
-        
-        if (!enabled) {
-          // Clear all UI elements when disabled
-          clearCurrentVideo();
-        } else {
-          // Re-run navigation handler when enabled
-          handleNav();
-        }
-      }
+    if (namespace === 'local' && changes[Utils.STORAGE_KEYS.adDetection]) {
+      const enabled = changes[Utils.STORAGE_KEYS.adDetection].newValue;
       
-      if (changes[Utils.STORAGE_KEYS.autoSkip]) {
-        const enabled = changes[Utils.STORAGE_KEYS.autoSkip].newValue;
-        autoSkipEnabled = enabled;
-        
-        if (enabled) {
-          // Setup listener if we have segments
-          setupAutoSkipListener();
-        } else {
-          // Remove listener when disabled
-          removeAutoSkipListener();
-          lastSkippedEndTime = -1;
-        }
+      if (!enabled) {
+        // Clear all UI elements when disabled
+        clearCurrentVideo();
+      } else {
+        // Re-run navigation handler when enabled
+        handleNav();
       }
     }
   });
