@@ -192,6 +192,10 @@
 
     const segs = (data && data.segments) || [];
 
+    // Brand → color cache for consistent coloring per video render
+    const brandToColor = new Map();
+    const colorForBrand = createColorForBrand(brandToColor);
+
     segs.forEach((seg, idx) => {
       const start = Math.max(0, Number(seg.start_s || 0));
       const end = Math.max(start, Number(seg.end_s || start));
@@ -202,7 +206,7 @@
 
       const el = document.createElement('div');
       el.className = 'ad-marker';
-      const base = Utils.getBrandColor(brand, idx);
+      const base = colorForBrand(brand, idx);
       el.style.background = `linear-gradient(180deg, ${base}, ${base})`;
       el.style.boxShadow = '0 0 0 1px rgba(0,0,0,.25)';
       el.style.left = leftPct + '%';
@@ -219,6 +223,46 @@
 
       layer.appendChild(el);
     });
+  }
+
+  // ============================================================================
+  // Color & Visual Rendering
+  // ============================================================================
+
+  /**
+   * Converts a string to a hue value for consistent color generation
+   * @param {string} str - Input string to hash
+   * @returns {number} Hue value between 0-359
+   * 
+   * Uses a simple 31-bit hash algorithm to convert strings to hue values.
+   * This ensures the same string always produces the same color.
+   */
+  function hashHue(str) {
+    // Simple string hash → 0..359 hue
+    let h = 0;
+    for (let i = 0; i < str.length; i++) {
+      h = (h * 31 + str.charCodeAt(i)) >>> 0;
+    }
+    return h % 360;
+  }
+
+  /**
+   * Creates a color function for brands with a shared color cache
+   * @param {Map} brandToColor - Map to store brand-to-color mappings
+   * @returns {Function} Function that takes (brand, fallbackIndex) and returns HSL color
+   * 
+   * Generates consistent colors for brands using hash-based hue assignment.
+   * The returned function maintains the color cache across calls.
+   */
+  function createColorForBrand(brandToColor) {
+    return function colorForBrand(brand, fallbackIndex) {
+      const key = (brand || '').trim().toLowerCase();
+      if (brandToColor.has(key)) return brandToColor.get(key);
+      const hue = hashHue(key || String(fallbackIndex));
+      const color = `hsl(${hue}, 85%, 50%)`;
+      brandToColor.set(key, color);
+      return color;
+    };
   }
 
   /**
