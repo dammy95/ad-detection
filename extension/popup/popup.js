@@ -56,6 +56,40 @@ async function initializeToggle() {
 }
 
 /**
+ * Initializes the auto-skip toggle state and sets up event listeners
+ */
+async function initializeAutoSkipToggle() {
+  const toggle = document.getElementById('auto-skip-toggle');
+  if (!toggle) {
+    return;
+  }
+
+  // Set initial state
+  const isEnabled = await Utils.getAutoSkipEnabled();
+  toggle.checked = isEnabled;
+  
+  // Add event listener for toggle changes
+  toggle.addEventListener('change', async (e) => {
+    const enabled = e.target.checked;
+    await Utils.setAutoSkipEnabled(enabled);
+    
+    // Notify content script of the change
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (tab && tab.url && tab.url.includes('youtube.com')) {
+        chrome.tabs.sendMessage(tab.id, { 
+          type: 'AUTO_SKIP_STATE_CHANGED', 
+          enabled: enabled 
+        }).catch(() => {
+          // Content script might not be ready, ignore error
+        });
+      }
+    } catch (error) {
+    }
+  });
+}
+
+/**
  * Renders the popup content with segment data and video information
  * @param {Object} data - Segment data from API
  * @param {string} videoId - YouTube video ID
@@ -117,18 +151,17 @@ function renderContent(data, videoId, videoTitle, isEnabled = true) {
     .map(seg => seg.brand || seg.label || "sponsored")
     .filter(Boolean))];
   
-  const brandsHtml = brands.map(brand => 
-    `<li class="brand-item">${brand}</li>`
-  ).join('');
+  const brandsHtml = brands.map((brand, idx) => {
+    const color = Utils.getBrandColor(brand, idx);
+    return `<li class="brand-item">
+      <span class="brand-dot" style="background-color: ${color}"></span>
+      <span class="brand-name">${brand}</span>
+    </li>`;
+  }).join('');
   
   content.innerHTML = `
-    <div class="video-info">
-      <div class="video-title">${videoTitle}</div>
-      <div class="video-id">Video ID: ${videoId}</div>
-    </div>
-    
     <div class="brands-section">
-      <div class="section-title">Ads found in video:</div>
+      <div class="section-title">Found in video:</div>
       <ul class="brand-list">
         ${brandsHtml}
       </ul>
@@ -192,35 +225,22 @@ function showProcessing(data, videoId) {
  */
 function showError(message, videoId = null) {
   const content = document.getElementById('content');
+  const isFailedVideo = message && message.includes('Previous processing failed') && videoId;
   
-  // Check if this is a failed video error
-  const isFailedVideo = message && message.includes('Previous processing failed');
-  
-  if (isFailedVideo && videoId) {
+  if (isFailedVideo) {
     content.innerHTML = `
       <div class="error">${message}</div>
       <button class="refresh-btn" id="retry-btn">Retry Processing</button>
     `;
-    
-    // Add event listener for retry button
-    const retryBtn = document.getElementById('retry-btn');
-    if (retryBtn) {
-      retryBtn.addEventListener('click', () => {
-        retryFailedVideo(videoId);
-      });
-    } else {
-    }
+    document.getElementById('retry-btn').addEventListener('click', () => {
+      retryFailedVideo(videoId);
+    });
   } else {
     content.innerHTML = `
       <div class="error">${message}</div>
       <button class="refresh-btn" id="refresh-btn">Try Again</button>
     `;
-    
-    // Add event listener for refresh button
-    const refreshBtn = document.getElementById('refresh-btn');
-    if (refreshBtn) {
-      refreshBtn.addEventListener('click', refreshData);
-    }
+    document.getElementById('refresh-btn').addEventListener('click', refreshData);
   }
 }
 
@@ -413,6 +433,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     
     await initializeToggle();
+    await initializeAutoSkipToggle();
     await loadData();
   } catch (error) {
     // Fallback: just load data without toggle

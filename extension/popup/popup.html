@@ -22,6 +22,18 @@
         border-bottom: 1px solid #e1e5e9;
       }
       
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      
+      .header-logo {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+      }
+      
       .header h1 {
         margin: 0;
         font-size: 18px;
@@ -103,6 +115,21 @@
         border: 1px solid #e1e5e9;
         font-size: 13px;
         color: #333;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+      }
+      
+      .brand-name {
+        flex: 1;
       }
       
       .no-ads {
@@ -112,7 +139,7 @@
         font-size: 14px;
         background: #e8f5e8;
         border-radius: 8px;
-        margin: 8px 0;
+        margin-top: 25px;
       }
       
       .video-info {
@@ -166,18 +193,11 @@
         align-items: center;
       }
       
-      .toggle-label {
-        display: flex;
-        align-items: center;
-        cursor: pointer;
-        user-select: none;
-      }
-      
       .toggle-switch {
         position: relative;
         display: inline-block;
-        width: 48px;
-        height: 24px;
+        width: 36px;
+        height: 20px;
       }
       
       .toggle-input {
@@ -195,14 +215,14 @@
         bottom: 0;
         background-color: #ccc;
         transition: .3s;
-        border-radius: 24px;
+        border-radius: 20px;
       }
       
       .toggle-slider:before {
         position: absolute;
         content: "";
-        height: 18px;
-        width: 18px;
+        height: 14px;
+        width: 14px;
         left: 3px;
         bottom: 3px;
         background-color: white;
@@ -216,7 +236,7 @@
       }
       
       .toggle-input:checked + .toggle-slider:before {
-        transform: translateX(24px);
+        transform: translateX(16px);
       }
       
       .disabled-message {
@@ -226,7 +246,7 @@
         font-size: 14px;
         background: #f5f5f5;
         border-radius: 8px;
-        margin: 8px 0;
+        margin-top: 25px;
         border: 1px solid #e1e5e9;
       }
       
@@ -237,7 +257,6 @@
         font-size: 14px;
         background: #e3f2fd;
         border-radius: 8px;
-        margin: 8px 0;
         border: 1px solid #bbdefb;
       }
       
@@ -249,8 +268,10 @@
       .processing-explanation {
         font-size: 12px;
         color: #666;
-        margin-bottom: 12px;
+        margin-top: 10px;  
+        margin-bottom: 5px;
       }
+
       .dev-indicator {
         background: #FFC107;
         color: #000;
@@ -261,20 +282,132 @@
         margin-left: 8px;
         display: none;
       }
+      
+      .toggle-section {
+        background: white;
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #e1e5e9;
+        margin-bottom: 12px;
+      }
+      
+      .toggle-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+      }
+      
+      .toggle-text-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      
+      .toggle-text {
+        font-size: 14px;
+        font-weight: 500;
+        color: #1a1a1a;
+      }
+      
+      .info-icon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: #e1e5e9;
+        color: #666;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: help;
+        flex-shrink: 0;
+        line-height: 1;
+      }
+      
+      .info-icon:hover {
+        background-color: #1976d2;
+        color: white;
+      }
+      
+      .info-tooltip {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #1a1a1a;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: normal;
+        white-space: normal;
+        max-width: 280px;
+        text-align: center;
+        line-height: 1.4;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+        z-index: 1000;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+      
+      .info-tooltip::after {
+        content: '';
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 5px solid transparent;
+        border-bottom-color: #1a1a1a;
+      }
+      
+      .info-icon:hover .info-tooltip {
+        opacity: 1;
+      }
     </style>
   </head>
   <body>
     <div class="header">
-      <h1>Youtube Ad Detector</h1>
-      <div class="toggle-container">
-        <label class="toggle-label" for="ad-detection-toggle">
-          <div class="toggle-switch">
-            <input type="checkbox" id="ad-detection-toggle" class="toggle-input" checked>
-            <span class="toggle-slider"></span>
-          </div>
-        </label>
+      <div class="header-left">
+        <img src="../images/icon_48x48.png" alt="Logo" class="header-logo">
+        <h1>Youtube Ad Detector</h1>
       </div>
       <div class="dev-indicator">DEV MODE</div>
+    </div>
+    
+    <div class="toggle-section">
+      <label class="toggle-label" for="ad-detection-toggle">
+        <div class="toggle-text-wrapper">
+          <span class="toggle-text">Enable detection</span>
+          <span class="info-icon">
+            i
+            <span class="info-tooltip">Detect and highlight sponsored segments in YouTube videos</span>
+          </span>
+        </div>
+        <div class="toggle-switch">
+          <input type="checkbox" id="ad-detection-toggle" class="toggle-input">
+          <span class="toggle-slider"></span>
+        </div>
+      </label>
+    </div>
+    <div class="toggle-section">
+      <label class="toggle-label" for="auto-skip-toggle">
+        <div class="toggle-text-wrapper">
+          <span class="toggle-text">Auto-skip</span>
+          <span class="info-icon">
+            i
+            <span class="info-tooltip">Automatically skip detected sponsored segments during playback</span>
+          </span>
+        </div>
+        <div class="toggle-switch">
+          <input type="checkbox" id="auto-skip-toggle" class="toggle-input">
+          <span class="toggle-slider"></span>
+        </div>
+      </label>
     </div>
     
     <div id="content">
@@ -283,5 +416,16 @@
     
     <script src="../utils.js"></script>
     <script src="popup.js"></script>
+    <script>
+      // Prevent info icon clicks from toggling the checkbox
+      document.addEventListener('DOMContentLoaded', () => {
+        const infoIcons = document.querySelectorAll('.info-icon');
+        infoIcons.forEach(icon => {
+          icon.addEventListener('click', (e) => {
+            e.stopPropagation();
+          });
+        });
+      });
+    </script>
   </body>
 </html>
